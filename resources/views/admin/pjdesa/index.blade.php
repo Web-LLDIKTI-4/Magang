@@ -1,5 +1,5 @@
 @extends('layouts/template')
-@section('title','Data PJ Mahasiswa')
+@section('title','PJ Mahasiswa')
 @section('container')
 <div class="d-flex mb-4 gap-4">
     <div class="avatar avatar-md">
@@ -11,7 +11,7 @@
         <h5 class="mb-0">
         <span class="align-middle">@yield('title')</span>
         </h5>
-        <span>PJ Mahasiswa</span>
+        <span>Data PJ Mahasiswa</span>
     </div>
 </div> 
 
