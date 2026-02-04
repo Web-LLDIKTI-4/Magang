@@ -11,7 +11,7 @@
         <h5 class="mb-0">
         <span class="align-middle">@yield('title')</span>
         </h5>
-        <span>Data @yield('title')</span>
+        <span>PJ Mahasiswa</span>
     </div>
 </div> 
 

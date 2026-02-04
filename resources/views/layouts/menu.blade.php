@@ -98,39 +98,38 @@
                     </li>                    
                 </ul>
                 </div>
-                <!--
+
                 <div class="col-12 col-lg">
-                    
-                <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
-                    <div class="avatar avatar-sm flex-shrink-0 me-2">
-                    <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
+                    <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
+                        <div class="avatar avatar-sm flex-shrink-0 me-2">
+                        <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
+                        </div>
+                        <span class="ps-1">Data Kecamatan & Desa</span>
                     </div>
-                    <span class="ps-1">Data Kecamatan & Desa</span>
+                    <ul class="nav flex-column">
+                        {{-- <li class="nav-item">
+                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kecamatan') }}">
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Kecamatan
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desa') }}">
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data kelurahan
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profile kelurahan
+                            </a>
+                        </li> --}}
+                        <li class="nav-item">
+                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola PJ Mahasiswa
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-                <ul class="nav flex-column">
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kecamatan') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Kecamatan
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desa') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data kelurahan
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profile kelurahan
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> PJ Mahasiswa
-                        </a>
-                    </li>
-                </ul>
-                </div>
-                    -->
+                
                 <div class="col-12 col-lg">
                 <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
                     <div class="avatar avatar-sm flex-shrink-0 me-2">
