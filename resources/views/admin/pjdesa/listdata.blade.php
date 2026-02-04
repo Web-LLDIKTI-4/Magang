@@ -5,9 +5,9 @@
                 <tr>
                     <th width="1">No</th>
                     <th>Id pjdesa</th>
-                    <th>Kecamatan</th>
-                    <th>Desa</th>
-                    <th>PJ Desa</th>
+                    <th>Nama Tim Kerja</th>
+                    <th>Posisi Magang</th>
+                    <th>Ketua Kelompok Magang</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -17,9 +17,9 @@
                 <tr>
                     <th width="1">No</th>
                     <th>Id pjdesa</th>
-                    <th>Kecamatan</th>
-                    <th>Desa</th>
-                    <th>PJ Desa</th>
+                    <th>Nama Tim Kerja</th>
+                    <th>Posisi Magang</th>  
+                    <th>Ketua Kelompok Magang</th>
                     <th>Aksi</th>      
                 </tr>
             </tfoot>

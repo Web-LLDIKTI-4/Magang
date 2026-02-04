@@ -270,10 +270,10 @@
                 <img class="img-fluid" src="../../assets/images/illustrations-login.png" alt="Illustration" style="max-width: 280px;">
               </div>
               
-              <h2 class="program-title">Selamat Datang</h2>
-              <p class="welcome-text px-3">
-                Aplikasi Program Magang <br /> LLDIKTI Wilayah IV
-              </p>
+              <h2 class="program-title">Aplikasi Program Magang <br /> LLDIKTI Wilayah IV</h2>
+              {{-- <p class="welcome-text px-3">
+                
+              </p> --}}
             </div>
           </div>
         </div>

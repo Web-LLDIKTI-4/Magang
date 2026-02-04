@@ -14,7 +14,7 @@
             @endforeach
         @endif
         </select>
-        <label>Desa</label>
+        <label>Posisi Magang</label>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <select name="email" class="form-control">
@@ -24,7 +24,7 @@
             @endforeach
         @endif
         </select>
-        <label>PJ Desa</label>
+        <label>Ketua Kelompok Magang</label>
     </div>
     <hr>
     <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary"><i class="tf-icons ri-save-3-fill ri-16px me-1"></i>Simpan</button>
