@@ -61,6 +61,7 @@ use App\Http\Controllers\SaranController;
 Route::get('/', function () {
     return view('login');
 });
+
 Route::get('logout', [LoginController::class, 'logout']);
 Route::put('login', [LoginController::class, 'proseslogin']);
 Route::get('login', [LoginController::class, 'index'])->name('login');
@@ -76,6 +77,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('setting', [SettingController::class, 'index']);
     Route::put('setting/update', [SettingController::class, 'update']);
 });
+
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('user', [UserController::class, 'index']);
     Route::get('user/listdata', [UserController::class, 'listdata']);

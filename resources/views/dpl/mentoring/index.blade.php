@@ -1,19 +1,11 @@
 @extends('layouts/template')
-@section('title','Data Mahasiswa Mentor')
 @section('container')
-<div class="d-flex mb-4 gap-4">
-    <div class="avatar avatar-md">
-        <div class="avatar-initial bg-label-primary rounded-4">
-        <i class="ri-information-2-fill ri-30px"></i>
-        </div>
-    </div>
-    <div>
-        <h5 class="mb-0">
-        <span class="align-middle">@yield('title')</span>
-        </h5>
-        <span>Data @yield('title')</span>
-    </div>
-</div> 
+
+<x-header-page 
+    title="Mentoring Mahasiswa Magang" 
+    subtitle="Daftar Mahasiswa Mentor Magang"
+/>
+
 <div class="card">
     <div class="card-header">
         <a href="#modalku" data-bs-toggle="modal" class="btn btn-primary btn-sm modalButton" data-src="{{ url('dplmentoring/tambah') }}" title="Tambah Mahasiswa">Tambah mahasiswa</a>

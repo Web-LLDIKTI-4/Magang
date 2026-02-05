@@ -1,4 +1,3 @@
-<div class="alert alert-info"> (Info DPL) Jika mahasiswa belum masuk ke daftarsilahkan kelola melalui menu "<a href="{{ url('dplmentoring') }}">Kelola Data Mentoring Mahasiswa</a>"</div>
 <div class="row">
     <div class="col-12 table-responsive">
         <table class="table table-bordered table-sms" id="dataTable">

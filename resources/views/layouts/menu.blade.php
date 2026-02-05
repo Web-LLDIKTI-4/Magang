@@ -104,7 +104,7 @@
                         <div class="avatar avatar-sm flex-shrink-0 me-2">
                         <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
                         </div>
-                        <span class="ps-1">Data Ketua Kelompok Magang</span>
+                        <span class="ps-1">Data Informasi Magang</span>
                     </div>
                     <ul class="nav flex-column">
                         <li class="nav-item">

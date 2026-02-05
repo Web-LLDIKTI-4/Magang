@@ -1,21 +1,10 @@
 @extends('layouts/template')
-@section('title','Data Evaluasi Kegiatan')
 @section('container')
-<div class="d-flex mb-4 gap-4">
-    <div class="avatar avatar-md">
-        <div class="avatar-initial bg-label-primary rounded-4">
-        <i class="ri-information-2-fill ri-30px"></i>
-        </div>
-    </div>
-    <div>
-        <h5 class="mb-0">
-        <span class="align-middle">@yield('title')</span>
-        </h5>
-        <span>Evaluasi Perguruan Tinggi</span>
-    </div>
-</div> 
-<!-- Nav -->
- 
+
+<x-header-page 
+    title="Evaluasi Kegiatan Magang" 
+    subtitle="Daftar Evaluasi Kegiatan Magang"
+/>
 
 <div class="btn-group mb-1 ms-4">
     <a href="{{ url('admevaluasikegiatan') }}" class="btn btn-secondary btn-sm waves-effect waves-light">

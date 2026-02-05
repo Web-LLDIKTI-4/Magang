@@ -1,19 +1,10 @@
 @extends('layouts/template')
-@section('title','Target KPI')
 @section('container')
-<div class="d-flex mb-4 gap-4">
-    <div class="avatar avatar-md">
-        <div class="avatar-initial bg-label-primary rounded-4">
-        <i class="ri-information-2-fill ri-30px"></i>
-        </div>
-    </div>
-    <div>
-        <h5 class="mb-0">
-        <span class="align-middle">@yield('title')</span>
-        </h5>
-        <span>Daftar Target KPI Magang</span>
-    </div>
-</div> 
+
+<x-header-page 
+    title="Target KPI" 
+    subtitle="Daftar Target KPI Magang"
+/>
 
 <div class="card">
     <div class="card-header">
