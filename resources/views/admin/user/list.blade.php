@@ -77,7 +77,12 @@
         ordering: true,
         info: true,
         autoWidth: false,
-        responsive: true,
+        responsive: {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        },
         serverSide: false,
         language: {
             "zeroRecords": "Tidak ada data yang ditemukan",
@@ -85,7 +90,20 @@
             "sEmptyTable": "Tidak ada data yang tersedia di tabel"
         },
         columnDefs: [
-            { targets: 'no-sort', orderable: false } // Tambahkan class 'no-sort' pada kolom 'Aksi'
+            { 
+                className: 'dtr-control',
+                orderable: false,
+                targets: 0 // Kolom No sekaligus control
+            },
+            { targets: 'no-sort', orderable: false }, // Tambahkan class 'no-sort' pada kolom 'Aksi'
+            { 
+                responsivePriority: 1, 
+                targets: 0 // Kolom No
+            },
+            { 
+                responsivePriority: 2, 
+                targets: 2 // Kolom Nama (akan tampil di mobile)
+            }
         ],
         initComplete: function () {
             var table = this;
@@ -96,7 +114,7 @@
                     var title = column.footer().textContent;
     
                     // Create input element and add event listener
-                    if (index !== 0 && index !== 6) { // Skip column "No" (index 0)
+                    if (index !== 0 && index !== 6) { // Skip column "No" (index 0) and "Aksi" (index 6)
                         $('<input type="text" class="form-control form-control-sm p-1" placeholder="Search ' + title + '" />')
                             .appendTo($(column.footer()).empty())
                             .on('keyup change clear', function () {
