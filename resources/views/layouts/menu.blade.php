@@ -255,7 +255,7 @@
                 </li>
                 <li>
                     <a class="dropdown-item waves-effect" href="{{ url('profile') }}">
-                    <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">My Profile</span>
+                    <i class="ri-user-3-line ri-22px me-3"></i><span class="align-middle">Profil Saya</span>
                     </a>
                 </li>
                 <li>

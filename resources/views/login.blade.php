@@ -298,7 +298,7 @@
                   name="username"
                   placeholder="Enter your email or username"
                   autofocus />
-                <label for="email">Email or Username</label>
+                <label for="email">Email</label>
               </div>
               <div class="mb-5">
                 <div class="form-password-toggle">
