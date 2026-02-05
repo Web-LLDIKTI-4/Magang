@@ -83,7 +83,7 @@
                   <h5 class="mb-0">
                     <span class="align-middle">Profil</span>
                   </h5>
-                  <span>Informasi Akun</span>
+                  <span>Profil</span>
                 </div>
               </div>
               <div id="accordionPayment" class="accordion">
@@ -201,7 +201,7 @@
                   <h5 class="mb-0">
                     <span class="align-middle">Kata Sandi</span>
                   </h5>
-                  <span>Kelola Kata Sandi.</span>
+                  <span>Kelola Kata Sandi</span>
                 </div>
               </div>
               <div id="accordionDelivery" class="accordion">
