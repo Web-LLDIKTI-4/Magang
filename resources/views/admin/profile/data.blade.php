@@ -83,7 +83,7 @@
                   <h5 class="mb-0">
                     <span class="align-middle">Profil</span>
                   </h5>
-                  <span>Profil</span>
+                  <span>Informasi Akun</span>
                 </div>
               </div>
               <div id="accordionPayment" class="accordion">
@@ -96,7 +96,7 @@
                       aria-expanded="true"
                       data-bs-target="#accordionPayment-1"
                       aria-controls="accordionPayment-1">
-                      {{ Auth::user()->name }}
+                      Profil Nama
                     </button>
                   </h2>
 
@@ -111,14 +111,14 @@
                                 <div class="col">
                                     <div class="form-group form-floating form-floating-outline mb-6">
                                         <input class="form-control" type="text" name="nama" value="{{ $profile->name }}">
-                                        <label class="form-control-label">Nama</label>
+                                        <label class="form-control-label">Nama Pengguna</label>
                                     </div>
                                 </div>
                             </div>
                             <hr />
                             
                             <!-- Save changes buttons -->
-                            <button type="submit" id="btnSubmit_form-update" class="btn btn-sm btn-primary rounded-pill">Save changes</button>
+                            <button type="submit" id="btnSubmit_form-update" class="btn btn-sm btn-primary rounded-pill">Simpan</button>
                         </form>
                     @else
                         @if(!$dpl)
