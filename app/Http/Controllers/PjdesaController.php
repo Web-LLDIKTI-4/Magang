@@ -39,6 +39,7 @@ class PjdesaController extends Controller
                 ->addColumn('pjdesa', function ($row) {
                     $nama = optional($row->mahasiswa)->nama ?? 'N/A';
                     $lemb = optional(optional($row->mahasiswa)->sp)->nm_lemb ?? 'N/A';
+
                     return $nama.' | '.$lemb;
                 })
                 ->addColumn('action', function ($row) {
