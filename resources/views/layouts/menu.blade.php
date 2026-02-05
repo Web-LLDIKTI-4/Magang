@@ -109,19 +109,19 @@
                     <ul class="nav flex-column">
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kecamatan') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Kecamatan
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kelola Tim Kerja
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desa') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data kelurahan
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kelola Posisi Magang
                             </a>
                         </li>
-                        <li class="nav-item">
+                        {{-- <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profil kelurahan
                             </a>
-                        </li>
+                        </li> --}}
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola Ketua Kelompok Magang

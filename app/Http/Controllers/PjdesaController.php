@@ -31,13 +31,15 @@ class PjdesaController extends Controller
             return Datatables::of($data)
                 ->addIndexColumn()
                 ->addColumn('kecamatan', function ($row) {
-                    return $row->desa->kecamatan->kecamatan ?? '';
+                    return optional($row->desa)->kecamatan->kecamatan ?? '';
                 })
                 ->addColumn('desa', function ($row) {
-                    return $row->desa->desa ?? '';
+                    return optional($row->desa)->desa ?? '';
                 })
                 ->addColumn('pjdesa', function ($row) {
-                    return $row->mahasiswa->nama.' | '.$row->mahasiswa->sp->nm_lemb ?? 'Data tidak tersedia';
+                    $nama = optional($row->mahasiswa)->nama ?? 'N/A';
+                    $lemb = optional(optional($row->mahasiswa)->sp)->nm_lemb ?? 'N/A';
+                    return $nama.' | '.$lemb;
                 })
                 ->addColumn('action', function ($row) {
                     $actionBtn = '<div class="d-felx"><a href="#modalku" data-bs-toggle="modal" class="modalButton p-0 m-0" data-src="'.url('pjdesa/edit/'.$row->id_pjdesa).'" title="Edit Data"><i class="ri-edit-box-line text-success"></i></a> <a href="javascript:void(0)" id="hapus_'.$row->id_pjdesa.'"  class="p-0 m-0"><i class="ri-delete-bin-3-line text-danger"></i></a></div>';

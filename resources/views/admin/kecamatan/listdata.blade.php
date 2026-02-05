@@ -4,8 +4,8 @@
             <thead>
                 <tr>
                     <th width="1">No</th>
-                    <th>Id kecamatan</th>
-                    <th>Kecamatan</th>
+                    <th>Id Tim Kerja</th>
+                    <th>Tim Kerja</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -14,8 +14,8 @@
             <tfoot>
                 <tr>
                     <th width="1">No</th>
-                    <th>Id kecamatan</th>
-                    <th>Kecamatan</th>
+                    <th>Id Tim Kerja</th>
+                    <th>Tim Kerja</th>
                     <th>Aksi</th>       
                 </tr>
             </tfoot>
