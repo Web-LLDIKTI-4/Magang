@@ -76,102 +76,100 @@
     <!--/ Organic Sessions Chart-->
 
     <!-- Project Timeline Chart-->
-    <div class="col col-md-6">
+    <div class="col-md-6">
         <div class="card h-100">
             <div class="row">
-                <div class="col-md-4 col-12 border-start">
-                <div class="card-header">
-                    <div class="d-flex justify-content-between">
-                    <h5 class="mb-1">Informasi Peserta</h5>
-                
-                    {{-- <div class="dropdown">
-                        <button
-                        class="btn btn-text-secondary rounded-pill text-muted border-0 p-1 ms-auto"
-                        type="button"
-                        id="projectTimeline"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false">
-                        <i class="ri-more-2-line ri-20px"></i>
-                        </button>
-                        <!--
-                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="projectTimeline">
-                        <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
-                        <a class="dropdown-item" href="javascript:void(0);">Share</a>
-                        <a class="dropdown-item" href="javascript:void(0);">Update</a>
-                        </div>  
-                        -->                 
-                    </div> --}}
-                    
+                <div class="border-start">
+                    <div class="card-header">
+                        {{-- <div class="d-flex justify-content-between">
+                            <div class="dropdown">
+                                <button
+                                class="btn btn-text-secondary rounded-pill text-muted border-0 p-1 ms-auto"
+                                type="button"
+                                id="projectTimeline"
+                                data-bs-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+                                <i class="ri-more-2-line ri-20px"></i>
+                                </button>
+                                <!--
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="projectTimeline">
+                                <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
+                                <a class="dropdown-item" href="javascript:void(0);">Share</a>
+                                <a class="dropdown-item" href="javascript:void(0);">Update</a>
+                                </div>  
+                                -->                 
+                            </div>
+                        </div> --}}
+                        <h5 class="mb-1">Informasi Peserta</h5>
+                        <p class="mb-0 card-subtitle">Magang</p>
                     </div>
-                    <p class="mb-0 card-subtitle">Magang</p>
-                </div>
-                <div class="card-body pt-4">
-                    <div class="d-flex align-items-center mb-6">
-                        <div class="avatar">
-                            <div class="avatar-initial bg-label-primary rounded">
-                            <i class="ri-smartphone-line ri-24px"></i>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-6">
+                            <div class="avatar">
+                                <div class="avatar-initial bg-label-primary rounded">
+                                <i class="ri-smartphone-line ri-24px"></i>
+                                </div>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-1">Perguruan Tinggi Peserta Magang</h6>
+                                <small>{{ $jumlahpt }}</small>
                             </div>
                         </div>
-                        <div class="ms-3 d-flex flex-column">
-                            <h6 class="mb-1">PT Peserta</h6>
-                            <small>{{ $jumlahpt }}</small>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-center mb-6">
-                        <div class="avatar">
-                            <div class="avatar-initial bg-label-success rounded">
-                            <i class="ri-sparkling-2-fill ri-24px"></i>
+                        <div class="d-flex align-items-center mb-6">
+                            <div class="avatar">
+                                <div class="avatar-initial bg-label-success rounded">
+                                <i class="ri-bank-card-2-line ri-24px"></i>
+                                </div>
+                            </div>
+                            <div class="ms-3 d-flex flex-column">
+                                <h6 class="mb-1">Peserta Magang</h6>
+                                @php
+                                if($jumlahmahasiswa > 0)
+                                    $persenjumlhmahasiswa = 100;
+                                else
+                                    $persenjumlhmahasiswa = 0;
+                                @endphp
+                                <small>{{ $jumlahmahasiswa }} : {{$persenjumlhmahasiswa}} %</small>
                             </div>
                         </div>
-                        <div class="ms-3 d-flex flex-column">
-                            <h6 class="mb-1">Mahasiswa</h6>
-                            @php
-                            if($jumlahmahasiswa > 0)
-                                $persenjumlhmahasiswa = 100;
-                            else
-                                $persenjumlhmahasiswa = 0;
-                            @endphp
-                            <small>{{ $jumlahmahasiswa }} : {{$persenjumlhmahasiswa}} %</small>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-center mb-6">
-                        <div class="avatar">
-                            <div class="avatar-initial bg-label-secondary rounded">
-                            <i class="ri-bank-card-2-line ri-24px"></i>
+                        <div class="d-flex align-items-center mb-6">
+                            <div class="avatar">
+                                <div class="avatar-initial bg-label-primary rounded">
+                                <i class="ri-smartphone-line ri-24px"></i>
+                                </div>
                             </div>
+                            <div class="ms-3">
+                                @php
+                                    if($jumlahlogbulanan == 0){
+                                        $persenjumlahlogbulanan = 0;
+                                    }else{
+                                        $persenjumlahlogbulanan = round(($jumlahlogbulanan/($jumlahmahasiswa*1))*100,1);
+                                    }
+                                @endphp
+                                <h6 class="mb-1">Log Bulanan Mahasiswa</h6>
+                                <small>{{$jumlahlogbulanan}} : {{$persenjumlahlogbulanan}}%</small>
+                            </div>  
                         </div>
-                        <div class="ms-3 d-flex flex-column">
-                            @php
-                                if($jumlahlogbulanan == 0){
-                                    $persenjumlahlogbulanan = 0;
-                                }else{
-                                    $persenjumlahlogbulanan = round(($jumlahlogbulanan/($jumlahmahasiswa*1))*100,1);
-                                }
-                            @endphp
-                            <h6 class="mb-1">Log Bulanan Mahasiswa</h6>
-                            <small>{{$jumlahlogbulanan}} : {{$persenjumlahlogbulanan}}%</small>
-                        </div>  
+                        @if($jumlahlogkegiatan)
+                            <div class="d-flex align-items-center mb-6">
+                                <div class="avatar">
+                                    <div class="avatar-initial bg-label-secondary rounded">
+                                    <i class="ri-bank-card-2-line ri-24px"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-3 d-flex flex-column">
+                                    <h6 class="mb-1">Log Harian Mahasiswa</h6>
+                                    @php
+                                        $persenjumlahlogkegiatan = round(($jumlahlogkegiatan/($jumlahmahasiswa*30))*100,1);
+                                    @endphp
+                                    <small>{{$jumlahlogkegiatan}} : {{$persenjumlahlogkegiatan}}%</small>
+                                </div>  
+                            </div>                
+                        @endif
                     </div>
-                    @if($jumlahlogkegiatan)
-                    <div class="d-flex align-items-center mb-6">
-                        <div class="avatar">
-                            <div class="avatar-initial bg-label-secondary rounded">
-                            <i class="ri-bank-card-2-line ri-24px"></i>
-                            </div>
-                        </div>
-                        <div class="ms-3 d-flex flex-column">
-                            <h6 class="mb-1">Log Kegiatan MHS</h6>
-                            @php
-                                $persenjumlahlogkegiatan = round(($jumlahlogkegiatan/($jumlahmahasiswa*30))*100,1);
-                            @endphp
-                            <small>{{$jumlahlogkegiatan}} : {{$persenjumlahlogkegiatan}}%</small>
-                        </div>  
-                    </div>                
-                    @endif
                 </div>
             </div>
-        </div>
         </div>
     </div>
     <!--/ Project Timeline Chart-->

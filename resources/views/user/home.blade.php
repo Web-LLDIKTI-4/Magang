@@ -48,18 +48,18 @@
     <div class="card card-stats">
         <!-- Card body -->
         <div class="card-body">
-        <div class="row">
-            <div class="col">
-            <h6 class="text-muted mb-1">Log Kegiatan</h6>
-            <a href="{{ url('logkegiatan') }}"><span class="h3 font-weight-bold mb-0 ">{{$jumlahlogkegiatan}}</span></a>
+            <div class="row">
+                <div class="col">
+                <h6 class="text-muted mb-1">Log Kegiatan</h6>
+                <a href="{{ url('logkegiatan') }}"><span class="h3 font-weight-bold mb-0 ">{{$jumlahlogkegiatan}}</span></a>
+                </div>
+                @php
+                    $persenkegiatan = round(($jumlahlogkegiatan/30)*100,1);
+                @endphp
+                <div class="col-auto">
+                    <div class="progress-circle progress-sm" id="progress-circle-3" data-progress="{{$persenkegiatan}}" data-text="{{$persenkegiatan}}%" data-color="danger" data-toggle="tooltip" data-placement="right" data-title="({{$jumlahlogkegiatan}}/30)*100"></div>
+                </div>
             </div>
-            @php
-                $persenkegiatan = round(($jumlahlogkegiatan/30)*100,1);
-            @endphp
-            <div class="col-auto">
-            <div class="progress-circle progress-sm" id="progress-circle-3" data-progress="{{$persenkegiatan}}" data-text="{{$persenkegiatan}}%" data-color="danger" data-toggle="tooltip" data-placement="right" data-title="({{$jumlahlogkegiatan}}/30)*100"></div>
-            </div>
-        </div>
         </div>
     </div>
     </div>
