@@ -107,7 +107,7 @@
                         <span class="ps-1">Data Ketua Kelompok Magang</span>
                     </div>
                     <ul class="nav flex-column">
-                        {{-- <li class="nav-item">
+                        <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kecamatan') }}">
                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Kecamatan
                             </a>
@@ -121,7 +121,7 @@
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profile kelurahan
                             </a>
-                        </li> --}}
+                        </li>
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola Ketua Kelompok Magang
