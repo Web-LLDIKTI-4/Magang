@@ -43,7 +43,10 @@
         <span id="akses_error" class="text-danger"></span>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-update" class="btn btn-sm btn-primary">Update Data</button>
+    <button type="submit" id="btnSubmit_form-update" class="btn btn-sm btn-primary">
+        <i class="ri-save-line me-2"></i>
+        Simpan
+    </button>
 </form>
         
 <script>

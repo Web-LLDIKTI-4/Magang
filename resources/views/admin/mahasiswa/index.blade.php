@@ -4,7 +4,7 @@
 <div class="d-flex mb-4 gap-4">
     <div class="avatar avatar-md">
         <div class="avatar-initial bg-label-primary rounded-4">
-        <i class="ri-information-2-fill ri-30px"></i>
+            <i class="ri-information-2-line ri-30px"></i>
         </div>
     </div>
     <div>
@@ -17,7 +17,9 @@
 
 <div class="card">
     <div class="card-header">
-        <a class="btn btn-sm btn-primary modalButton" href="#modalku" data-bs-toggle="modal" data-src="{{ url('mahasiswa/import') }}" title="Import Data Mahasiswa"><i class="ri-chat-upload-fill me-1"></i> Import Data Mahasiswa</a>
+        <a class="btn btn-sm btn-primary modalButton" href="#modalku" data-bs-toggle="modal" data-src="{{ url('mahasiswa/import') }}" title="Import Data Mahasiswa">
+            <i class="ri-chat-upload-line me-1"></i> Import Data Mahasiswa
+        </a>
     </div>
     <div class="card-body">
 

@@ -20,7 +20,7 @@
         <select name="email" class="form-control">
         @if($user)
             @foreach($user as $item)
-             <option value="{{$item->email}}">{{$item->name }} | {{ $item->mahasiswa->sp->nm_lemb ?? 'Data tidak tersedia'; }}</option>
+                <option value="{{$item->email}}">{{$item->name }} | {{ $item->mahasiswa->sp->nm_lemb ?? 'Data tidak tersedia'; }}</option>
             @endforeach
         @endif
         </select>

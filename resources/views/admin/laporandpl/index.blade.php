@@ -1,5 +1,5 @@
 @extends('layouts/template')
-@section('title','Data Laporan DPL')
+@section('title','Laporan DPL')
 @section('container')
 <div class="d-flex mb-4 gap-4">
     <div class="avatar avatar-md">
@@ -11,13 +11,13 @@
         <h5 class="mb-0">
         <span class="align-middle">@yield('title')</span>
         </h5>
-        <span>Laporan DPL</span>
+        <span>Daftar Laporan DPL</span>
     </div>
 </div> 
 
 <div class="card">
     <div class="card-body">
-        <p id="resultcontent">loding data</p>
+        <p id="resultcontent">loading data</p>
     </div>
 </div>
 <script>

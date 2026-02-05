@@ -70,7 +70,7 @@
         
                         // Create input element and add event listener
                         if (index !== 0 && index !== 5) { // Skip column "No" (index 0)
-                            $('<input type="text" class="form-control form-control-sm p-1" placeholder="Search ' + title + '" />')
+                            $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
                                 .appendTo($(column.footer()).empty())
                                 .on('keyup change clear', function () {
                                     if (column.search() !== this.value) {

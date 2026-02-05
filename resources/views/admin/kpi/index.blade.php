@@ -1,5 +1,5 @@
 @extends('layouts/template')
-@section('title','Data key performance indicator')
+@section('title','KPI Magang')
 @section('container')
 <div class="d-flex mb-4 gap-4">
     <div class="avatar avatar-md">
@@ -11,7 +11,7 @@
         <h5 class="mb-0">
         <span class="align-middle">@yield('title')</span>
         </h5>
-        <span>KPI Magang</span>
+        <span>Daftar KPI Magang</span>
     </div>
 </div> 
 

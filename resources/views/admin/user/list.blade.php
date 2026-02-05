@@ -98,7 +98,6 @@
                 orderable: false,
                 targets: 0 // Kolom control terpisah
             },
-            { targets: 'no-sort', orderable: false }, // Tambahkan class 'no-sort' pada kolom 'Aksi'
             { 
                 responsivePriority: 1, 
                 targets: 1 // Kolom No
@@ -106,6 +105,10 @@
             { 
                 responsivePriority: 2, 
                 targets: 3 // Kolom Nama (akan tampil di mobile)
+            },
+            { 
+                targets: 7, // Kolom Aksi
+                orderable: false 
             }
         ],
         initComplete: function () {
@@ -117,14 +120,18 @@
                     var title = column.footer().textContent;
     
                     // Create input element and add event listener
-                    if (index !== 0 && index !== 1 && index !== 7) { // Skip column control (index 0), "No" (index 1), and "Aksi" (index 7)
-                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Search ' + title + '" />')
+                    // Skip column control (index 0), "No" (index 1), and "Aksi" (index 7)
+                    if (index !== 0 && index !== 1 && index !== 7) {
+                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
                             .appendTo($(column.footer()).empty())
                             .on('keyup change clear', function () {
                                 if (column.search() !== this.value) {
                                     column.search(this.value).draw();
                                 }
                             });
+                    } else {
+                        // Kosongkan footer untuk kolom yang tidak memerlukan search
+                        $(column.footer()).empty();
                     }
                 });
         }

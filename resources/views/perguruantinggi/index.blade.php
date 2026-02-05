@@ -4,7 +4,7 @@
 <div class="d-flex mb-4 gap-4">
     <div class="avatar avatar-md">
         <div class="avatar-initial bg-label-primary rounded-4">
-        <i class="ri-information-2-fill ri-30px"></i>
+            <i class="ri-information-2-line ri-30px"></i>
         </div>
     </div>
     <div>
@@ -20,13 +20,18 @@
             <form id="form-tambah" method="post" action="{{ url('perguruantinggi/getdata') }}">
                 @csrf
                 @method('PUT')
-                <button  type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary"><i class="ri-loop-left-line"></i> Sync PDDIKTI</button>
+                <button  type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">
+                    <i class="ri-loop-left-line me-2"></i> 
+                    Sync PDDIKTI
+                </button>
             </form>&nbsp;
-            <a href="#modalku" data-bs-toggle="modal" data-src="{{ url('perguruantinggi/tambah') }}" class="btn btn-primary btn-sm modalButton" title="Tambah Perguruan Tinggi"><i class="ri-play-list-add-line"></i>Tambah PT</a>
+            <a href="#modalku" data-bs-toggle="modal" data-src="{{ url('perguruantinggi/tambah') }}" class="btn btn-primary btn-sm modalButton" title="Tambah Perguruan Tinggi">
+                <i class="ri-play-list-add-line me-2"></i>Tambah PT
+            </a>
         </div>
     </div>
     <div class="card-body">
-        <p id="resultcontent">loding user</p>
+        <p id="resultcontent">loading user</p>
     </div>
 </div>
 <script>

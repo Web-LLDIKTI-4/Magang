@@ -11,7 +11,8 @@
             <th></th>
             <th>No</th>
             @forelse ($columns as $column)
-                <th>{{ $column->data }}</th>
+                <th>{{ is_array($column) ? $column['header'] : $column->header }}</th>
+            @empty
             @endforelse
         </tr>
     </thead>
@@ -23,14 +24,19 @@
                 <tr>
                     <td></td>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $columns }}</td>
-                    <td>
-                        @if($row->role != "pt")
-                            <a href="#modalku" data-bs-toggle="modal" class="modalButton" data-src="{{ url('user/edit/'.$row->id) }}" title="Edit User">edit</a>
-                        @else
-                            <a href="#modalku" data-bs-toggle="modal" class="modalButton" data-src="{{ url('user/edituserpt/'.$row->id) }}" title="Edit User">edit</a>
-                        @endif
-                    </td>
+                    @foreach($columns as $column)
+                        @php
+                            $field = is_array($column) ? $column['field'] : $column->field;
+                            $render = is_array($column) && isset($column['render']) ? $column['render'] : null;
+                        @endphp
+                        <td>
+                            @if($render)
+                                {!! $render($row) !!}
+                            @else
+                                {{ data_get($row, $field, '-') }}
+                            @endif
+                        </td>
+                    @endforeach
                 </tr>
             @endforeach
         @endif
@@ -40,7 +46,8 @@
             <th></th>
             <th>No</th>
             @forelse ($columns as $column)
-                <th>{{ $column }}</th>
+                <th>{{ is_array($column) ? $column['header'] : $column->header }}</th>
+            @empty
             @endforelse
         </tr>
     </tfoot>
@@ -94,7 +101,7 @@
     
                     // Create input element and add event listener
                     if (index !== 0 && index !== 1 && index !== {{ count($columns) - 1 }}) { // Skip column control (index 0), "No" (index 1), and "Aksi" (last index)
-                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Search ' + title + '" />')
+                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
                             .appendTo($(column.footer()).empty())
                             .on('keyup change clear', function () {
                                 if (column.search() !== this.value) {

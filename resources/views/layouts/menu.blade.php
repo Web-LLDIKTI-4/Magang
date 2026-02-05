@@ -104,7 +104,7 @@
                         <div class="avatar avatar-sm flex-shrink-0 me-2">
                         <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
                         </div>
-                        <span class="ps-1">Data Kecamatan & Desa</span>
+                        <span class="ps-1">Data Ketua Kelompok Magang</span>
                     </div>
                     <ul class="nav flex-column">
                         {{-- <li class="nav-item">
@@ -124,7 +124,7 @@
                         </li> --}}
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola PJ Mahasiswa
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola Ketua Kelompok Magang
                             </a>
                         </li>
                     </ul>
@@ -140,17 +140,17 @@
                 <ul class="nav flex-column">
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogharian') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kegiatan Mahasiswa
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Harian Magang
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogbulanan') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Bulanan Mahasiswa
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Bulanan Magang
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogkehadiran') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kehadiran Mahasiswa
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kehadiran Magang
                         </a>
                     </li>
                     <li class="nav-item">

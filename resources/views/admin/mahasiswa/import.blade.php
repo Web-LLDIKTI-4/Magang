@@ -6,5 +6,7 @@ Gunakan <a href="{{ url('assets/format_doc/format_mahasiswa.xlsx') }}">template<
     @method('PUT')
     <input type="file" name="file" class="form-control form-control-sm">
     <hr>
-    <button type="submit" class="btn btn-primary btn-sm"><i class="ri-save-fill me-1"></i> Simpan</button>
+    <button type="submit" class="btn btn-primary btn-sm">
+        <i class="ri-save-line me-1"></i> Simpan
+    </button>
 </form>

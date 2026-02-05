@@ -36,7 +36,10 @@
         </div>
     </div>
     
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">Simpan</button>
+    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">
+        <i class="ri-save-line me-2"></i>
+        Simpan
+    </button>
 </form>
         
 <script>

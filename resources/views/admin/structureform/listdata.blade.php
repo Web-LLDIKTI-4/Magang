@@ -40,7 +40,11 @@
         </table>
     </div>
     <hr>
-    <a href="{{ url('admstructureform/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>
+    <div>
+        <x-button class="btn-success mb-3 w-fit" route="{{ url('admstructureform/export') }}">
+            <i class="ri-file-excel-2-line me-3"></i> Export Data
+        </x-button>
+    </div>
 </div>
 <script type="text/javascript">
   $(function () {
@@ -77,7 +81,7 @@
         
                         // Create input element and add event listener
                         if (index !== 0 && index !== 10) { // Skip column "No" (index 0)
-                            $('<input type="text" class="form-control form-control-sm p-1" placeholder="Search ' + title + '" />')
+                            $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
                                 .appendTo($(column.footer()).empty())
                                 .on('keyup change clear', function () {
                                     if (column.search() !== this.value) {

@@ -5,11 +5,11 @@
                 <tr>
                     <th width="1">No</th>
                     <th>Id kpicapaian</th>
-                    <th>Desa</th>
-                    <th>PJ Desa</th>
-                    <th>Key performance indicator</th>
+                    <th>Posisi Magang</th>
+                    <th>Ketua Kelompok</th>
+                    <th>KPI</th>
                     <th>Tahapan</th>
-                    <th>Target Key performance indicator</th>
+                    <th>Target KPI</th>
                     <th>Sudah Terlaksana</th>
                     <th>Tautan</th>
                     <th>Permasalahan</th>
@@ -24,11 +24,11 @@
                 <tr>
                     <th width="1">No</th>
                     <th>Id kpicapaian</th>
-                    <th>Desa</th>
-                    <th>PJ Desa</th>
-                    <th>Key performance indicator</th>
+                    <th>Posisi Magang</th>
+                    <th>Ketua Kelompok</th>
+                    <th>KPI</th>
                     <th>Tahapan</th>
-                    <th>Target Key performance indicator</th>
+                    <th>Target KPI</th>
                     <th>Sudah Terlaksana</th>
                     <th>Tautan</th>
                     <th>Permasalahan</th>
@@ -40,7 +40,11 @@
         </table>
     </div>
     <hr>
-    <a href="{{ url('lapcapaiankpi/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>
+    <div>
+        <x-button class="btn-success mb-3 w-fit" route="{{ url('lapcapaiankpi/export') }}">
+            <i class="ri-file-excel-2-line me-3"></i> Export Data
+        </x-button>
+    </div>
 </div>
 <script type="text/javascript">
   $(function () {
@@ -117,7 +121,7 @@
     
                     // Create input element and add event listener
                     if (index !== 0 && index !== 6 && index !== 7) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm" placeholder="Search ' + title + '" />')
+                        $('<input type="text" class="form-control form-control-sm" placeholder="Pencarian" />')
                             .appendTo($(column.footer()).empty())
                             .on('keyup change clear', function () {
                                 if (column.search() !== this.value) {

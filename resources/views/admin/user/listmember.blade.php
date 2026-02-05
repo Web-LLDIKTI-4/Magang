@@ -1,4 +1,4 @@
-    <form method="post" id="form-create" action="{{ url('user/insert') }}">
+<form method="post" id="form-create" action="{{ url('user/insert') }}">
     @csrf
     @method('PUT')
     <div class="table-responsive">
@@ -36,8 +36,11 @@
         </table>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-create" class="btn btn-primary btn-sm">Proses Create User</button>
-    </form>
+    <button type="submit" id="btnSubmit_form-create" class="btn btn-primary btn-sm">
+        <i class="ri-user-add-line me-2"></i>
+        Tambah User
+    </button>
+</form>
 <script>
     
 // Function to uncheck all checkboxes
