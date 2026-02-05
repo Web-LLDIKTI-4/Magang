@@ -16,7 +16,7 @@
                 <div class="d-flex align-items-center mb-6">
                     <div class="avatar">
                         <div class="avatar-initial bg-label-info rounded">
-                        <i class="ri-pencil-ruler-2-line ri-24px"></i>
+                        <i class="ri-user-line ri-24px"></i>
                         </div>
                     </div>
                     <div class="ms-3 d-flex flex-column">
@@ -28,7 +28,7 @@
                 <div class="d-flex align-items-center mb-6">
                     <div class="avatar">
                         <div class="avatar-initial bg-label-info rounded">
-                        <i class="ri-pencil-ruler-2-line ri-24px"></i>
+                        <i class="ri-booklet-line ri-24px"></i>
                         </div>
                     </div>
                     <div class="ms-3 d-flex flex-column">
@@ -55,7 +55,7 @@
                 <div class="d-flex align-items-center">
                     <div class="avatar">
                         <div class="avatar-initial bg-label-info rounded">
-                        <i class="ri-pencil-ruler-2-line ri-24px"></i>
+                        <i class="ri-star-line ri-24px"></i>
                         </div>
                     </div>
                     <div class="ms-3 d-flex flex-column">
@@ -119,7 +119,7 @@
                         <div class="d-flex align-items-center mb-6">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-success rounded">
-                                <i class="ri-bank-card-2-line ri-24px"></i>
+                                <i class="ri-user-line ri-24px"></i>
                                 </div>
                             </div>
                             <div class="ms-3 d-flex flex-column">
@@ -136,7 +136,7 @@
                         <div class="d-flex align-items-center mb-6">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-primary rounded">
-                                <i class="ri-smartphone-line ri-24px"></i>
+                                    <i class="ri-chat-history-line ri-24px"></i>
                                 </div>
                             </div>
                             <div class="ms-3">

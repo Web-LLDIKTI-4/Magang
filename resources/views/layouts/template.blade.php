@@ -38,7 +38,6 @@
     <link rel="stylesheet" href="../../assets/vendor/css/pages/front-page.css" />
 
     <!-- Vendors CSS -->
-
     <link rel="stylesheet" href="../../assets/vendor/libs/nouislider/nouislider.css" />
     <link rel="stylesheet" href="../../assets/vendor/libs/swiper/swiper.css" />    
     <link rel="stylesheet" href="../../assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
@@ -163,7 +162,7 @@
 -->
               </ul>
             </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
+            <div class="col">
               <h6 class="footer-title mb-4 mb-lg-6">Kontak Kami</h6>
               <ul class="list-unstyled mb-0">
                 <li class="mb-4">
