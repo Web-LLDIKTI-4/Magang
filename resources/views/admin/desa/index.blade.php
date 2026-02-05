@@ -1,5 +1,5 @@
 @extends('layouts/template')
-@section('title','Data kelurahan')
+@section('title','Kelurahan')
 @section('container')
 <div class="d-flex mb-4 gap-4">
     <div class="avatar avatar-md">
@@ -11,7 +11,7 @@
         <h5 class="mb-0">
         <span class="align-middle">@yield('title')</span>
         </h5>
-        <span>Data @yield('title')</span>
+        <span>Daftar Kelurahan</span>
     </div>
 </div> 
 
@@ -20,7 +20,7 @@
         <a class="btn btn-sm btn-primary modalButton" href="#modalku" data-bs-toggle="modal" data-src="{{ url('desa/tambah') }}" title="Tambah Data"><i class="ri-add-circle-line me-1"></i>Tambah Data</a>
     </div>
     <div class="card-body">
-        <p id="resultcontent">loding data</p>
+        <p id="resultcontent">loading data</p>
     </div>
 </div>
 <script>

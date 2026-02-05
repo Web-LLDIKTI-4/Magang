@@ -119,7 +119,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profile kelurahan
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profil kelurahan
                             </a>
                         </li>
                         <li class="nav-item">
