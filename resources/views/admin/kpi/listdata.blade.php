@@ -1,62 +1,25 @@
 
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id KPI </th>
-                    <th>KPI</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id KPI </th>
-                    <th>KPI</th>
-                    <th>Aksi</th>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-</div>
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('kpi.listdataserver')"
+    :withSearch="true"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Id KPI'],
+        ['title' => 'KPI', 'priority' => 2],
+        ['title' => 'Aksi', 'priority' => 1],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'id_kpi', 'name' => 'id_kpi', 'visible' => false],
+        ['data' => 'nama_kpi', 'name' => 'nama_kpi'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+    ]"
+/>
+
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('kpi.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'id_kpi', name: 'id_kpi', visible: false}, 
-            {data: 'nama_kpi', name: 'nama_kpi'},
-            {data: 'action', name: 'action', orderable: false, searchable: false},
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    var title = column.footer().textContent;
-    
-                    // Create input element and add event listener
-                    if (index !== 0 && index !== 5) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
-                            .appendTo($(column.footer()).empty())
-                            .on('keyup change clear', function () {
-                                if (column.search() !== this.value) {
-                                    column.search(this.value).draw();
-                                }
-                            });
-                    }
-                });
-        }
-    });
-
+    var table = $('#dataTable').DataTable();
 
     // Menangani klik tombol hapus
     $("body").on('click','[id^=hapus]', function() {

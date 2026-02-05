@@ -1,83 +1,49 @@
 @if(Auth::user()->role == 'dpl')
 <div class="alert alert-info"> (Info DPL) Jika mahasiswa belum masuk ke daftar silahkan kelola melalui menu "<a href="{{ url('dplmentoring') }}">Kelola Data Mentoring Mahasiswa</a>"</div>
 @endif
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-bordered table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Bulan</th>
-                    <th>Nama</th>
-                    <th>Deskripsi</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Bulan</th>
-                    <th>Nama</th>
-                    <th>Deskripsi</th>
-                    <th>Aksi</th>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-    <hr>
-    <div>
-        <x-button class="btn-success mb-3 w-fit" route="{{ url('admlaporandpl/export') }}">
-            <i class="ri-file-excel-2-line me-3"></i> Export Data
-        </x-button>
-    </div>
+
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('admlaporandpl.listdataserver')"
+    :withSearch="false"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Bulan', 'priority' => 2],
+        ['title' => 'Nama', 'priority' => 2],
+        ['title' => 'Deskripsi'],
+        ['title' => 'Aksi'],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'nama_bulan', 'name' => 'nama_bulan'],
+        ['data' => 'nama_dpl', 'name' => 'nama_dpl'],
+        ['data' => 'deskripsi', 'name' => 'deskripsi'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false, 'visible' => false],
+    ]"
+/>
+
+<hr>
+<div>
+    <x-button class="btn-success mb-3 w-fit" route="{{ url('admlaporandpl/export') }}">
+        <i class="ri-file-excel-2-line me-3"></i> Export Data
+    </x-button>
 </div>
 
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('admlaporandpl.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'nama_bulan', name: 'nama_bulan'},
-            {data: 'nama_dpl', name: 'nama_dpl'},
-            {
-                data: 'deskripsi',
-                name: 'deskripsi',
-                render: function (data, type, row) {
-                    // Membuat sebuah div sementara untuk membersihkan tag HTML
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return strippedText;
-                }
-            },
-            {data: 'action', name: 'action', orderable: false, searchable: false, visible:false},
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    var title = column.footer().textContent;
+    var table = $('#dataTable').DataTable();
     
-                    // Create input element and add event listener
-                    if (index !== 0 && index !== 6) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
-                            .appendTo($(column.footer()).empty())
-                            .on('keyup change clear', function () {
-                                if (column.search() !== this.value) {
-                                    column.search(this.value).draw();
-                                }
-                            });
-                    }
-                });
-        }
+    // Custom render for deskripsi column
+    table.on('draw', function () {
+        table.column(3).nodes().each(function(cell, i) {
+            var data = table.cell(cell).data();
+            if (data) {
+                var tempDiv = document.createElement('div');
+                tempDiv.innerHTML = data;
+                var strippedText = tempDiv.textContent || tempDiv.innerText || '';
+                $(cell).html(strippedText);
+            }
+        });
     });
   });
 </script>

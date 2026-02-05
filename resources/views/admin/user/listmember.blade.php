@@ -13,25 +13,7 @@
                 </tr>
             </thead>
             <tbody>
-                @if($data->isEmpty())
-                    
-                @else
-                    @foreach($data as $mahasiswa)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>{{ $mahasiswa->nim }}</td>
-                            <td>{{ $mahasiswa->nama }}</td>
-                            <td>
-                                @if($mahasiswa->sp && $mahasiswa->sp->nm_lemb)
-                                    {{ $mahasiswa->sp->nm_lemb }}
-                                @else
-                                    {{ $mahasiswa->kodept }}
-                                @endif
-                            </td>
-                            <td><input type="checkbox" name="createuser[]" value="{{ $mahasiswa->email }}"></td>
-                        </tr>
-                    @endforeach
-                @endif
+                {{-- Content loaded via AJAX --}}
             </tbody>
         </table>
     </div>
@@ -72,6 +54,16 @@ $(function () {
     let checkedState = getCheckedState(); // Initialize checked state
 
     let table = $('#tabel-data').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('user.getdatamemberserver') }}",
+        columns: [
+            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+            { data: 'nim', name: 'nim' },
+            { data: 'nama', name: 'nama' },
+            { data: 'perguruan_tinggi', name: 'perguruan_tinggi', orderable: false },
+            { data: 'checkbox', name: 'checkbox', orderable: false, searchable: false }
+        ],
         paging: true,
         lengthChange: true,
         searching: true,
@@ -79,7 +71,6 @@ $(function () {
         info: true,
         autoWidth: false,
         responsive: true,
-        serverSide: false,
         language: {
             "zeroRecords": "Tidak ada data yang ditemukan",
             "infoEmpty": "Tidak ada data yang tersedia",
@@ -90,6 +81,15 @@ $(function () {
         ],
         initComplete: function () {
             // Restore checked state on page load
+            $("input[name='createuser[]']").each(function () {
+                var nip = $(this).val();
+                if (checkedState[nip]) {
+                    $(this).prop('checked', true);
+                }
+            });
+        },
+        drawCallback: function () {
+            // Restore checked state after table redraw
             $("input[name='createuser[]']").each(function () {
                 var nip = $(this).val();
                 if (checkedState[nip]) {

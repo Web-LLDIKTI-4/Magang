@@ -27,7 +27,7 @@
                 {{ session('error') }}
             </div>
         @endif
-        <p id="resultcontent">loding data</p>
+        <x-loading />
     </div>
 </div>
 <script>

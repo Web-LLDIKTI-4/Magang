@@ -1,83 +1,39 @@
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id kpitarget</th>
-                    <th>Key performance indicator</th>
-                    <th>Tahapan</th>
-                    <th>Target Key performance indicator</th>
-                    <th>Persen</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id kpitarget</th>
-                    <th>Key performance indicator</th>
-                    <th>Tahapan</th>
-                    <th>Target Key performance indicator</th>
-                    <th>Persen</th>
-                    <th>Aksi</th>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-</div>
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('kpitarget.listdataserver')"
+    :withSearch="true"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Id kpitarget'],
+        ['title' => 'Key performance indicator', 'priority' => 2],
+        ['title' => 'Tahapan'],
+        ['title' => 'Target Key performance indicator'],
+        ['title' => 'Persen'],
+        ['title' => 'Aksi', 'priority' => 1],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'id_target', 'name' => 'id_target', 'visible' => false],
+        ['data' => 'nama_kpi', 'name' => 'nama_kpi'],
+        ['data' => 'tahapan', 'name' => 'tahapan'],
+        ['data' => 'nama_kpitarget', 'name' => 'nama_kpitarget'],
+        ['data' => 'persen', 'name' => 'persen'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+    ]"
+/>
+
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('kpitarget.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'id_target', name: 'id_target', visible:false},
-            {data: 'nama_kpi', name: 'nama_kpi'},
-            {data: 'tahapan', name: 'tahapan'},               
-            {data: 'nama_kpitarget', name: 'nama_kpitarget'},
-            {data: 'persen', name: 'persen', width:'10%'},
-            {data: 'action', name: 'action', orderable: false, searchable: false},
-        ],
-        columnDefs: [
-            {
-                render: function (data, type, full, meta) {
-                    return "<div class='text-wrap'>" + data + "</div>";
-                },
-                targets: 4
-            }
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    var title = column.footer().textContent;
+    var table = $('#dataTable').DataTable();
     
-                    // Create input element and add event listener
-                    if (index !== 0 && index !== 6) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
-                            .appendTo($(column.footer()).empty())
-                            .on('keyup change clear', function () {
-                                if (column.search() !== this.value) {
-                                    column.search(this.value).draw();
-                                }
-                            });
-                    }
-                });
-        },
-        layout: {
-            top1: {
-                searchPanes: {
-                    viewTotal: true
-                }
+    // Custom render for nama_kpitarget column (index 4)
+    table.on('draw', function () {
+        table.column(4).nodes().each(function(cell, i) {
+            var data = table.cell(cell).data();
+            if (data) {
+                $(cell).html("<div class='text-wrap'>" + data + "</div>");
             }
-        }
+        });
     });
   });
 </script>

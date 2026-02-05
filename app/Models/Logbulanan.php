@@ -7,8 +7,6 @@ class Logbulanan extends Model
     protected $table = 'logkegiatan_bulanan';
     protected $primaryKey = 'id_logbulanan'; 
     protected $guarded = [];
-    
-    protected $with = ['mahasiswa','dplmentoring'];
 
     public function mahasiswa()
     {

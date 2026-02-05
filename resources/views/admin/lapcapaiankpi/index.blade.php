@@ -7,9 +7,7 @@
 />
 
 <div class="card">
-    <div class="card-body">
-        <p id="resultcontent">loding data</p>
-    </div>
+    <x-loading />
 </div>
 <script>
 $(function(){

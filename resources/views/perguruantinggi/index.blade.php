@@ -21,9 +21,7 @@
             </a>
         </div>
     </div>
-    <div class="card-body">
-        <p id="resultcontent">loading user</p>
-    </div>
+    <x-loading />
 </div>
 <script>
     $(function(){

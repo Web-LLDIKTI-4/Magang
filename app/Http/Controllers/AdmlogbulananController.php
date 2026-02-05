@@ -23,44 +23,45 @@ class AdmlogbulananController extends Controller
     }
     public function listdataserver(Request $request)
     {
+        if (Auth::check() && Auth::user()->role == 'dpl') {
+            $data = Logbulanan::with(['mahasiswa.sp', 'dplmentoring'])
+                ->whereHas('dplmentoring', function ($query) {
+                    $query->where('email_dpl', Auth::user()->email);
+                })
+                ->get();
+        } else {
+            $data = Logbulanan::with(['mahasiswa.sp'])->get();
+        }           
 
-        if ($request->ajax()) {
-            if (Auth::check() && Auth::user()->role == 'dpl') {
-                $data = Logbulanan::with(['mahasiswa', 'dplmentoring'])
-                    ->whereHas('dplmentoring', function ($query) {
-                        $query->where('email_dpl', Auth::user()->email);
-                    })
-                    ->get();
-            } else {
-                $data = Logbulanan::with(['mahasiswa'])->get();
-            }           
-
-            return Datatables::of($data)
-                ->addIndexColumn()
-                ->addColumn('nama_mahasiswa', function($row){
-                    return $row->mahasiswa->nama;
-                })
-                ->addColumn('nm_lemb', function($row){
-                    return $row->mahasiswa->sp->nm_lemb;
-                })
-                ->addColumn('deskripsi', function($row){
-                    return $row->deskripsi.'<br><a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>';
-                })
-                ->addColumn('nama_bulan', function($row){
-                    return Carbon::create()->month($row->bulan)->format('F');
-                })
-                ->addColumn('action', function($row){
-                    $actionBtn = '<div class="d-felx">';
-                    if (Auth::check() && Auth::user()->role == 'dpl') {
-                        $actionBtn.= '<a href="#modalku" data-bs-toggle="modal" data-src="'.url('admlogbulanan/formpenilaian/'.$row->id_logbulanan.'').'" class="modalButton p-0 m-0" title="Penilaian">berikan <br>penilaian</a>';
-                    }
-                    $actionBtn.= '<hr> <h4>'.$row->nilai.'</h4>';
-                    $actionBtn.= '</div>';
-                    return $actionBtn;
-                })
-                ->rawColumns(['action'])
-                ->make(true);
-        }
+        return Datatables::of($data)
+            ->addIndexColumn()
+            ->addColumn('nama_mahasiswa', function($row){
+                return $row->mahasiswa ? $row->mahasiswa->nama : '-';
+            })
+            ->addColumn('nm_lemb', function($row){
+                return ($row->mahasiswa && $row->mahasiswa->sp) ? $row->mahasiswa->sp->nm_lemb : '-';
+            })
+            ->addColumn('deskripsi', function($row){
+                $desc = $row->deskripsi ?? '';
+                if ($row->tautan) {
+                    $desc .= '<br><a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>';
+                }
+                return $desc;
+            })
+            ->addColumn('nama_bulan', function($row){
+                return $row->bulan ? Carbon::create()->month($row->bulan)->format('F') : '-';
+            })
+            ->addColumn('action', function($row){
+                $actionBtn = '<div class="d-felx">';
+                if (Auth::check() && Auth::user()->role == 'dpl') {
+                    $actionBtn.= '<a href="#modalku" data-bs-toggle="modal" data-src="'.url('admlogbulanan/formpenilaian/'.$row->id_logbulanan.'').'" class="modalButton p-0 m-0" title="Penilaian">berikan <br>penilaian</a>';
+                }
+                $actionBtn.= '<hr> <h4>'.($row->nilai ?? '0').'</h4>';
+                $actionBtn.= '</div>';
+                return $actionBtn;
+            })
+            ->rawColumns(['action', 'deskripsi'])
+            ->make(true);
     }
     public function export(){
         return Excel::download(new LogbulananmhsExport, 'logbulanan_mahasiswa.xlsx');

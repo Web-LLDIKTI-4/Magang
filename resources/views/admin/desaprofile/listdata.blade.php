@@ -1,97 +1,44 @@
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-bordered table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id profile</th>
-                    <th>Tahun</th>
-                    <th>Desa</th>
-                    <th>Potensi</th>
-                    <th>Masalah</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id profile</th>
-                    <th>Tahun</th>
-                    <th>Desa</th>
-                    <th>Potensi</th>
-                    <th>Masalah</th>
-                    <th>Aksi</th>      
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-</div>
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('desaprofile.listdataserver')"
+    :withSearch="true"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Id profile'],
+        ['title' => 'Tahun', 'priority' => 2],
+        ['title' => 'Desa', 'priority' => 2],
+        ['title' => 'Potensi'],
+        ['title' => 'Masalah'],
+        ['title' => 'Aksi', 'priority' => 1],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'id_profile', 'name' => 'id_profile', 'visible' => false],
+        ['data' => 'tahun', 'name' => 'tahun'],
+        ['data' => 'desa', 'name' => 'desa'],
+        ['data' => 'potensi', 'name' => 'potensi'],
+        ['data' => 'masalah', 'name' => 'masalah'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+    ]"
+/>
+
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('desaprofile.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'id_profile', name: 'id_profile', visible:false},
-            {data: 'tahun', name: 'tahun'},
-            {data: 'desa', name: 'desa'},
-            {data: 'potensi', name: 'potensi'},
-            {data: 'masalah', name: 'masalah'},
-            {data: 'action', name: 'action', orderable: false, searchable: false},
-        ],
-        columnDefs: [
-            {
-                render: function (data, type, full, meta) {
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return "<div class='text-wrap'>" + strippedText + "</div>";
-                },
-                targets: 4
-            },
-            {
-                render: function (data, type, full, meta) {
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return "<div class='text-wrap'>" + strippedText + "</div>";
-                },
-                targets: 5
-            }
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    var title = column.footer().textContent;
+    var table = $('#dataTable').DataTable();
     
-                    // Create input element and add event listener
-                    if (index !== 0 && index !== 6) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
-                            .appendTo($(column.footer()).empty())
-                            .on('keyup change clear', function () {
-                                if (column.search() !== this.value) {
-                                    column.search(this.value).draw();
-                                }
-                            });
-                    }
-                });
-        },
-        layout: {
-            top1: {
-                searchPanes: {
-                    viewTotal: true
+    // Custom render for potensi (index 4) and masalah (index 5) columns
+    table.on('draw', function () {
+        [4, 5].forEach(function(colIndex) {
+            table.column(colIndex).nodes().each(function(cell, i) {
+                var data = table.cell(cell).data();
+                if (data) {
+                    var tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = data;
+                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
+                    $(cell).html("<div class='text-wrap'>" + strippedText + "</div>");
                 }
-            }
-        }
+            });
+        });
     });
   });
 </script>

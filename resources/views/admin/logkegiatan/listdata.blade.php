@@ -1,51 +1,52 @@
 <div class="alert alert-info"> (Info DPL) Jika mahasiswa belum masuk ke daftarsilahkan kelola melalui menu "<a href="{{ url('dplmentoring') }}">Kelola Data Mentoring Mahasiswa</a>"</div>
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-bordered table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Tanggal</th>
-                    <th>Nama</th>
-                    <th>Perguruan Tinggi</th>
-                    <th>Deskripsi</th>
-                    <th>KPI</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </div>
-    <hr>
-    <a href="{{ url('admlogkegiatan/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>
+
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('admlogkegiatan.listdataserver')"
+    :withSearch="false"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Tanggal', 'priority' => 2],
+        ['title' => 'Nama', 'priority' => 2],
+        ['title' => 'Perguruan Tinggi'],
+        ['title' => 'Deskripsi'],
+        ['title' => 'KPI'],
+        ['title' => 'Aksi'],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'tanggal', 'name' => 'tanggal'],
+        ['data' => 'nama_mahasiswa', 'name' => 'nama_mahasiswa'],
+        ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
+        ['data' => 'deskripsi', 'name' => 'deskripsi'],
+        ['data' => 'nama_kpi', 'name' => 'nama_kpi'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false, 'visible' => false],
+    ]"
+/>
+
+<hr>
+<div>
+    <x-button class="btn btn-success btn-sm" :route="route('admlogkegiatan.export')">
+        <i class="ri-export-line me-2"></i>
+        Export Data
+    </x-button>
 </div>
+
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('admlogkegiatan.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'tanggal', name: 'tanggal'},
-            {data: 'nama_mahasiswa', name: 'nama_mahasiswa'},
-            {data: 'nm_lemb', name: 'nm_lemb'},
-            {
-                data: 'deskripsi',
-                name: 'deskripsi',
-                render: function (data, type, row) {
-                    // Membuat sebuah div sementara untuk membersihkan tag HTML
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return strippedText;
-                }
-            },
-            {data: 'nama_kpi', name: 'nama_kpi'},
-            {data: 'action', name: 'action', orderable: false, searchable: false, visible:false},
-        ]
+    var table = $('#dataTable').DataTable();
+    
+    // Custom render for deskripsi column
+    table.on('draw', function () {
+        table.column(4).nodes().each(function(cell, i) {
+            var data = table.cell(cell).data();
+            if (data) {
+                var tempDiv = document.createElement('div');
+                tempDiv.innerHTML = data;
+                var strippedText = tempDiv.textContent || tempDiv.innerText || '';
+                $(cell).html(strippedText);
+            }
+        });
     });
   });
 </script>

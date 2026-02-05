@@ -14,7 +14,7 @@
             @endforeach
         @endif
         </select>
-        <label>Desa</label>
+        <label>Posisi Magang</label>
        <!-- <input type="hidden" name="id_desa" value="{{$data->id_desa}}"/> -->
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
@@ -25,8 +25,11 @@
             @endforeach
         @endif
         </select>
-        <label>PJ Desa</label>
+        <label>Ketua Kelompok Magang</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-ubah" class="btn btn-sm btn-primary">Simpan</button>
+    <button type="submit" id="btnSubmit_form-ubah" class="btn btn-sm btn-primary">
+        <i class="ri-save-line me-2"></i>
+        Simpan
+    </button>
 </form>

@@ -40,14 +40,14 @@ class MahasiswaController extends Controller
                     $csrf = csrf_field();
                     $methodField = method_field('PUT');
             
-                    $actionBtn = '<div class="d-felx">'.
-                                     '<form method="POST" action="'.url('mahasiswa/destroy').'" id="hapusmhs-'.$row->id_mahasiswa.'">
-                                     <input type="hidden" name="id_mahasiswa" value="'.$row->id_mahasiswa.'">'.
-                                         $csrf.
-                                         $methodField.
-                                         '<button type="submit" id="btnSubmit_hapusmhs-'.$row->id_mahasiswa.'" class="btn p-0 m-0"><small>Hapus<small></button>'.
-                                     '</form>'.
-                                 '</div>';
+                    $actionBtn = '<div class="d-flex">'.
+                                        '<form method="POST" action="'.url('mahasiswa/destroy').'" id="hapusmhs-'.$row->id_mahasiswa.'">
+                                        <input type="hidden" name="id_mahasiswa" value="'.$row->id_mahasiswa.'">'.
+                                            $csrf.
+                                            $methodField.
+                                            '<button type="submit" id="btnSubmit_hapusmhs-'.$row->id_mahasiswa.'" class="btn p-0 m-0"><small>Hapus<small></button>'.
+                                        '</form>'.
+                                    '</div>';
                     return $actionBtn;
                 })
                 ->rawColumns(['action'])

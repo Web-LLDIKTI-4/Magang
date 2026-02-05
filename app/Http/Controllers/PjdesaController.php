@@ -26,12 +26,12 @@ class PjdesaController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = Pjdesa::get();
+            $data = Pjdesa::with(['desa.kecamatan', 'mahasiswa.sp'])->get();
 
             return Datatables::of($data)
                 ->addIndexColumn()
                 ->addColumn('kecamatan', function ($row) {
-                    return optional($row->desa)->kecamatan->kecamatan ?? '';
+                    return $row->desa->kecamatan->kecamatan ?? '';
                 })
                 ->addColumn('desa', function ($row) {
                     return optional($row->desa)->desa ?? '';
@@ -43,7 +43,14 @@ class PjdesaController extends Controller
                     return $nama.' | '.$lemb;
                 })
                 ->addColumn('action', function ($row) {
-                    $actionBtn = '<div class="d-felx"><a href="#modalku" data-bs-toggle="modal" class="modalButton p-0 m-0" data-src="'.url('pjdesa/edit/'.$row->id_pjdesa).'" title="Edit Data"><i class="ri-edit-box-line text-success"></i></a> <a href="javascript:void(0)" id="hapus_'.$row->id_pjdesa.'"  class="p-0 m-0"><i class="ri-delete-bin-3-line text-danger"></i></a></div>';
+                    $actionBtn = '<div class="d-flex">
+                        <a href="#modalku" data-bs-toggle="modal" class="modalButton p-0 m-0" data-src="'.url('pjdesa/edit/'.$row->id_pjdesa).'" title="Edit Data">
+                            <i class="ri-edit-box-line text-success"></i>
+                        </a> 
+                        <a href="javascript:void(0)" id="hapus_'.$row->id_pjdesa.'"  class="p-0 m-0">
+                            <i class="ri-delete-bin-3-line text-danger"></i>
+                        </a>
+                    </div>';
 
                     return $actionBtn;
                 })

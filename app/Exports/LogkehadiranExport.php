@@ -3,18 +3,15 @@
 namespace App\Exports;
 
 use App\Models\Kehadiran;
+use App\Models\Dplmentoring;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Support\Facades\Auth;
 
 class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
 {
-    protected $email;
     private $index = 0;
-    public function __construct($email)
-    {
-        $this->email = $email;
-    }
 
     /**
      * Mengambil koleksi data dari model Kehadiran
@@ -23,8 +20,16 @@ class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
      */
     public function collection()
     {
-        // Ambil data berdasarkan email jika diperlukan
-        return Kehadiran::where('email', $this->email)->get();
+        // Ambil data sesuai dengan role user
+        if (Auth::check() && Auth::user()->role == 'dpl') {
+            return Kehadiran::with(['mahasiswa', 'dplmentoring'])
+                ->whereHas('dplmentoring', function ($query) {
+                    $query->where('email_dpl', Auth::user()->email);
+                })
+                ->get();
+        } else {
+            return Kehadiran::with(['mahasiswa'])->get();
+        }
     }
 
     /**
@@ -37,10 +42,10 @@ class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
         return [
             'No',
             'Tanggal',
-            'Status Kehadiran',
+            'Nama Mahasiswa',
+            'Perguruan Tinggi',
             'Jam Masuk',
             'Jam Pulang',
-            // Tambahkan judul kolom lain sesuai kebutuhan
         ];
     }
 
@@ -54,12 +59,12 @@ class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
     {
         $this->index++; // Increment index setiap kali map dipanggil
         return [
-            'No' => $this->index,
-            'Tanggal' => $item->tanggal,
-            'Status Kehadiran' => $item->status_kehadiran,
-            'Jam Masuk' => $item->waktu_masuk,
-            'Jam Pulang' => $item->waktu_pulang,
-            // Tambahkan kolom lain sesuai kebutuhan
+            $this->index,
+            $item->tanggal,
+            $item->mahasiswa->nama ?? '-',
+            $item->mahasiswa->sp->nm_lemb ?? '-',
+            $item->waktu_masuk,
+            $item->waktu_pulang,
         ];
     }
 }

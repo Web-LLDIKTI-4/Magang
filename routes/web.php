@@ -1,7 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\AdmevaluasikegiatanController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -12,51 +11,46 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\PerguruantinggiController;
-use App\Http\Controllers\MahasiswaController;
-use App\Http\Controllers\LogkehadiranController;
-use App\Http\Controllers\KpiController;
-use App\Http\Controllers\KpitargetController;
-use App\Http\Controllers\KpicapaianController;
-use App\Http\Controllers\LapcapaiankpiController;
-use App\Http\Controllers\NilaifreeformController;
-
-use App\Http\Controllers\LogkegiatanController;
+use App\Http\Controllers\AdmfreeformController;
+use App\Http\Controllers\AdmlaporandplController;
+use App\Http\Controllers\AdmlogbulananController;
+use App\Http\Controllers\AdmlogharianController;
 use App\Http\Controllers\AdmlogkegiatanController;
 use App\Http\Controllers\AdmlogkehadiranController;
-use App\Http\Controllers\AdmlogbulananController;
-use App\Http\Controllers\DpllaporanController;
-use App\Http\Controllers\DplmentoringController;
-use App\Http\Controllers\DplkonversinilaiController;
-use App\Http\Controllers\DplfreeformController;
-
-use App\Http\Controllers\KecamatanController;
-use App\Http\Controllers\DesaController;
-use App\Http\Controllers\PjdesaController;
-use App\Http\Controllers\DesaprofileController;
-
-use App\Http\Controllers\LogbulananController;
-use App\Http\Controllers\MhsprofileController;
-use App\Http\Controllers\SettingController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\PtpesertaController;
-use App\Http\Controllers\AdmlaporandplController;
-
-use App\Http\Controllers\AdmlogharianController;
-use App\Http\Controllers\TugasakhirController;
-use App\Http\Controllers\LaptugasakhirController;
-use App\Http\Controllers\DpllaptugasakhirController;
 use App\Http\Controllers\AdmstructureformController;
-use App\Http\Controllers\AdmfreeformController;
-use App\Http\Controllers\AdmevaluasikegiatanController;
+use App\Http\Controllers\DesaController;
+use App\Http\Controllers\DesaprofileController;
+use App\Http\Controllers\DplfreeformController;
+use App\Http\Controllers\DplkonversinilaiController;
+use App\Http\Controllers\DpllaporanController;
+use App\Http\Controllers\DpllaptugasakhirController;
+use App\Http\Controllers\DplmentoringController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KecamatanController;
+use App\Http\Controllers\KpicapaianController;
+use App\Http\Controllers\KpiController;
+use App\Http\Controllers\KpitargetController;
+use App\Http\Controllers\LapcapaiankpiController;
+use App\Http\Controllers\LaptugasakhirController;
+use App\Http\Controllers\LogbulananController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LogkegiatanController;
+use App\Http\Controllers\LogkehadiranController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MhsprofileController;
+use App\Http\Controllers\NilaifreeformController;
+use App\Http\Controllers\PerguruantinggiController;
+use App\Http\Controllers\PjdesaController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PtevaluasikegiatanController;
 use App\Http\Controllers\PtmahasiswaController;
+use App\Http\Controllers\PtpesertaController;
 use App\Http\Controllers\PttugasakhirController;
-
 use App\Http\Controllers\SaranController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\TugasakhirController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('login');
@@ -65,14 +59,14 @@ Route::get('/', function () {
 Route::get('logout', [LoginController::class, 'logout']);
 Route::put('login', [LoginController::class, 'proseslogin']);
 Route::get('login', [LoginController::class, 'index'])->name('login');
-//Route::get('login/createuser', [LoginController::class, 'createuser']);
+// Route::get('login/createuser', [LoginController::class, 'createuser']);
 Route::put('saran/insert', [SaranController::class, 'insert']);
 
 Route::get('ptpeserta', [PtpesertaController::class, 'index']);
 Route::get('ptpeserta/listdata', [PtpesertaController::class, 'listdata'])->name('ptpeserta.listdata');
 Route::get('ptpeserta/listdataserver', [PtpesertaController::class, 'listdataserver'])->name('ptpeserta.listdataserver');
 
-Route::group(['middleware' => ['auth']], function() { 
+Route::group(['middleware' => ['auth']], function () {
     Route::get('home', [HomeController::class, 'index']);
     Route::get('setting', [SettingController::class, 'index']);
     Route::put('setting/update', [SettingController::class, 'update']);
@@ -81,7 +75,9 @@ Route::group(['middleware' => ['auth']], function() {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('user', [UserController::class, 'index']);
     Route::get('user/listdata', [UserController::class, 'listdata']);
+    Route::get('user/listdataserver', [UserController::class, 'listdataserver'])->name('user.listdataserver');
     Route::get('user/getdatamember', [UserController::class, 'getdatamember']);
+    Route::get('user/getdatamemberserver', [UserController::class, 'getdatamemberserver'])->name('user.getdatamemberserver');
     Route::put('user/insert', [UserController::class, 'insert']);
     Route::get('user/adduser', [UserController::class, 'adduser']);
     Route::put('user/insertuser', [UserController::class, 'insertuser']);
@@ -118,11 +114,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('kpitarget/update', [KpitargetController::class, 'update']);
     Route::put('kpitarget/destroy', [KpitargetController::class, 'destroy']);
 
-    //semua route dalam grup ini hanya bisa diakses oleh operator
-    
+    // semua route dalam grup ini hanya bisa diakses oleh operator
+
     Route::get('admlaporandpl', [AdmlaporandplController::class, 'index']);
     Route::get('admlaporandpl/listdata', [AdmlaporandplController::class, 'listdata'])->name('admlaporandpl.listdata');
-    Route::get('admlaporandpl/listdataserver', [AdmlaporandplController::class, 'listdataserver'])->name('admlaporandpl.listdataserver');;
+    Route::get('admlaporandpl/listdataserver', [AdmlaporandplController::class, 'listdataserver'])->name('admlaporandpl.listdataserver');
     Route::get('admlaporandpl/export', [AdmlaporandplController::class, 'export']);
 
     Route::get('admlogharian', [AdmlogharianController::class, 'index']);
@@ -177,7 +173,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admstructureform/listdata', [AdmstructureformController::class, 'listdata'])->name('admstructureform.listdata');
     Route::get('admstructureform/listdataserver', [AdmstructureformController::class, 'listdataserver'])->name('admstructureform.listdataserver');
     Route::get('admstructureform/export', [AdmstructureformController::class, 'export']);
-    
+
     Route::get('admfreeform', [AdmfreeformController::class, 'index']);
     Route::get('admfreeform/listdata', [AdmfreeformController::class, 'listdata'])->name('admfreeform.listdata');
     Route::get('admfreeform/listdataserver', [AdmfreeformController::class, 'listdataserver'])->name('admfreeform.listdataserver');
@@ -202,10 +198,10 @@ Route::middleware(['auth', 'role:dpl,admin'])->group(function () {
     Route::get('profile/uploadpoto', [ProfileController::class, 'uploadpoto'])->name('profile.uploadpoto');
     Route::put('profile/prosesuploadpoto', [ProfileController::class, 'prosesuploadpoto']);
     Route::put('profile/update', [ProfileController::class, 'update']);
-    
+
     Route::get('perguruantinggi', [PerguruantinggiController::class, 'index']);
     Route::get('perguruantinggi/listdata', [PerguruantinggiController::class, 'listdata'])->name('perguruantinggi.listdata');
-    Route::get('perguruantinggi/listdataserver', [PerguruantinggiController::class, 'listdataserver'])->name('perguruantinggi.listdataserver');;
+    Route::get('perguruantinggi/listdataserver', [PerguruantinggiController::class, 'listdataserver'])->name('perguruantinggi.listdataserver');
     Route::put('perguruantinggi/getdata', [PerguruantinggiController::class, 'getdata']);
     Route::get('perguruantinggi/tambah', [PerguruantinggiController::class, 'tambah']);
     Route::put('perguruantinggi/insert', [PerguruantinggiController::class, 'insert']);
@@ -213,18 +209,19 @@ Route::middleware(['auth', 'role:dpl,admin'])->group(function () {
     Route::get('admlogkegiatan', [AdmlogkegiatanController::class, 'index']);
     Route::get('admlogkegiatan/listdata', [AdmlogkegiatanController::class, 'listdata'])->name('admlogkegiatan.listdata');
     Route::get('admlogkegiatan/listdataserver', [AdmlogkegiatanController::class, 'listdataserver'])->name('admlogkegiatan.listdataserver');
-    Route::get('admlogkegiatan/export', [AdmlogkegiatanController::class, 'export']);
- 
+    Route::get('admlogkegiatan/export', [AdmlogkegiatanController::class, 'export'])->name('admlogkegiatan.export');
+
     Route::get('admlogbulanan', [AdmlogbulananController::class, 'index']);
     Route::get('admlogbulanan/listdata', [AdmlogbulananController::class, 'listdata'])->name('admlogbulanan.listdata');
     Route::get('admlogbulanan/listdataserver', [AdmlogbulananController::class, 'listdataserver'])->name('admlogbulanan.listdataserver');
-    Route::get('admlogbulanan/export', [AdmlogbulananController::class, 'export']);
+    Route::get('admlogbulanan/export', [AdmlogbulananController::class, 'export'])->name('admlogbulanan.export');
     Route::get('admlogbulanan/formpenilaian/{id}', [AdmlogbulananController::class, 'formpenilaian']);
     Route::put('admlogbulanan/updatenilai', [AdmlogbulananController::class, 'updatenilai']);
-    
+
     Route::get('admlogkehadiran', [AdmlogkehadiranController::class, 'index']);
     Route::get('admlogkehadiran/listdata', [AdmlogkehadiranController::class, 'listdata'])->name('admlogkehadiran.listdata');
     Route::get('admlogkehadiran/listdataserver', [AdmlogkehadiranController::class, 'listdataserver'])->name('admlogkehadiran.listdataserver');
+    Route::get('admlogkehadiran/export', [AdmlogkehadiranController::class, 'export'])->name('admlogkehadiran.export');
 
     Route::get('lapcapaiankpi', [LapcapaiankpiController::class, 'index']);
     Route::get('lapcapaiankpi/listdata', [LapcapaiankpiController::class, 'listdata'])->name('lapcapaiankpi.listdata');
@@ -249,7 +246,7 @@ Route::middleware(['auth', 'role:dpl'])->group(function () {
     Route::get('dplmentoring/nilaifreeform/{id_mahasiswa}', [DplmentoringController::class, 'nilaifreeform']);
     Route::get('dplmentoring/nilaikonversi/{id_mahasiswa}', [DplmentoringController::class, 'nilaikonversi']);
     Route::get('dplmentoring/freeform/{id_mahasiswa}', [DplmentoringController::class, 'freeform']);
-    
+
     Route::get('dplkonversinilai', [DplkonversinilaiController::class, 'index']);
     Route::get('dplkonversinilai/listdata', [DplkonversinilaiController::class, 'listdata'])->name('dplkonversinilai.listdata');
     Route::get('dplkonversinilai/listdataserver', [DplkonversinilaiController::class, 'listdataserver'])->name('dplkonversinilai.listdataserver');
@@ -283,7 +280,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('logkehadiran/tambahizin', [LogkehadiranController::class, 'tambahizin']);
     Route::put('logkehadiran/insertizin', [LogkehadiranController::class, 'insertizin']);
     Route::get('logkehadiran/export', [LogkehadiranController::class, 'export']);
-    //semua route dalam grup ini hanya bisa diakses siswa
+    // semua route dalam grup ini hanya bisa diakses siswa
 
     Route::get('logkegiatan', [LogkegiatanController::class, 'index']);
     Route::get('logkegiatan/listdata', [LogkegiatanController::class, 'listdata'])->name('logkegiatan.listdata');
@@ -309,7 +306,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::put('logbulanan/insert', [LogbulananController::class, 'insert']);
     Route::put('logbulanan/destroy', [LogbulananController::class, 'destroy']);
     Route::get('logbulanan/listdata', [LogbulananController::class, 'listdata']);
-    
+
     Route::get('mhsprofile', [MhsprofileController::class, 'index']);
     Route::get('mhsprofile/data', [MhsprofileController::class, 'data']);
     Route::get('mhsprofile/getPoto', [MhsprofileController::class, 'getPoto'])->name('mhsprofile.getPoto');
@@ -322,7 +319,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('nilaifreeform', [NilaifreeformController::class, 'index']);
     Route::get('nilaifreeform/nilaikonversi', [NilaifreeformController::class, 'nilaikonversi']);
     Route::get('nilaifreeform/freeform', [NilaifreeformController::class, 'freeform']);
-    //tugas akhir
+    // tugas akhir
     Route::get('tugasakhir', [TugasakhirController::class, 'index']);
     Route::get('tugasakhir/listdata', [TugasakhirController::class, 'listdata']);
     Route::get('tugasakhir/tambah', [TugasakhirController::class, 'tambah']);
@@ -339,7 +336,7 @@ Route::middleware(['auth', 'role:pt'])->group(function () {
     Route::get('ptmahasiswa', [PtmahasiswaController::class, 'index']);
     Route::get('ptmahasiswa/listdata', [PtmahasiswaController::class, 'listdata'])->name('ptmahasiswa.listdata');
     Route::get('ptmahasiswa/listdataserver', [PtmahasiswaController::class, 'listdataserver'])->name('ptmahasiswa.listdataserver');
-    
+
     Route::get('pttugasakhir', [PttugasakhirController::class, 'index']);
     Route::get('pttugaskahir/listdata', [PttugasakhirController::class, 'listdata'])->name('pttugaskahir.listdata');
     Route::get('pttugaskahir/listdataserver', [PttugasakhirController::class, 'listdataserver'])->name('pttugaskahir.listdataserver');

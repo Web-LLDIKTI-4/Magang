@@ -1,143 +1,64 @@
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-bordered table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id kpicapaian</th>
-                    <th>Posisi Magang</th>
-                    <th>Ketua Kelompok</th>
-                    <th>KPI</th>
-                    <th>Tahapan</th>
-                    <th>Target KPI</th>
-                    <th>Sudah Terlaksana</th>
-                    <th>Tautan</th>
-                    <th>Permasalahan</th>
-                    <th>Solusi</th>
-                    <th>Kendala</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id kpicapaian</th>
-                    <th>Posisi Magang</th>
-                    <th>Ketua Kelompok</th>
-                    <th>KPI</th>
-                    <th>Tahapan</th>
-                    <th>Target KPI</th>
-                    <th>Sudah Terlaksana</th>
-                    <th>Tautan</th>
-                    <th>Permasalahan</th>
-                    <th>Solusi</th>
-                    <th>Kendala</th>
-                    <th>Aksi</th>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-    <hr>
-    <div>
-        <x-button class="btn-success mb-3 w-fit" route="{{ url('lapcapaiankpi/export') }}">
-            <i class="ri-file-excel-2-line me-3"></i> Export Data
-        </x-button>
-    </div>
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('lapcapaiankpi.listdataserver')"
+    :withSearch="false"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Id kpicapaian'],
+        ['title' => 'Posisi Magang', 'priority' => 2],
+        ['title' => 'Ketua Kelompok', 'priority' => 2],
+        ['title' => 'KPI'],
+        ['title' => 'Tahapan'],
+        ['title' => 'Target KPI'],
+        ['title' => 'Sudah Terlaksana'],
+        ['title' => 'Tautan'],
+        ['title' => 'Permasalahan'],
+        ['title' => 'Solusi'],
+        ['title' => 'Kendala'],
+        ['title' => 'Aksi'],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'id_target', 'name' => 'id_target', 'visible' => false],
+        ['data' => 'desa', 'name' => 'desa'],
+        ['data' => 'pjdesa', 'name' => 'pjdesa'],
+        ['data' => 'nama_kpi', 'name' => 'nama_kpi'],
+        ['data' => 'tahapan', 'name' => 'tahapan'],
+        ['data' => 'nama_kpitarget', 'name' => 'nama_kpitarget'],
+        ['data' => 'status_capaian', 'name' => 'status_capaian'],
+        ['data' => 'tautan', 'name' => 'tautan'],
+        ['data' => 'permasalahan', 'name' => 'permasalahan'],
+        ['data' => 'solusi', 'name' => 'solusi'],
+        ['data' => 'kendala', 'name' => 'kendala'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false, 'visible' => false],
+    ]"
+/>
+
+<hr>
+<div>
+    <x-button class="btn-success mb-3 w-fit" route="{{ url('lapcapaiankpi/export') }}">
+        <i class="ri-file-excel-2-line me-3"></i> Export Data
+    </x-button>
 </div>
+
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('lapcapaiankpi.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'id_target', name: 'id_target', visible:false},
-            {data: 'desa', name: 'desa'},
-            {data: 'pjdesa', name: 'pjdesa'},
-            {data: 'nama_kpi', name: 'nama_kpi'},
-            {data: 'tahapan', name: 'tahapan'},               
-            {
-                data: 'nama_kpitarget',
-                name: 'nama_kpitarget',
-                render: function (data, type, row) {
-                    // Membuat sebuah div sementara untuk membersihkan tag HTML
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return "<div class='text-wrap'>" +strippedText+ "</div>";
-                }
-            },
-            {data: 'status_capaian', name: 'status_capaian'},
-            {data: 'tautan', name: 'tautan'},
-            {
-                data: 'permasalahan',
-                name: 'permasalahan',
-                render: function (data, type, row) {
-                    // Membuat sebuah div sementara untuk membersihkan tag HTML
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return "<div class='text-wrap'>" +strippedText+ "</div>";
-                }
-            },
-            {
-                data: 'solusi',
-                name: 'solusi',
-                render: function (data, type, row) {
-                    // Membuat sebuah div sementara untuk membersihkan tag HTML
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return "<div class='text-wrap'>" +strippedText+ "</div>";
-                }
-            },
-            {
-                data: 'kendala',
-                name: 'kendala',
-                render: function (data, type, row) {
-                    // Membuat sebuah div sementara untuk membersihkan tag HTML
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    // Mengambil teks dari div tersebut yang sudah bersih dari tag HTML
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    return "<div class='text-wrap'>" +strippedText+ "</div>";
-                }
-            },
-            {data: 'action', name: 'action', orderable: false, searchable: false,visible:false,},
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    var title = column.footer().textContent;
+    var table = $('#dataTable').DataTable();
     
-                    // Create input element and add event listener
-                    if (index !== 0 && index !== 6 && index !== 7) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm" placeholder="Pencarian" />')
-                            .appendTo($(column.footer()).empty())
-                            .on('keyup change clear', function () {
-                                if (column.search() !== this.value) {
-                                    column.search(this.value).draw();
-                                }
-                            });
-                    }
-                });
-        },
-        layout: {
-            top1: {
-                searchPanes: {
-                    viewTotal: true
+    // Custom render for HTML columns
+    table.on('draw', function () {
+        // Column 6: nama_kpitarget, Column 9: permasalahan, Column 10: solusi, Column 11: kendala
+        [6, 9, 10, 11].forEach(function(colIndex) {
+            table.column(colIndex).nodes().each(function(cell, i) {
+                var data = table.cell(cell).data();
+                if (data) {
+                    var tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = data;
+                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
+                    $(cell).html("<div class='text-wrap'>" + strippedText + "</div>");
                 }
-            }
-        }
+            });
+        });
     });
   });
 </script>

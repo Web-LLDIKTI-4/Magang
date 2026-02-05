@@ -10,9 +10,7 @@
     <div class="card-header">
         <a class="btn btn-sm btn-primary modalButton" href="#modalku" data-bs-toggle="modal" data-src="{{ url('desa/tambah') }}" title="Tambah Data"><i class="ri-add-circle-line me-1"></i>Tambah Data</a>
     </div>
-    <div class="card-body">
-        <p id="resultcontent">loading data</p>
-    </div>
+    <x-loading />
 </div>
 <script>
 $(function(){
