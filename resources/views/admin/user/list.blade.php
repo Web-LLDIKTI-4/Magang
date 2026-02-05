@@ -2,6 +2,7 @@
 <table class="table table-bordered table-sm" id="dataTable-user">
     <thead>
         <tr>
+            <th></th>
             <th>No</th>
             <th>Username</th>
             <th>Nama</th>
@@ -17,6 +18,7 @@
         @else
             @foreach($data as $row)
                 <tr>
+                    <td></td>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $row->email }}</td>
                     <td>{{ $row->name }}</td>
@@ -56,6 +58,7 @@
     </tbody>
     <tfoot>
         <tr>
+            <th></th>
             <th>No</th>
             <th>Username</th>
             <th>Nama</th>
@@ -93,16 +96,16 @@
             { 
                 className: 'dtr-control',
                 orderable: false,
-                targets: 0 // Kolom No sekaligus control
+                targets: 0 // Kolom control terpisah
             },
             { targets: 'no-sort', orderable: false }, // Tambahkan class 'no-sort' pada kolom 'Aksi'
             { 
                 responsivePriority: 1, 
-                targets: 0 // Kolom No
+                targets: 1 // Kolom No
             },
             { 
                 responsivePriority: 2, 
-                targets: 2 // Kolom Nama (akan tampil di mobile)
+                targets: 3 // Kolom Nama (akan tampil di mobile)
             }
         ],
         initComplete: function () {
@@ -114,7 +117,7 @@
                     var title = column.footer().textContent;
     
                     // Create input element and add event listener
-                    if (index !== 0 && index !== 6) { // Skip column "No" (index 0) and "Aksi" (index 6)
+                    if (index !== 0 && index !== 1 && index !== 7) { // Skip column control (index 0), "No" (index 1), and "Aksi" (index 7)
                         $('<input type="text" class="form-control form-control-sm p-1" placeholder="Search ' + title + '" />')
                             .appendTo($(column.footer()).empty())
                             .on('keyup change clear', function () {
