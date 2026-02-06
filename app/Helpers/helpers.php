@@ -43,20 +43,46 @@ if (! function_exists('editButton')) {
      * Generate edit button HTML for DataTables (modal) using x-button component
      *
      * @param  string  $url  URL untuk load form edit
-     * @param  string  $title  Title modal
+     * @param  string  $title  Title button
      * @param  string  $icon  Icon class (default: ri-edit-box-line)
+     * @param  string  $modal  Modal ID (default: modalku)
      * @return string
      */
-    function editButton($url, $title = 'Edit Data', $icon = 'ri-pencil-line')
+    function editButton($url, $title = 'Edit', $icon = 'ri-edit-box-line', $modal = 'modalku')
+    {
+        return view('components.button', [
+            'class' => 'btn-warning',
+            'icon' => $icon,
+            'title' => $title,
+            'modal' => $modal,
+            'modalSrc' => $url,
+            'type' => 'link',
+            'route' => 'javascript:void(0)',
+            'slot' => '',
+        ])->render();
+    }
+}
+
+if (! function_exists('viewButton')) {
+    /**
+     * Generate view button HTML for DataTables (modal) using x-button component
+     *
+     * @param  string  $url  URL untuk load data view
+     * @param  string  $title  Title button
+     * @param  string  $icon  Icon class (default: ri-eye-line)
+     * @param  string  $modal  Modal ID (default: modalku)
+     * @return string
+     */
+    function viewButton($url, $title = 'Lihat Data', $icon = 'ri-eye-line', $modal = 'modalku')
     {
         return view('components.button', [
             'class' => 'btn-info',
             'icon' => $icon,
             'title' => $title,
-            'modal' => 'modalku',
+            'modal' => $modal,
             'modalSrc' => $url,
             'type' => 'link',
-            'route' => '#modalku',
+            'route' => 'javascript:void(0)',
             'slot' => '',
         ])->render();
     }

@@ -44,7 +44,7 @@ class AdmlogharianController extends Controller
                 return $log_mhs;
             })
             ->addColumn('action', function($row){
-                $actionBtn = '<div class="d-felx"><a href="'.url('admlogharian/permhs/'.$row->email.'').'" class="p-0 m-0">Lihat Log Harian</a> </div>';
+                $actionBtn = viewButton(url('admlogharian/permhs?email='.$row->email), 'Lihat Log Harian');
                 return $actionBtn;
             })
             ->rawColumns(['action'])
