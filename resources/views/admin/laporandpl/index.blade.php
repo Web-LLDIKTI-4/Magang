@@ -2,8 +2,8 @@
 @section('container')
 
 <x-header-page 
-    title="Laporan DPL" 
-    subtitle="Daftar Laporan DPL"
+    title="Laporan Bulanan DPL" 
+    subtitle="Daftar Laporan Bulanan DPL"
 />
 
 <div class="card">
