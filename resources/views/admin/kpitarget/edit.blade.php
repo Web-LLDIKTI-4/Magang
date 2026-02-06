@@ -10,7 +10,7 @@
                 @endforeach
             @endif
         </select>
-        <label>Key performance indicator</label>
+        <label>KPI</label>
     </div>
     <div class="row">
         <div class="form-group col-md-4 form-floating form-floating-outline mb-6">
@@ -19,14 +19,16 @@
         </div>
         <div class="form-group col form-floating form-floating-outline mb-6">
             <input type="text" name="nama_kpitarget" class="form-control form-control-sm" value="{{$data->nama_kpitarget}}">
-            <label>Target Key performance indicator</label>
+            <label>Target KPI</label>
         </div>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <input type="text" name="persen" class="form-control form-control-sm" value="{{$data->persen}}">
-        <label>Percen</label>
+        <label>Persen</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">Simpan</button>
+    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">
+        <i class="ri-save-line ri-16px me-2"></i> Simpan
+    </button>
 </form>
     

@@ -5,7 +5,7 @@
     :headers="[
         ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
         ['title' => 'Id desa'],
-        ['title' => 'Kecamatan', 'priority' => 2],
+        ['title' => 'Tim Kerja', 'priority' => 2],
         ['title' => 'Desa'],
         ['title' => 'Aksi'],
     ]"

@@ -43,14 +43,10 @@ class PjdesaController extends Controller
                     return $nama.' | '.$lemb;
                 })
                 ->addColumn('action', function ($row) {
-                    $actionBtn = '<div class="d-flex">
-                        <a href="#modalku" data-bs-toggle="modal" class="modalButton p-0 m-0" data-src="'.url('pjdesa/edit/'.$row->id_pjdesa).'" title="Edit Data">
-                            <i class="ri-edit-box-line text-success"></i>
-                        </a> 
-                        <a href="javascript:void(0)" id="hapus_'.$row->id_pjdesa.'"  class="p-0 m-0">
-                            <i class="ri-delete-bin-3-line text-danger"></i>
-                        </a>
-                    </div>';
+                    $actionBtn = actionButtons(
+                        editButton(url('pjdesa/edit/'.$row->id_pjdesa), 'Edit PJ Desa'),
+                        deleteButton($row->id_pjdesa, 'pjdesa/destroy', 'dataTable')
+                    );
 
                     return $actionBtn;
                 })
@@ -175,17 +171,17 @@ class PjdesaController extends Controller
             // cek dulu apakah sudah ada capaian
             $exists = Kpicapaian::where('email', $pjdesa->email)->exists();
             if ($exists) {
-                return response()->json(['error' => 'Data tidak dapat di hapus karena terkait dengan data capaian'], 400);
+                return responseWarning('Data tidak dapat dihapus karena terkait dengan data capaian');
             } else {
                 // Lakukan tindakan penghapusan di sini
                 Pjdesa::find($id)->delete();
 
                 // Beri respons berhasil
-                return response()->json(['message' => 'Data berhasil dihapus'], 200);
+                return responseSuccess('Data berhasil dihapus');
             }
         } else {
             // Jika tidak ada id yang diterima, kembalikan pesan kesalahan
-            return response()->json(['error' => 'Tidak ada ID yang diterima'], 400);
+            return responseError('Tidak ada ID yang diterima', [], 400);
         }
     }
 }

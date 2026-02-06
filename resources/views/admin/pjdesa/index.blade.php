@@ -69,43 +69,6 @@ $(function(){
             
         })
     })
-    // Menangani klik tombol hapus
-    $("body").on('click','[id^=hapus]', function() {
-        var table = $('#dataTable').DataTable();
-        // Mendapatkan baris yang diklik
-        var data = table.row($(this).parents('tr')).data();
-        // Lakukan apa pun yang diperlukan untuk mengonfirmasi pengguna sebelum menghapus data
-        if (confirm('Anda yakin ingin menghapus data ini?')) {
-            // Lakukan permintaan AJAX untuk menghapus data
-            var csrfToken = $('meta[name="csrf-token"]').attr('content');
-            let id_pjdesa = data.id_pjdesa;
-            const dString = "id_pjdesa="+id_pjdesa;
-            $.ajax({
-                url: 'pjdesa/destroy',
-                method: 'PUT',
-                data:dString,
-                headers: {
-                    'X-CSRF-TOKEN': csrfToken // Sertakan CSRF token dalam header
-                },
-                success: function(response) {
-                    if (response && response.message) {
-                        // Jika pesan sukses, tampilkan pesan berhasil
-                        toastr.success(response.message)	
-                        table.ajax.reload();
-                    }
-                    
-                    
-                },
-                error: function(xhr, status, error) {
-                    // Tangani kesalahan seperti CSRF token mismatch atau kesalahan server
-                    console.log(xhr.status); // Kode status HTTP
-                    console.log(xhr.responseText); // Pesan kesalahan dari server
-                    console.log(error); // Pesan kesalahan bawaan dari jQuery
-                    toastr.warning(response.message)	
-                }
-            });
-        }
-    });
 })
 </script>
 @stop 

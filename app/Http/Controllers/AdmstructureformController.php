@@ -51,7 +51,7 @@ class AdmstructureformController extends Controller
                     return ($nilai_dpl + $nilai_dpa)/2;
                 })
                 ->addColumn('action', function($row){
-                    $actionBtn = '<div class="d-felx"> <a href="javascript:void(0)" id="hapus_'.$row->id_konversi.'"  class="btn btn-sm p-0 m-0"><i class="fa fa-trash"></i></a></div>';
+                    $actionBtn = deleteButton($row->id_nilaikonversi, 'admstructureform/destroy', 'dataTable');
                     return $actionBtn;
                 })
                 ->rawColumns(['action','nilai_akhir'])

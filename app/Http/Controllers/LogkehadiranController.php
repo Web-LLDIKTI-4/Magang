@@ -30,7 +30,10 @@ class LogkehadiranController extends Controller
             return Datatables::of($data)
                 ->addIndexColumn()
                 ->addColumn('action', function($row){
-                    $actionBtn = '<div class="d-felx"><a href="javascript:void(0)" class="btn btn-sm p-0 m-0"><i class="bi bi-pencil-square"></i></a> <a href="javascript:void(0)" class="btn btn-sm p-0 m-0"><i class="bi bi-trash"></i></a></div>';
+                    $actionBtn = actionButtons(
+                        editButton(url('logkehadiran/edit/'.$row->id_kehadiran), 'Edit Log Kehadiran'),
+                        deleteButton($row->id_kehadiran, 'logkehadiran/destroy', 'dataTable', 'id_kehadiran')
+                    );
                     return $actionBtn;
                 })
                 ->rawColumns(['action'])

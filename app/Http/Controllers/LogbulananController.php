@@ -91,9 +91,9 @@ class LogbulananController extends Controller
     }
     public function destroy(Request $request){
         if (Logbulanan::where("email", Auth::user()->email)->where("id_logbulanan", $request->id_logbulanan)->delete()) {
-            return response()->json(['success' => true, 'message' => 'Log kegiatan bulanan berhasil dihapus'], 200);
+            return responseSuccess('Log kegiatan bulanan berhasil dihapus');
         } else {
-            return response()->json(['success' => false, 'message' => 'Log kegiatan bulanan gagal dihapus'], 200);
+            return responseError('Log kegiatan bulanan gagal dihapus');
         }
         
     }

@@ -35,7 +35,10 @@ class LogkegiatanController extends Controller
                     return $row->deskripsi.'<br><a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>';
                 })
                 ->addColumn('action', function($row){
-                    $actionBtn = '<div class="d-felx"><a href="#modalku" data-bs-toggle="modal" class="modalButton p-0 m-0" data-src="'.url('logkegiatan/edit/'.$row->id_log).'" title="Edit Data"><i class="ri-edit-box-line text-success"></i></a> <a href="javascript:void(0)" id="hapus_'.$row->id_log.'"  class="p-0 m-0"><i class="ri-delete-bin-3-line text-danger"></i></a></div>';
+                    $actionBtn = actionButtons(
+                        editButton(url('logkegiatan/edit/'.$row->id_log), 'Edit Log Kegiatan'),
+                        deleteButton($row->id_log, 'logkegiatan/destroy', 'dataTable', 'id_log')
+                    );
                     return $actionBtn;
                 })
                 ->rawColumns(['action'])
@@ -77,7 +80,7 @@ class LogkegiatanController extends Controller
         }
 
          // Jika validasi berhasil, lanjutkan dengan menyimpan data ke dalam database
-         $data =[
+        $data =[
             'email'=>Auth::user()->email,
             'tanggal'=>$request->tanggal,
             'deskripsi'=>$request->deskripsi,
@@ -86,9 +89,10 @@ class LogkegiatanController extends Controller
             'id_kpi'=>$request->id_kpi,
             'tautan'=>$request->tautan,
         ];
-         Logkegiatan::insert($data);
+        Logkegiatan::insert($data);
+        
         //insert data dan tampilkan pesan
-        return response()->json(['success'=>true,'message' => 'Log kegiatan berhasil disimpan'], 200);
+        return responseSuccess('Log kegiatan berhasil disimpan');
     }
     public function edit(Request $request){
         $data = Logkegiatan::where("id_log",$request->id_log)->first();
@@ -163,10 +167,10 @@ class LogkegiatanController extends Controller
             Logkegiatan::find($id)->delete();
     
             // Beri respons berhasil
-            return response()->json(['message' => 'Data berhasil dihapus'], 200);
+            return responseSuccess('Data berhasil dihapus');
         } else {
             // Jika tidak ada id yang diterima, kembalikan pesan kesalahan
-            return response()->json(['error' => 'Tidak ada ID yang diterima'], 400);
+            return responseError('Tidak ada ID yang diterima', [], 400);
         }
     }
 

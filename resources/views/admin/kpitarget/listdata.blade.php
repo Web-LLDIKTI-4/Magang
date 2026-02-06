@@ -4,10 +4,10 @@
     :withSearch="true"
     :headers="[
         ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
-        ['title' => 'Id kpitarget'],
-        ['title' => 'Key performance indicator', 'priority' => 2],
+        ['title' => 'Id Target KPI'],
+        ['title' => 'KPI', 'priority' => 2],
         ['title' => 'Tahapan'],
-        ['title' => 'Target Key performance indicator'],
+        ['title' => 'Target KPI'],
         ['title' => 'Persen'],
         ['title' => 'Aksi', 'priority' => 1],
     ]"

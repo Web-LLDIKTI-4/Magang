@@ -62,9 +62,9 @@ class UserController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     if ($row->role != 'pt') {
-                        return '<a href="#modalku" data-bs-toggle="modal" class="modalButton" data-src="'.url('user/edit/'.$row->id).'" title="Edit User">edit</a>';
+                        return editButton(url('user/edit/'.$row->id), 'Edit User');
                     } else {
-                        return '<a href="#modalku" data-bs-toggle="modal" class="modalButton" data-src="'.url('user/edituserpt/'.$row->id).'" title="Edit User">edit</a>';
+                        return editButton(url('user/edituserpt/'.$row->id), 'Edit User');
                     }
                 })
                 ->rawColumns(['action'])

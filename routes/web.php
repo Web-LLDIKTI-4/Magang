@@ -94,6 +94,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('mahasiswa/listdataserver', [MahasiswaController::class, 'listdataserver'])->name('mahasiswa.listdataserver');
     Route::get('mahasiswa/import', [MahasiswaController::class, 'import']);
     Route::put('mahasiswa/prosesimport', [MahasiswaController::class, 'prosesimport']);
+    Route::get('mahasiswa/edit/{id_mahasiswa}', [MahasiswaController::class, 'edit']);
+    Route::put('mahasiswa/update', [MahasiswaController::class, 'update']);
     Route::put('mahasiswa/destroy', [MahasiswaController::class, 'destroy']);
 
     Route::get('kpi', [KpiController::class, 'index']);
