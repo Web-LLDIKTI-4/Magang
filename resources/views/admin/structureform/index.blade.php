@@ -3,7 +3,7 @@
 @section('container')
 <x-header-page 
     title="Konversi Nilai" 
-    subtitle="Daftar Konversi Nilai Struktur Form"
+    subtitle="Struktur Form"
 />
 
 <div class="card">

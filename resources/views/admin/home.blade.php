@@ -108,7 +108,7 @@
                         <div class="d-flex align-items-center mb-6">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-primary rounded">
-                                <i class="ri-smartphone-line ri-24px"></i>
+                                <i class="ri-graduation-cap-line ri-24px"></i>
                                 </div>
                             </div>
                             <div class="ms-3">
@@ -118,7 +118,7 @@
                         </div>
                         <div class="d-flex align-items-center mb-6">
                             <div class="avatar">
-                                <div class="avatar-initial bg-label-success rounded">
+                                <div class="avatar-initial bg-label-primary rounded">
                                 <i class="ri-user-line ri-24px"></i>
                                 </div>
                             </div>
@@ -154,7 +154,7 @@
                         @if($jumlahlogkegiatan)
                             <div class="d-flex align-items-center mb-6">
                                 <div class="avatar">
-                                    <div class="avatar-initial bg-label-secondary rounded">
+                                    <div class="avatar-initial bg-label-primary rounded">
                                     <i class="ri-bank-card-2-line ri-24px"></i>
                                     </div>
                                 </div>

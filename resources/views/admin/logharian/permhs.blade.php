@@ -2,8 +2,8 @@
 @section('container')
 
 <x-header-page 
-    title="Rincian Log Harian Mahasiswa Magang" 
-    subtitle="Daftar Rincian Log Harian Mahasiswa Magang"
+    title="Log Harian Magang" 
+    subtitle="Rincian Log Harian Magang"
 />
 
 <div class="card p-4">

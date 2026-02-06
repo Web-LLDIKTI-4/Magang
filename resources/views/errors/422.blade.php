@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@include('layouts.error')
 
 @section('title', '422 Unprocessable Entity')
 @section('heading', 'Oops!')

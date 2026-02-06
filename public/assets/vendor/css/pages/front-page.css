@@ -200,6 +200,11 @@ nav.layout-navbar {
   .light-style .navbar.landing-navbar .landing-nav-menu {
     background-color: #211b2c;
   }
+  .light-style .navbar.landing-navbar .landing-nav-menu .mega-dropdown-link,
+  .light-style .navbar.landing-navbar .landing-nav-menu .h6,
+  .light-style .navbar.landing-navbar .landing-nav-menu .dropdown-menu {
+    color: #fff !important;
+  }
 }
 .light-style .menu-text {
   color: #ffffff;
@@ -224,6 +229,11 @@ nav.layout-navbar {
 @media (max-width: 991.98px) {
   .dark-style .navbar.landing-navbar .landing-nav-menu {
     background-color: #30334e;
+  }
+  .dark-style .navbar.landing-navbar .landing-nav-menu .mega-dropdown-link,
+  .dark-style .navbar.landing-navbar .landing-nav-menu .h6,
+  .dark-style .navbar.landing-navbar .landing-nav-menu .dropdown-menu {
+    color: #d7d8ed !important;
   }
 }
 .dark-style .navbar .menu-text {

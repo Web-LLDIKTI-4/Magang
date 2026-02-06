@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@include('layouts.error')
 
 @section('title', '429 Too Many Requests')
 @section('heading', 'Oops!')

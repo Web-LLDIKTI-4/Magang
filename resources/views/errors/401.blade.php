@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@include('layouts.error')
 
 @section('title', '401 Unauthorized')
 @section('heading', 'Unauthorized')

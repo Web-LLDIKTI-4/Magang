@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@include('layouts.error')
 
 @section('title', '404 Not Found')
 @section('heading', 'Oops!')

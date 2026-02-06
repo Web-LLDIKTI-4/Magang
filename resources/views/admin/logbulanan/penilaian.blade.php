@@ -19,6 +19,8 @@
         <label>Catatan Hasil Verifikasi</label>
     </div>
     <div>
-        <button type="submit" id="btnSubmit_form-simpan" class="btn rounded-pill btn-primary"><i class="tf-icons ri-save-2-fill me-1"></i> Simpan</button>
+        <button type="submit" id="btnSubmit_form-simpan" class="btn rounded-pill btn-primary">
+            <i class="tf-icons ri-save-2-fill me-1"></i> Simpan
+        </button>
     </div>
 </form>

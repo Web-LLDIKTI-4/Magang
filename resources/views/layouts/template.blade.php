@@ -84,13 +84,7 @@
     <script src="../../assets/vendor/js/dropdown-hover.js"></script>
     <script src="../../assets/vendor/js/mega-dropdown.js"></script>
 
-    @if(Auth::user()->role == 'admin')
-      @include("layouts.menu")
-    @elseif(Auth::user()->role == 'dpl')
-      @include("layouts.menu_dpl")
-    @else
-      @include("layouts.menu_mahasiswa")
-    @endif
+    @include("layouts.menu")
     <!-- Sections:Start -->
 
     <section class="section-py bg-body first-section-pt">
@@ -133,7 +127,7 @@
                 </span>
               </a>
               <p class="footer-text footer-logo-description mb-6">
-              Program Magang LLDIKTI WIlayah IV adalah program untuk memberikan kesempatan kepada mahasiswa untuk memperoleh pengalaman kerja dan meningkatkan kompetensi sesuai bidang keilmuan.
+                Program Magang LLDIKTI WIlayah IV adalah program untuk memberikan kesempatan kepada mahasiswa untuk memperoleh pengalaman kerja dan meningkatkan kompetensi sesuai bidang keilmuan.
               <span class="text-warning"></span>
               </p>
             </div>

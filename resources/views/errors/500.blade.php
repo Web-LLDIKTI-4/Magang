@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@include('layouts.error')
 
 @section('title', '500 Internal Server Error')
 @section('heading', 'Server Error')
