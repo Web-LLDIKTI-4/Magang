@@ -31,12 +31,13 @@
         ]);
     }
     
+    $useModalHref = false;
     if ($modal) {
         $attributes = $attributes->merge([
-            'href' => '#' . $modal,
             'data-bs-toggle' => 'modal',
             'data-src' => $modalSrc,
         ])->class(['modalButton']);
+        $useModalHref = true;
     }
 @endphp
 
@@ -46,7 +47,7 @@
         {{ $slot }}
     </button>
 @else
-    <a href="{{ $route }}" {{ $attributes }}>
+    <a href="{{ $useModalHref ? '#' . $modal : $route }}" {{ $attributes }}>
         @if ($icon)<i class="{{ $icon }}"></i>@endif
         {{ $slot }}
     </a>

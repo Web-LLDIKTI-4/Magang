@@ -178,7 +178,7 @@ class UserController extends Controller
     {
         $data = User::find($request->id);
         $role = ['mahasiswa', 'dpl'];
-        $akses = ['pjdesa' => 'Set PJ Desa', 'hapuspjdesa' => 'Hapus Akses PJ Desa'];
+        $akses = ['pjdesa' => 'Jadikan Ketua Kelompok Magang', 'hapuspjdesa' => 'Hapus Akses Ketua Kelompok Magang'];
 
         return view('admin.user.edit', compact('data', 'role', 'akses'));
     }

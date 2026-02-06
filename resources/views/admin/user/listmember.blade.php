@@ -159,7 +159,7 @@ $(function () {
                 if($.isEmptyObject(data.error)){  
                     $("#modalku").modal("hide");
                     toastr.success(data.success)	
-                    var table = $('#dataTable').DataTable(); // Menginisialisasi objek tabel
+                    var table = $('#dataTable-user').DataTable(); // Menginisialisasi objek tabel
                     // Memuat ulang data tabel secara manual
                     table.ajax.reload();    
                 }else{                    
