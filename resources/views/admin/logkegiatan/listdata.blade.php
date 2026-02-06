@@ -1,5 +1,3 @@
-<div class="alert alert-info"> (Info DPL) Jika mahasiswa belum masuk ke daftarsilahkan kelola melalui menu "<a href="{{ url('dplmentoring') }}">Kelola Data Mentoring Mahasiswa</a>"</div>
-
 <x-table 
     tableId="dataTable"
     :ajaxUrl="route('admlogkegiatan.listdataserver')"

@@ -1,79 +1,26 @@
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id Lap</th>
-                    <th>NIM</th>
-                    <th>Nama</th>
-                    <th>Perguruan Tinggi</th>
-                    <th>Laporan</th>
-                    <th>Nilai</th>                    
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Id Lap</th>
-                    <th>NIM</th>
-                    <th>Nama</th>
-                    <th>Perguruan Tinggi</th>
-                    <th>Laporan</th>
-                    <th>Nilai</th>
-                </tr>
-            </tfoot>
-            <tbody>
-            </tbody>
-        </table>
-    </div>
-    <hr>
-    <a href="{{ url('dpllaptugasakhir/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>
-</div>
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('dpllaptugasakhir.listdataserver')"
+    :withSearch="true"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'Id Lap'],
+        ['title' => 'NIM', 'priority' => 2],
+        ['title' => 'Nama', 'priority' => 2],
+        ['title' => 'Perguruan Tinggi'],
+        ['title' => 'Laporan'],
+        ['title' => 'Nilai'],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'id_tugasakhir', 'name' => 'id_tugasakhir', 'visible' => false],
+        ['data' => 'nim', 'name' => 'nim'],
+        ['data' => 'nama', 'name' => 'nama'],
+        ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
+        ['data' => 'tautan', 'name' => 'tautan'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+    ]"
+/>
 
-<script type="text/javascript">
-  $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('dpllaptugasakhir.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'id_tugasakhir', name: 'id_tugasakhir', visible:false},
-            {data: 'nim', name: 'nim'},
-            {data: 'nama', name: 'nama'},
-            {data: 'nm_lemb', name: 'nm_lemb'},
-            {data: 'tautan', name: 'tautan'},
-            {data: 'action', name: 'action', orderable: false, searchable: false},
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    var footer = column.footer();
-                    var title = footer ? footer.textContent : '';
-
-                    // Create input element and add event listener
-                    if (index !== 0) { // Skip column "No" (index 0)
-                        $('<input type="text" class="form-control form-control-sm" placeholder="Pencarian" />')
-                            .appendTo($(footer).empty())
-                            .on('keyup change clear', function () {
-                                if (column.search() !== this.value) {
-                                    column.search(this.value).draw();
-                                }
-                            });
-                    }
-                });
-        },
-        layout: {
-            top1: {
-                searchPanes: {
-                    viewTotal: true
-                }
-            }
-        }
-    });
-  });
-</script>
+<hr>
+<a href="{{ url('dpllaptugasakhir/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>

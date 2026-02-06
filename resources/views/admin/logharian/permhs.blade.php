@@ -2,8 +2,8 @@
 @section('container')
 
 <x-header-page 
-    title="Log Harian Mahasiswa Magang" 
-    subtitle="Rincian Log Harian Mahasiswa Magang"
+    title="Rincian Log Harian Mahasiswa Magang" 
+    subtitle="Daftar Rincian Log Harian Mahasiswa Magang"
 />
 
 <div class="card p-4">
@@ -25,21 +25,21 @@
 </div>
 
 <script type="text/javascript">
-  $(function () {
-    var table = $('#dataTable').DataTable();
-    
-    // Custom render for deskripsi column
-    table.on('draw', function () {
-        table.column(2).nodes().each(function(cell, i) {
-            var data = table.cell(cell).data();
-            if (data) {
-                var tempDiv = document.createElement('div');
-                tempDiv.innerHTML = data;
-                var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                $(cell).html("<div class='text-wrap width-200'>" + strippedText + "</div>");
-            }
+    $(function () {
+        var table = $('#dataTable').DataTable();
+        
+        // Custom render for deskripsi column
+        table.on('draw', function () {
+            table.column(2).nodes().each(function(cell, i) {
+                var data = table.cell(cell).data();
+                if (data) {
+                    var tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = data;
+                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
+                    $(cell).html("<div class='text-wrap width-200'>" + strippedText + "</div>");
+                }
+            });
         });
     });
-  });
 </script>
 @stop 

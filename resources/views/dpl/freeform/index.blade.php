@@ -10,9 +10,7 @@
     <div class="card-header">
         <a href="#modalku" data-bs-toggle="modal" class="btn btn-primary btn-sm modalButton" data-src="{{ url('dplfreeform/tambah') }}" title="Tambah Data">Tambah Data</a>
     </div>
-    <div class="card-body">
-        <p id="resultcontent">List data...</p>
-    </div>
+    <x-loading />
 </div>
 <script>
 $(function(){

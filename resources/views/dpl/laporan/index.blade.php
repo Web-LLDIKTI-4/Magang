@@ -8,9 +8,7 @@
 />
 
 <div class="card mb-6">
-    <div class="card-body">
-        <p id="listdata">list data...</p>
-    </div>
+    <x-loading />
 </div>
 
 <div class="card">

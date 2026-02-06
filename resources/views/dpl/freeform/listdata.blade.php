@@ -1,95 +1,36 @@
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('dplfreeform.listdataserver')"
+    :withSearch="true"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'ID FREEFORM'],
+        ['title' => 'Aksi'],
+        ['title' => 'Nim', 'priority' => 2],
+        ['title' => 'Nama', 'priority' => 2],
+        ['title' => 'Perguruan Tinggi'],
+        ['title' => 'Prodi'],
+        ['title' => 'Free Form'],
+        ['title' => 'Nilai DPL'],
+        ['title' => 'Nilai DPA'],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+        ['data' => 'id_freeform', 'name' => 'id_freeform', 'visible' => false],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+        ['data' => 'nim', 'name' => 'nim'],
+        ['data' => 'nama', 'name' => 'nama'],
+        ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
+        ['data' => 'prodi', 'name' => 'prodi'],
+        ['data' => 'freeform', 'name' => 'freeform'],
+        ['data' => 'nilai_dpl', 'name' => 'nilai_dpl'],
+        ['data' => 'nilai_dpa', 'name' => 'nilai_dpa'],
+    ]"
+/>
 
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-bordered user_datatable" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>ID FREEFORM</th>
-                    <th>Aksi</th>
-                    <th>Nim</th>
-                    <th>Nama</th>
-                    <th>Perguruan Tinggi</th>
-                    <th>Prodi</th>
-                    <th>Free Form</th>
-                    <th>Nilai DPL</th>
-                    <th>Nilai DPA</th>
-                </tr>
-            </thead>
-            <tbody>
-
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th width="1">No</th>
-                    <th>ID FREEFORM</th>
-                    <th>Aksi</th>
-                    <th>Nim</th>
-                    <th>Nama</th>
-                    <th>Perguruan Tinggi</th>
-                    <th>Prodi</th>
-                    <th>Free Form</th>
-                    <th>Nilai DPL</th>
-                    <th>Nilai DPA</th>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-</div>
 <script type="text/javascript">
   $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('dplfreeform.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'id_freeform', name: 'id_freeform', visible:false},
-            {data: 'action', name: 'action', orderable: false, searchable: false},
-            {data: 'nim', name: 'nim'},
-            {data: 'nama', name: 'nama'},
-            {data: 'nm_lemb', name: 'nm_lemb'},
-            {data: 'prodi', name: 'prodi'},
-            {data: 'freeform', name: 'freeform'},
-            {data: 'nilai_dpl', name: 'nilai_dpl'},
-            {data: 'nilai_dpa', name: 'nilai_dpa'},
-        ],
-        initComplete: function () {
-            var table = this;
-            this.api()
-                .columns()
-                .every(function (index) {
-                    var column = this;
-                    // Periksa apakah footer ada sebelum mencoba mengakses propertinya
-                    var footer = column.footer(); // Dapatkan footer kolom
-
-                    // Periksa apakah footer ada sebelum mencoba mengakses propertinya
-                    if (footer) {
-                        var title = column.footer().textContent;
-        
-                        // Create input element and add event listener
-                        if (index !== 0 && index !== 2) { // Skip column "No" (index 0)
-                            $('<input type="text" class="form-control form-control-sm p-1" placeholder="Pencarian" />')
-                                .appendTo($(column.footer()).empty())
-                                .on('keyup change clear', function () {
-                                    if (column.search() !== this.value) {
-                                        column.search(this.value).draw();
-                                    }
-                                });
-                        }
-                    }
-                });
-        },
-        layout: {
-            top1: {
-                searchPanes: {
-                    viewTotal: true
-                }
-            }
-        },
-        // Menambahkan opsi untuk mencegah escape HTML oleh DataTables
-        decodeEntities: false
-    });
+    var table = $('#dataTable').DataTable();
 
 
     // Menangani klik tombol hapus

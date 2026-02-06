@@ -48,149 +48,149 @@
             aria-expanded="false"
             data-bs-toggle="mega-dropdown"
             data-trigger="hover">
-            <span data-i18n="Pages">Kelola Data</span>
+                <span data-i18n="Pages">Kelola Data</span>
             </a>
             <div class="dropdown-menu p-4 p-lg-6">
-            <div class="row gy-4">
-                <div class="col-12 col-lg">
-                <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
-                    <div class="avatar avatar-sm flex-shrink-0 me-2">
-                    <span class="avatar-initial rounded bg-label-primary"><i class="ri-layout-grid-line"></i></span>
+                <div class="row gy-4">
+                    <div class="col-12 col-lg">
+                        <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
+                            <div class="avatar avatar-sm flex-shrink-0 me-2">
+                            <span class="avatar-initial rounded bg-label-primary"><i class="ri-layout-grid-line"></i></span>
+                            </div>
+                            <span class="ps-1">Setting Data</span>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('perguruantinggi') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                    <span data-i18n="Pricing">Perguruan Tinggi</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('mahasiswa') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                    <span data-i18n="Pricing">Data Mahasiswa</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('user') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                    <span data-i18n="Pricing">Kelola User</span>
+                                </a>
+                            </li>
+                            {{-- <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admevaluasikegiatan') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                    <span data-i18n="Pricing">Data Evaluasi</span>
+                                </a>
+                            </li> --}}
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpi') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                    <span data-i18n="Pricing">Kelola KPI</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpitarget') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                    <span data-i18n="Pricing">Kelola Target KPI</span>
+                                </a>
+                            </li>                    
+                        </ul>
                     </div>
-                    <span class="ps-1">Setting Data</span>
-                </div>
-                <ul class="nav flex-column">
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('perguruantinggi') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                            <span data-i18n="Pricing">Perguruan Tinggi</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('mahasiswa') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                            <span data-i18n="Pricing">Data Mahasiswa</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('user') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                            <span data-i18n="Pricing">Kelola User</span>
-                        </a>
-                    </li>
-                    {{-- <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admevaluasikegiatan') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                            <span data-i18n="Pricing">Data Evaluasi</span>
-                        </a>
-                    </li> --}}
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpi') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                            <span data-i18n="Pricing">Kelola KPI</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpitarget') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                            <span data-i18n="Pricing">Kelola Target KPI</span>
-                        </a>
-                    </li>                    
-                </ul>
-                </div>
 
-                <div class="col-12 col-lg">
-                    <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
-                        <div class="avatar avatar-sm flex-shrink-0 me-2">
-                        <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
+                    <div class="col-12 col-lg">
+                        <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
+                            <div class="avatar avatar-sm flex-shrink-0 me-2">
+                            <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
+                            </div>
+                            <span class="ps-1">Data Informasi Magang</span>
                         </div>
-                        <span class="ps-1">Data Informasi Magang</span>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kecamatan') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kelola Tim Kerja
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desa') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kelola Posisi Magang
+                                </a>
+                            </li>
+                            {{-- <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profil kelurahan
+                                </a>
+                            </li> --}}
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola Ketua Kelompok Magang
+                                </a>
+                            </li>
+                        </ul>
                     </div>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kecamatan') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kelola Tim Kerja
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desa') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kelola Posisi Magang
-                            </a>
-                        </li>
-                        {{-- <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('desaprofile') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Profil kelurahan
-                            </a>
-                        </li> --}}
-                        <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('pjdesa') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i>Kelola Ketua Kelompok Magang
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="col-12 col-lg">
-                <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
-                    <div class="avatar avatar-sm flex-shrink-0 me-2">
-                    <span class="avatar-initial rounded bg-label-primary"><i class="ri-image-fill"></i></span>
-                    </div>
-                    <span class="ps-1">Kelola Laporan</span>
-                </div>
-                <ul class="nav flex-column">
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogharian') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Harian Magang
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogbulanan') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Bulanan Magang
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogkehadiran') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kehadiran Magang
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('lapcapaiankpi') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Capaian KPI
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('laptugasakhir') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Magang
-                        </a>
-                    </li>
-                </ul>
-                </div>
-                <div class="col-lg-4 d-none d-lg-block">
-                    <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
-                        <div class="avatar avatar-sm flex-shrink-0 me-2">
-                        <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
+                    
+                    <div class="col-12 col-lg">
+                        <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
+                            <div class="avatar avatar-sm flex-shrink-0 me-2">
+                            <span class="avatar-initial rounded bg-label-primary"><i class="ri-image-fill"></i></span>
+                            </div>
+                            <span class="ps-1">Kelola Laporan</span>
                         </div>
-                        <span class="ps-1">Data Lain</span>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogharian') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Harian Magang
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogbulanan') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Bulanan Magang
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogkehadiran') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kehadiran Magang
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('lapcapaiankpi') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Capaian KPI
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('laptugasakhir') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Magang
+                                </a>
+                            </li>
+                        </ul>
                     </div>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlaporandpl') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Bulanan DPL
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admstructureform') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Konversi Nilai Structure form
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admfreeform') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Konversi Nilai Free Form
-                            </a>
-                        </li>               
-                    </ul>
+                    <div class="col-lg-4 d-none d-lg-block">
+                        <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
+                            <div class="avatar avatar-sm flex-shrink-0 me-2">
+                            <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
+                            </div>
+                            <span class="ps-1">Data Lain</span>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlaporandpl') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Bulanan DPL
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admstructureform') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Konversi Nilai Structure form
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admfreeform') }}">
+                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Konversi Nilai Free Form
+                                </a>
+                            </li>               
+                        </ul>
+                    </div>
                 </div>
-            </div>
             </div>
         </li>
         </ul>

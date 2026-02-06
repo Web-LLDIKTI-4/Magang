@@ -78,22 +78,22 @@
                 <ul class="nav flex-column">
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogkegiatan') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Kegiatan Mahasiswa
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Harian Magang
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogbulanan') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Log Bulanan Mahasiswa
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Bulanan Magang
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogkehadiran') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Kehadiran Mahasiswa
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Kehadiran Magang
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('lapcapaiankpi') }}">
-                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data capaian key performance indicator
+                            <i class="menu-icon tf-icons ri-circle-line me-2"></i> Capaian KPI
                         </a>
                     </li>
                 </ul>
@@ -133,7 +133,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dplkonversinilai') }}">
-                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Nilai Structure form
+                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Nilai Struktur Form
                             </a>
                         </li>
                         <li class="nav-item">
@@ -141,7 +141,6 @@
                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Nilai Free Form
                             </a>
                         </li>               
-                   
                     </ul>
                 </div>
             </div>
