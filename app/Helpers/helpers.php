@@ -65,24 +65,21 @@ if (! function_exists('editButton')) {
 
 if (! function_exists('viewButton')) {
     /**
-     * Generate view button HTML for DataTables (modal) using x-button component
+     * Generate view button HTML for DataTables - navigates to another page
      *
-     * @param  string  $url  URL untuk load data view
+     * @param  string  $url  URL tujuan
      * @param  string  $title  Title button
      * @param  string  $icon  Icon class (default: ri-eye-line)
-     * @param  string  $modal  Modal ID (default: modalku)
      * @return string
      */
-    function viewButton($url, $title = 'Lihat Data', $icon = 'ri-eye-line', $modal = 'modalku')
+    function viewButton($url, $title = 'Lihat Data', $icon = 'ri-eye-line')
     {
         return view('components.button', [
             'class' => 'btn-info',
             'icon' => $icon,
             'title' => $title,
-            'modal' => $modal,
-            'modalSrc' => $url,
             'type' => 'link',
-            'route' => 'javascript:void(0)',
+            'route' => $url,
             'slot' => '',
         ])->render();
     }
