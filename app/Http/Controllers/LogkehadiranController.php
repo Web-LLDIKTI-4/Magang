@@ -29,6 +29,22 @@ class LogkehadiranController extends Controller
 
             return Datatables::of($data)
                 ->addIndexColumn()
+                ->addColumn('tanggal', function($row){
+                    return date("d-m-Y",strtotime($row->tanggal));
+                })
+                ->addColumn('status_kehadiran', function($row){
+                    if($row->status_kehadiran == 'hadir'){
+                        return '<span class="badge bg-success">Hadir</span>';
+                    } elseif($row->status_kehadiran == 'sakit'){
+                        return '<span class="badge bg-warning">Sakit</span>';
+                    } elseif($row->status_kehadiran == 'izin'){
+                        return '<span class="badge bg-info">Izin</span>';
+                    } elseif($row->status_kehadiran == 'cuti'){
+                        return '<span class="badge bg-danger">Tidak Hadir</span>';
+                    } else {
+                        return '<span class="badge bg-secondary">-</span>';
+                    }
+                })
                 ->addColumn('action', function($row){
                     $actionBtn = actionButtons(
                         editButton(url('logkehadiran/edit/'.$row->id_kehadiran), 'Edit Log Kehadiran'),
@@ -36,7 +52,7 @@ class LogkehadiranController extends Controller
                     );
                     return $actionBtn;
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['action', 'status_kehadiran'])
                 ->make(true);
         }
     }
@@ -148,6 +164,7 @@ class LogkehadiranController extends Controller
         Kehadiran::create($data);
         return response()->json(['success'=>true,'message' => 'laporan berhasil disimpan'], 200);
     }
+    
     public function export(){
         $email = Auth::user()->email;
         return Excel::download(new LogkehadiranExport($email), 'logkehadiran.xlsx');

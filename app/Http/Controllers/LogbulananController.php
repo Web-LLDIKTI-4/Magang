@@ -97,7 +97,27 @@ class LogbulananController extends Controller
         
     }
     public function listdata(){
-        $laporan = Logbulanan::where('email',Auth::user()->email)->get();
-        return view('member.logbulanan.listdata',compact('laporan'));
+        return view('member.logbulanan.listdata');
+    }
+    public function listdataserver(Request $request){
+        $data = Logbulanan::where('email', Auth::user()->email)->get();
+        
+        return Datatables::of($data)
+            ->addIndexColumn()
+            ->addColumn('nama_bulan', function($row){
+                return $row->bulan ? Carbon::create()->month($row->bulan)->format('F') : '-';
+            })
+            ->addColumn('action', function($row){
+                $actionBtn = actionButtons(
+                    editButton(
+                        url('logbulanan/tambah?bulan='.$row->bulan.'&tahun='.$row->tahun),
+                        'Edit Log Bulanan'
+                    ),
+                    deleteButton($row->id_logbulanan, 'logbulanan/destroy', 'dataTable', 'id_logbulanan')
+                );
+                return $actionBtn;
+            })
+            ->rawColumns(['action'])
+            ->make(true);
     }
 }

@@ -457,7 +457,7 @@
                     @if($isMahasiswa)
                         <li>
                             <a class="dropdown-item waves-effect" href="{{ url('setting') }}">
-                                <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Settings</span>
+                                <i class="ri-settings-4-line ri-22px me-3"></i><span class="align-middle">Kata Sandi</span>
                             </a>
                         </li>
                     @endif

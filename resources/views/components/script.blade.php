@@ -14,10 +14,10 @@ $(function(){
         $("#loading-spinner").show();
         $("#{{ $target }}").load("{{ url($url) }}", function() {
             $("#loading-spinner").hide();
+            // Initialize select2 after content is loaded
+            $('#select2').select2();
         });
     @endif
-
-    // $('#select2').select2();
 
     $('body').on("click","a.modalButton,button.modalButton",function(){
         var src = $(this).attr('data-src');

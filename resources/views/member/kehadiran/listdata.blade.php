@@ -1,39 +1,27 @@
-<div class="row">
-    <div class="col-12 table-responsive">
-        <table class="table table-bordered table-sm" id="dataTable">
-            <thead>
-                <tr>
-                    <th width="1">No</th>
-                    <th>Tanggal</th>
-                    <th>Status kehadiran</th>
-                    <th>Jam Masuk</th>
-                    <th>Jam Pulang</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </div>
-</div>
+<x-table 
+    tableId="dataTable"
+    :ajaxUrl="route('logkehadiran.listdataserver')"
+    :headers="[
+        ['title' => 'No', 'attr' => 'width=1'],
+        ['title' => 'Tanggal'],
+        ['title' => 'Status kehadiran'],
+        ['title' => 'Jam Masuk'],
+        ['title' => 'Jam Pulang'],
+        ['title' => 'Aksi'],
+    ]"
+    :columns="[
+        ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex'],
+        ['data' => 'tanggal', 'name' => 'tanggal'],
+        ['data' => 'status_kehadiran', 'name' => 'status_kehadiran'],
+        ['data' => 'waktu_masuk', 'name' => 'waktu_masuk'],
+        ['data' => 'waktu_pulang', 'name' => 'waktu_pulang'],
+        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false, 'visible' => false],
+    ]"
+/>
 <hr>
 
-<a href="{{ url('logkehadiran/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>
-
-<script type="text/javascript">
-  $(function () {
-    var table = $('#dataTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('logkehadiran.listdataserver') }}",
-        columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex'},
-            {data: 'tanggal', name: 'tanggal'},
-            {data: 'status_kehadiran', name: 'status_kehadiran'},
-            {data: 'waktu_masuk', name: 'waktu_masuk'},
-            {data: 'waktu_pulang', name: 'waktu_pulang'},
-            {data: 'action', name: 'action', orderable: false, searchable: false, visible:false},
-        ]
-    });
-  });
-</script>
+<div>
+    <x-button class="btn-success mb-3 w-fit" route="{{ url('logkehadiran/export') }}">
+        <i class="ri-file-excel-2-line me-3"></i> Export Data
+    </x-button>
+</div>

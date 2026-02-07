@@ -1,27 +1,16 @@
 @extends('layouts/template')
-@section('title','Data Log Kegiatan Bulanan')
 @section('container')
-<div class="d-flex mb-4 gap-4">
-    <div class="avatar avatar-md">
-        <div class="avatar-initial bg-label-primary rounded-4">
-        <i class="ri-information-2-fill ri-30px"></i>
-        </div>
-    </div>
-    <div>
-        <h5 class="mb-0">
-        <span class="align-middle">@yield('title')</span>
-        </h5>
-        <span>Data @yield('title')</span>
-    </div>
-</div> 
+<x-header-page 
+    title="Log Bulanan" 
+    subtitle="Daftar Log Bulanan"
+/>
+
 <div class="card mb-5">
-    <div class="card-body">
-        <p id="listdata">list data...</p>
-    </div>
+    <x-loading />
 </div>
 <div class="card">
     <div class="card-header">
-        <form method="post" id="form-bulan" action="{{ url('logbulanan/tambah') }}">
+        <form method="post" id="form-filter-bulan" action="{{ url('logbulanan/tambah') }}">
             @csrf
             <div class="row">
                 <div class="col form-group form-floating form-floating-outline mb-6">
@@ -41,49 +30,47 @@
                     <label> Pilih Bulan </label>
                 </div>
                 <div class="col mt-1">
-                    <button type="submit" id="btnSubmit_form-bulan" class="btn btn-primary btn-lg"><i class="ri-filter-3-fill pe-1"></i> Filter Data</button>
+                    <button type="submit" id="btnSubmit_form-filter-bulan" class="btn btn-primary btn-lg"><i class="ri-filter-3-fill pe-1"></i> Filter Data</button>
                 </div>
             </div>
-        </p> 
+        </form> 
     </div>
     <div class="card-body">
         <p id="resultcontent">Pilih dulu bulan dan tahun</p>
     </div>
 </div>
+<x-script url="logbulanan/listdata" />
+
 <script>
 $(function(){
-    $("#listdata").load("{{ url('logbulanan/listdata') }}");
-
-    $('#modalku').on('show.bs.modal', function (e) {
-        $(".modal-dialog").addClass('modal-lg');
-    })
-    $("body").on("submit","#form-bulan,[id^=form-bulan-]",function(){       
-        var action = $(this).attr("action");
-        var id = $(this).attr("id");
-        var btnHtml = $("#btnSubmit_"+id+"").html();
-        var dString = $(this).serialize();
+    $("#form-filter-bulan").on("submit", function(e){
+        e.preventDefault();
+        var form = $(this);
+        var action = form.attr("action");
+        var btnSubmit = $("#btnSubmit_form-filter-bulan");
+        var btnHtml = btnSubmit.html();
+        
         $.ajax({
-            type:'post',
-            url:action,
-            data:dString,
-            beforeSend:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",true);
-                $("#btnSubmit_"+id+"").html("<span class='spinner-border' role='status' aria-hidden='true'></span> Loading...");			
+            type: 'post',
+            url: action,
+            data: form.serialize(),
+            beforeSend: function(){
+                btnSubmit.prop("disabled", true);
+                btnSubmit.html("<span class='spinner-grow spinner-grow-sm me-2'></span> loading...");
             },
-            complete:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",false);
-                $("#btnSubmit_"+id+"").html(btnHtml);	
+            complete: function(){
+                btnSubmit.prop("disabled", false);
+                btnSubmit.html(btnHtml);
             },
-            success:function(ret){
-                $("#resultcontent").html(ret);
+            success: function(html){
+                $("#resultcontent").html(html);
             },
-            error:function(xhr,ajaxOptions,thrownError){
-                console.log(xhr.status+"\n"+xhr.responseText+"\n"+thrownError);				
-            }			
-            
+            error: function(xhr){
+                toastr.error('Terjadi kesalahan');
+                console.log(xhr.responseText);
+            }
         });
-        return false;
     });
-})
+});
 </script>
 @stop 

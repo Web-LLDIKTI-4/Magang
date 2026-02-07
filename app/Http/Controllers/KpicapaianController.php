@@ -132,7 +132,7 @@ class KpicapaianController extends Controller
 
             $pjdesa = Pjdesa::where('email', Auth::user()->email)->exists();
             if (! $pjdesa) {
-                $validator->errors()->add('kendala', 'Akun anda belum di set PJ desa Mana!');
+                $validator->errors()->add('kendala', 'Akun anda belum di set sebagai Ketua Kelompok Magang!');
             }
 
         });

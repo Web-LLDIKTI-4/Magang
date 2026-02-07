@@ -1,4 +1,4 @@
-<form id="form-ubah" method="post" action="{{ url('kpicapaian/update') }}">
+<form id="form-ubah" class="ajax-form" method="post" action="{{ url('kpicapaian/update') }}">
     @csrf
     @method('PUT')
     <input type="hidden" name="id_capaian" value="{{$data->id_capaian}}">
@@ -10,7 +10,7 @@
                 @endforeach
             @endif
         </select>
-        <label>Key performance indicator</label>
+        <label>KPI</label>
     </div>
     <div id="resulttargetkpi">
         <div class="form-group form-floating form-floating-outline mb-6">
@@ -21,7 +21,7 @@
                     @endforeach
                 @endif
             </select>
-            <label>Target Key performance indicator</label>
+            <label>Target KPI</label>
         </div>
     </div>
     </div>
@@ -50,6 +50,9 @@
         <label>Tautan</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">Simpan</button>
+    <x-button type="submit" id="btnSubmit_form-ubah" class="btn-primary">
+        <i class="ri-save-3-line ri-16px me-2"></i>
+        Simpan
+    </x-button>
 </form>
     

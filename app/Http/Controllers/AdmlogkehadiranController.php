@@ -50,14 +50,16 @@ class AdmlogkehadiranController extends Controller
                         return '<span class="badge bg-warning">Sakit</span>';
                     } elseif ($row->status_kehadiran == 'izin') {
                         return '<span class="badge bg-info">Izin</span>';
-                    } elseif ($row->status_kehadiran == 'tidak_hadir') {
+                    } elseif ($row->status_kehadiran == 'cuti') {
                         return '<span class="badge bg-danger">Tidak Hadir</span>';
+                    } else {
+                        return '<span class="badge bg-secondary">-</span>';
                     }
                 })
                 ->addColumn('action', function ($row) {
                     $actionBtn = actionButtons(
                         editButton(
-                            url('admlogkehadiran/edit/' . $row->id_kehadiran),
+                            url('admlogkehadiran/edit/'.$row->id_kehadiran),
                             'Edit Kehadiran Mahasiswa'
                         ),
                         deleteButton(

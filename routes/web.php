@@ -313,10 +313,11 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::post('kpicapaian/kpitarget', [KpicapaianController::class, 'kpitarget']);
 
     Route::get('logbulanan', [LogbulananController::class, 'index']);
-    Route::post('logbulanan/tambah', [LogbulananController::class, 'tambah'])->name('logbulanan.tambah');
+    Route::match(['get', 'post'], 'logbulanan/tambah', [LogbulananController::class, 'tambah'])->name('logbulanan.tambah');
     Route::put('logbulanan/insert', [LogbulananController::class, 'insert']);
     Route::put('logbulanan/destroy', [LogbulananController::class, 'destroy']);
     Route::get('logbulanan/listdata', [LogbulananController::class, 'listdata']);
+    Route::get('logbulanan/listdataserver', [LogbulananController::class, 'listdataserver'])->name('logbulanan.listdataserver');
 
     Route::get('mhsprofile', [MhsprofileController::class, 'index']);
     Route::get('mhsprofile/data', [MhsprofileController::class, 'data']);
@@ -333,6 +334,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     // tugas akhir
     Route::get('tugasakhir', [TugasakhirController::class, 'index']);
     Route::get('tugasakhir/listdata', [TugasakhirController::class, 'listdata']);
+    Route::get('tugasakhir/listdataserver', [TugasakhirController::class, 'listdataserver'])->name('tugasakhir.listdataserver');
     Route::get('tugasakhir/tambah', [TugasakhirController::class, 'tambah']);
     Route::put('tugasakhir/insert', [TugasakhirController::class, 'insert']);
     Route::get('tugasakhir/edit/{id_tugasakhir}', [TugasakhirController::class, 'edit']);
