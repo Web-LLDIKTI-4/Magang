@@ -1,4 +1,4 @@
-@include('layouts.error')
+@extends('layouts.error')
 
 @section('title', '419 Page Expired')
 @section('heading', 'Oops!')

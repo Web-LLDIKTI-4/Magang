@@ -1,6 +1,6 @@
 <div>{!! $logbulanan->deskripsi !!}</div>
 <hr>
-<form method="post" id="form-simpan" action="{{ url('admlogbulanan/updatenilai') }}">
+<form method="post" class="ajax-form" action="{{ url('admlogbulanan/updatenilai') }}">
     @csrf
     @method('PUT')
     <input type="hidden" name="id_logbulanan" value="{{$logbulanan->id_logbulanan}}">

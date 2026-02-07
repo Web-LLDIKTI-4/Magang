@@ -9,9 +9,5 @@
 <div class="card">
     <x-loading />
 </div>
-<script>
-    $(function(){
-        $("#resultcontent").load("{{ url('admlogharian/listdata') }}");
-    })
-</script>
+<x-script url="admlogharian/listdata" />
 @stop 

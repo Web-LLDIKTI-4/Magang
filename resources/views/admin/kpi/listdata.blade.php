@@ -1,4 +1,3 @@
-
 <x-table 
     tableId="dataTable"
     :ajaxUrl="route('kpi.listdataserver')"

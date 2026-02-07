@@ -1,5 +1,6 @@
 @props([
     'type' => 'link',
+    'id' => null,
     'route' => 'javascript:void(0)',
     'class' => 'btn-primary',
     'icon' => null,
@@ -31,23 +32,24 @@
         ]);
     }
     
-    $useModalHref = false;
+    $isModal = false;
     if ($modal) {
         $attributes = $attributes->merge([
             'data-bs-toggle' => 'modal',
+            'data-bs-target' => '#' . $modal,
             'data-src' => $modalSrc,
         ])->class(['modalButton']);
-        $useModalHref = true;
+        $isModal = true;
     }
 @endphp
 
-@if ($type == 'button')
-    <button {{ $attributes }}>
+@if ($type == 'button' || $type == 'submit' || $isModal)
+    <button type="{{ $isModal ? 'button' : $type }}" id="{{ $id }}" {{ $attributes }}>
         @if ($icon)<i class="{{ $icon }}"></i>@endif
         {{ $slot }}
     </button>
 @else
-    <a href="{{ $useModalHref ? '#' . $modal : $route }}" {{ $attributes }}>
+    <a href="{{ $route }}" {{ $attributes }}>
         @if ($icon)<i class="{{ $icon }}"></i>@endif
         {{ $slot }}
     </a>

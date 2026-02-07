@@ -8,8 +8,8 @@
     <div class="col-md-6">
         <div class="card h-100">
             <div class="card-header">
-                <h5 class="mb-1">Informasi DPL</h5>
-                <p class="mb-0 card-subtitle">Kegiatan Dosen Pembimbing Lapangan</p>
+                <h5 class="mb-1">Informasi Mentor</h5>
+                <p class="mb-0 card-subtitle">Kegiatan Mentor</p>
             </div>
             <div class="card-body">
                 @if($jumlahdpl != 0)
@@ -20,7 +20,7 @@
                         </div>
                     </div>
                     <div class="ms-3 d-flex flex-column">
-                        <h6 class="mb-1">Dosen Pembimbing Lapangan</h6>
+                        <h6 class="mb-1">Mentor</h6>
                         <small>{{$jumlahdpl}}</small>
                     </div>
                 </div>
@@ -46,7 +46,7 @@
                                     $persenjumlahlaporandpl = 0;
                                 }
                             @endphp
-                            <h6 class="mb-1">Laporan DPL</h6>
+                            <h6 class="mb-1">Laporan Mentor</h6>
                             <small>{{$jumlahlaporandpl}} : {{$persenjumlahlaporandpl}} %</small>
                         @endif  
                         
@@ -79,7 +79,7 @@
     <div class="col-md-6">
         <div class="card h-100">
             <div class="row">
-                <div class="border-start">
+                <div class="border-0 border-md-start">
                     <div class="card-header">
                         {{-- <div class="d-flex justify-content-between">
                             <div class="dropdown">

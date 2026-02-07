@@ -1,0 +1,202 @@
+@props([
+    'url' => null,
+    'target' => 'resultcontent',
+    'modalSize' => 'modal-lg'
+])
+
+<script>
+$(function(){
+    $('#modalku').on('show.bs.modal', function () {
+        $(".modal-dialog").addClass("{{ $modalSize }}");
+    })
+    
+    @if($url)
+        $("#loading-spinner").show();
+        $("#{{ $target }}").load("{{ url($url) }}", function() {
+            $("#loading-spinner").hide();
+        });
+    @endif
+
+    // $('#select2').select2();
+
+    $('body').on("click","a.modalButton,button.modalButton",function(){
+        var src = $(this).attr('data-src');
+        var title = $(this).attr("title");
+        if(!title){
+            title =  $(this).attr("data-original-title");
+        }
+        if(!src || src.length == 0){
+            return false;
+        }
+        $(".modal-title").html(title);
+        $('#modalisi').html('Loading, please wait...');
+        $('#modalisi').load(src, function(){
+            // Auto-initialize select2 inside modal after content loads
+            $('#modalisi .select2').each(function(){
+                $(this).select2({
+                    dropdownParent: $('#modalku'),
+                    placeholder: $(this).find('option:first').text() || '-- Pilih --',
+                    allowClear: true
+                });
+            });
+        });
+    });
+
+    // Global reusable delete handler
+    $('body').on('click', '[id^=hapus_]', function() {
+        var $btn = $(this);
+        var id = $btn.attr('id').split('_')[1];
+        var url = $btn.data('url');
+        var tableId = $btn.data('table');
+        var method = $btn.data('method') || 'PUT';
+        var idField = $btn.data('id-field') || 'id';
+        
+        if (!url) return;
+        
+        if (confirm('Anda yakin ingin menghapus data ini?')) {
+            var csrfToken = $('meta[name="csrf-token"]').attr('content');
+            var data = {};
+            data[idField] = id;
+            
+            $.ajax({
+                url: url,
+                method: method,
+                data: data,
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                success: function(response) {
+                    if (response && response.success) {
+                        toastr.success(response.message);
+                        if (tableId) {
+                            $('#' + tableId).DataTable().ajax.reload();
+                        }
+                    } else if (response && response.warning) {
+                        toastr.warning(response.message || 'Perhatian');
+                    } else {
+                        toastr.error(response.message || 'Gagal menghapus data');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log(xhr.status, xhr.responseText, error);
+                    toastr.warning('Terjadi kesalahan saat menghapus data');
+                }
+            });
+        }
+    });
+
+    // Global form submit handler for ajax forms
+    $("body").on("submit", ".ajax-form, #form-tambah, #form-ubah", function(e) {
+        e.preventDefault();
+        var form = $(this);
+        var action = form.attr("action");
+        var id = form.attr("id");
+        var tableId = form.data("table") || 'dataTable';
+        var btnSubmit = id ? $("#btnSubmit_" + id) : form.find('button[type="submit"]');
+        if (!btnSubmit.length) {
+            btnSubmit = form.find('button[type="submit"]');
+        }
+        var btnHtml = btnSubmit.html();
+        var dString = form.serialize();
+
+        $.ajax({
+            type: 'post',
+            url: action,
+            data: dString,
+            beforeSend: function() {
+                btnSubmit.prop("disabled", true);
+                btnSubmit.html("<span class='spinner-grow spinner-grow-sm me-2' role='status'></span> loading...");
+            },
+            complete: function() {
+                btnSubmit.prop("disabled", false);
+                btnSubmit.html(btnHtml);
+            },
+            success: function(ret) {
+                var msg = ret.message || ret.messages;
+                if (ret.success == true) {
+                    if ($('#' + tableId).length && $.fn.DataTable.isDataTable('#' + tableId)) {
+                        $('#' + tableId).DataTable().ajax.reload();
+                    }
+                    toastr.success(msg);
+                    $('#modalku').modal('hide');
+                } else {
+                    toastr.warning(msg || 'Terjadi kesalahan');
+                    if (ret.hasOwnProperty('errors')) {
+                        $('.errors-message').remove();
+                        $.each(ret.errors, function(key, value) {
+                            var inputField = $('[name="' + key + '"]');
+                            inputField.after('<span class="errors-message text-danger">' + value[0] + '</span>');
+                            inputField.on('focus', function() {
+                                $(this).siblings('.errors-message').remove();
+                            });
+                        });
+                    }
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownError) {
+                console.log(xhr.status + "\n" + xhr.responseText + "\n" + thrownError);
+                toastr.error('Terjadi kesalahan saat menyimpan data');
+            }
+        });
+    });
+
+    // Global file upload form handler (for import, etc.)
+    $("body").on("submit", ".ajax-upload", function(e) {
+        e.preventDefault();
+        var form = $(this);
+        var formData = new FormData(this);
+        var tableId = form.data("table") || 'dataTable';
+        var reloadUrl = form.data("reload-url");
+        var reloadTarget = form.data("reload-target") || 'resultcontent';
+        var btnSubmit = form.find('button[type="submit"]');
+        var btnHtml = btnSubmit.html();
+
+        $.ajax({
+            url: form.attr("action"),
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            beforeSend: function(){
+                btnSubmit.prop("disabled", true);
+                btnSubmit.html("<span class='spinner-grow spinner-grow-sm me-2' role='status'></span> loading...");
+            },
+            complete: function(){
+                btnSubmit.prop("disabled", false);
+                btnSubmit.html(btnHtml);
+            },
+            success: function(ret){
+                var msg = ret.message || ret.messages;
+                if(ret.success == true){
+                    toastr.success(msg);
+                    $('#modalku').modal('hide');
+                    // Reload DataTable if exists
+                    if ($('#' + tableId).length && $.fn.DataTable.isDataTable('#' + tableId)) {
+                        $('#' + tableId).DataTable().ajax.reload();
+                    }
+                    // Reload content via jQuery.load() if reload-url specified
+                    if (reloadUrl && $('#' + reloadTarget).length) {
+                        $('#' + reloadTarget).load(reloadUrl);
+                    }
+                } else {
+                    toastr.warning(msg || 'Terjadi kesalahan');
+                    if (ret.hasOwnProperty('errors')) {
+                        $('.errors-message').remove();
+                        $.each(ret.errors, function(key, value) {
+                            var inputField = $('[name="' + key + '"]');
+                            inputField.after('<span class="errors-message text-danger">' + value[0] + '</span>');
+                            inputField.on('focus', function(){
+                                $(this).siblings('.errors-message').remove();
+                            });
+                        });
+                    }
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownError){
+                console.log(xhr.status + "\n" + xhr.responseText + "\n" + thrownError);
+                toastr.error('Terjadi kesalahan saat mengupload data');
+            }
+        });
+    });
+});
+</script>

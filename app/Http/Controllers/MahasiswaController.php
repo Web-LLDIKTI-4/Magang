@@ -59,12 +59,16 @@ class MahasiswaController extends Controller
     {
         try {
             Excel::import(new ImportMahasiswa, $request->file);
-            session()->flash('success', 'Data mahasiswa berhasil diimpor.');
+            return response()->json([
+                'success' => true,
+                'message' => 'Data mahasiswa berhasil diimpor.'
+            ]);
         } catch (\Exception $e) {
-            session()->flash('error', 'Terjadi kesalahan saat mengimpor data: '.$e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat mengimpor data: '.$e->getMessage()
+            ]);
         }
-
-        return back();
     }
 
     public function edit(Request $request)

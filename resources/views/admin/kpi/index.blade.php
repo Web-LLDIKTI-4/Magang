@@ -8,13 +8,12 @@
 
 <div class="card">
     <div class="card-header">
-        <a class="btn btn-sm btn-primary modalButton" href="#modalku" data-bs-toggle="modal" data-src="{{ url('kpi/tambah') }}" title="Tambah Data"><i class="ri-add-circle-line me-1"></i>Tambah Data</a>
+        <x-button type="button" data-bs-toggle="modal" data-bs-target="#modalku" data-src="{{ url('kpitarget/tambah') }}" class="btn btn-primary btn-sm modalButton" title="Tambah Data">
+            <i class="ri-play-list-add-line me-2"></i>
+            Tambah Data
+        </x-button>
     </div>
     <x-loading />
 </div>
-<script>
-    $(function(){
-        $("#resultcontent").load("{{ url('kpi/listdata') }}");
-    })
-</script>
+<x-script url="kpi/listdata" />
 @stop 

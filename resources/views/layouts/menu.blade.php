@@ -194,7 +194,7 @@
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlaporandpl') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Bulanan DPL
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Bulanan Mentor
                                             </a>
                                         </li>
                                         <li class="nav-item">
@@ -212,10 +212,10 @@
                             @endif
 
                             {{-- ========================================
-                                DPL MENU ITEMS
+                                MENTOR MENU ITEMS
                             ======================================== --}}
                             @if($isDpl)
-                                <!-- Setting Data - DPL -->
+                                <!-- Setting Data - Mentor -->
                                 <div class="col-12 col-lg">
                                     <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
                                         <div class="avatar avatar-sm flex-shrink-0 me-2">
@@ -331,7 +331,7 @@
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('logkehadiran') }}">
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                                                <span data-i18n="Pricing">Data Kehadiran Mahasiswa</span>
+                                                <span data-i18n="Pricing">Kehadiran Magang</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -348,17 +348,17 @@
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('logkegiatan') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Log Kegiatan
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Harian Magang
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('logbulanan') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Log Bulanan
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Bulanan Magang
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('tugasakhir') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Tugas Akhir
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Magang
                                             </a>
                                         </li>
                                     </ul>
@@ -376,7 +376,7 @@
                                         @if($akses == "pjdesa")
                                             <li class="nav-item">
                                                 <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpicapaian') }}">
-                                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data capaian key performance indicator
+                                                    <i class="menu-icon tf-icons ri-circle-line me-2"></i> Capaian KPI
                                                 </a>
                                             </li>
                                         @endif

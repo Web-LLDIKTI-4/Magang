@@ -38,6 +38,9 @@ class LaptugasakhirController extends Controller
                 ->addColumn('nm_lemb', function($row) {
                     return $row->mahasiswa->sp->nm_lemb ?? '-';
                 })
+                ->addColumn('prodi', function($row) {
+                    return $row->mahasiswa->prodi ?? '-';
+                })
                 ->addColumn('tautan', function($row) {
                     return $row->tautan ? '<a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>' : null;
                 })

@@ -13,26 +13,8 @@
         </a>
     </div>
     <div class="card-body">
-
-        <!-- Tampilkan pesan sukses jika ada -->
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <!-- Tampilkan pesan kesalahan jika ada -->
-        @if (session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
-            </div>
-        @endif
         <x-loading />
     </div>
 </div>
-<script>
-    $(function(){
-        $("#resultcontent").load("{{ url('mahasiswa/listdata') }}");
-    })
-</script>
+<x-script url="mahasiswa/listdata" />
 @stop 

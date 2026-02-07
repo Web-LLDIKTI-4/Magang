@@ -7,16 +7,18 @@
         ['title' => 'Bulan', 'priority' => 2],
         ['title' => 'Nama', 'priority' => 2],
         ['title' => 'Perguruan Tinggi'],
+        ['title' => 'Program Studi'],
         ['title' => 'Deskripsi'],
-        ['title' => '#', 'priority' => 1],
+        ['title' => 'Nilai Mentor', 'priority' => 1],
     ]"
     :columns="[
         ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
         ['data' => 'nama_bulan', 'name' => 'nama_bulan'],
         ['data' => 'nama_mahasiswa', 'name' => 'nama_mahasiswa'],
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
+        ['data' => 'prodi', 'name' => 'prodi'],
         ['data' => 'deskripsi', 'name' => 'deskripsi'],
-        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+        ['data' => 'nilai', 'name' => 'nilai', 'className' => 'text-center', 'orderable' => false, 'searchable' => false],
     ]"
 />
 

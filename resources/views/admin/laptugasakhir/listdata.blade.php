@@ -8,6 +8,7 @@
         ['title' => 'NIM', 'priority' => 2],
         ['title' => 'Nama', 'priority' => 2],
         ['title' => 'Perguruan Tinggi'],
+        ['title' => 'Program Studi'],
         ['title' => 'Laporan'],
         ['title' => 'Nilai'],
     ]"
@@ -17,9 +18,10 @@
         ['data' => 'nim', 'name' => 'nim'],
         ['data' => 'nama', 'name' => 'nama'],
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
+        ['data' => 'prodi', 'name' => 'prodi'],
         ['data' => 'tautan', 'name' => 'tautan'],
         ['data' => 'nilai_dpl', 'name' => 'nilai_dpl'],
-        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false, 'visible' => false],
+        ['data' => 'action', 'name' => 'action', 'className' => 'text-center', 'orderable' => false, 'searchable' => false, 'visible' => false],
     ]"
 />
 

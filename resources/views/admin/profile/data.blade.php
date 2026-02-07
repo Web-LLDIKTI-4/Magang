@@ -23,7 +23,7 @@
                   <h4 class="mb-2">{{ $profile->name }} [{{ $profile->email }}]</h4>
                   <ul  class="list-inline mb-0 d-flex align-items-center flex-wrap justify-content-sm-start justify-content-center gap-4">
                       <li class="list-inline-item">
-                         {{ $dpl->sp->nm_lemb ?? '-' }}</span>
+                          {{ $dpl->sp->nm_lemb ?? '-' }}</span>
                       </li>
                       <li class="list-inline-item">
                         <i class="ri-user-line me-2 ri-24px"></i><span class="fw-medium">Level : {{ $profile->role }}</span>
@@ -103,7 +103,7 @@
                   <div id="accordionPayment-1" class="accordion-collapse collapse show">
                     <div class="accordion-body">
                     @if(Auth::user()->role == "admin")
-                        <form method="post" id="form-update" action="{{ url('profile/update') }}">
+                        <form method="post" class="ajax-form" action="{{ url('profile/update') }}">
                             @csrf
                             @method('PUT')
                             <!-- General information -->
@@ -118,7 +118,10 @@
                             <hr />
                             
                             <!-- Save changes buttons -->
-                            <button type="submit" id="btnSubmit_form-update" class="btn btn-sm btn-primary rounded-pill">Simpan</button>
+                            <x-button type="submit" class="btn-sm btn-primary" id="btnSubmit_nama-pengguna">
+                                <i class="ri-save-line me-2"></i>
+                                Simpan
+                            </x-button>
                         </form>
                     @else
                         @if(!$dpl)
@@ -127,7 +130,7 @@
                               <span class="alert-content">Sebelum melakukan aktifitas lain mohon untuk mengisi kelengkapan profil!</span>
                             </div>
                         @endif
-                        <form method="post" id="form-update" action="{{ url('profile/update') }}">
+                        <form method="post" class="ajax-form" action="{{ url('profile/update') }}">
                             @csrf
                             @method('PUT')
                             <!-- General information -->
@@ -181,7 +184,10 @@
                             <hr />
                             
                             <!-- Save changes buttons -->
-                            <button type="submit" id="btnSubmit_form-update" class="btn btn-sm btn-primary rounded-pill">Simpan</button>
+                            <x-button type="submit" id="btnSubmit_profil-dpl">
+                                <i class="ri-save-line me-2"></i>
+                                Simpan
+                            </x-button>
                         </form>
                     @endif   
                     </div>
@@ -219,7 +225,7 @@
                   </h2>
                   <div id="accordionDelivery-1" class="accordion-collapse collapse show">
                     <div class="accordion-body">
-                      <form method="post" id="form-updatepassword" action="{{ url('setting/update') }}">
+                      <form method="post" id="form-updatepassword" class="ajax-form" action="{{ url('setting/update') }}">
                         @csrf
                         @method('PUT')
                         <div class="form-group form-floating form-floating-outline mb-6 mt-5">
@@ -236,7 +242,10 @@
                               <label for="pbaruulangi">Ulangi Password Baru</label>
                           </div>
                         </div>
-                        <button type="submit" name="kirim" class="btn btn-primary" id="btnSubmit_form-updatepassword">Simpan</button>
+                        <x-button type="submit" class="btn-primary" id="btnSubmit_kata-sandi">
+                            <i class="ri-save-line me-2"></i>
+                            Simpan
+                        </x-button>
                       </form>
                     </div>
                   </div>
@@ -251,10 +260,3 @@
     </div>
     <!--/ Content -->
 </div>
-<script>
-$(function(){
-  $('#select2').select2({
-       // theme: "",
-    });
-})
-</script>

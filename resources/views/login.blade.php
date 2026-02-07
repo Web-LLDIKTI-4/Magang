@@ -400,7 +400,7 @@ $(function(){
         data:dString,
         beforeSend:function(){
           $("#btnSubmit_"+id+"").prop("disabled",true);
-          $("#btnSubmit_"+id+"").html('<span class="spinner-border" role="status" aria-hidden="true"></span> Loading...');			
+          $("#btnSubmit_"+id+"").html('<span class="spinner-border me-2" role="status" aria-hidden="true"></span> Loading...');			
         },
         complete:function(){
           $("#btnSubmit_"+id+"").prop("disabled",false);

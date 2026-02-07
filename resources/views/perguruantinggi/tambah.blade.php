@@ -1,4 +1,4 @@
-<form id="tambahpilih" method="post" action="{{ url('perguruantinggi/insert') }}">
+<form class="ajax-form" method="post" action="{{ url('perguruantinggi/insert') }}">
     @csrf
     @method('PUT')
     <div class="form-group form-floating form-floating-outline mb-6">

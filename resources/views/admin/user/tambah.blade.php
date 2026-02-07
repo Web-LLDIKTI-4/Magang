@@ -1,4 +1,4 @@
-<form id="form-tambah" method="post" action="{{ url('user/insertuser') }}" data-table="dataTable-user">
+<form method="post" action="{{ url('user/insertuser') }}" data-table="dataTable-user" class="ajax-form">
     @csrf
     @method('PUT')
     <div class="row">   
@@ -28,8 +28,8 @@
         </div>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">
+    <x-button type="submit" id="btnSubmit_tambah-user">
         <i class="ri-save-line me-2"></i>
         Simpan
-    </button>
+    </x-button>
 </form>

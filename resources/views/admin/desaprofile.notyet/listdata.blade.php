@@ -23,22 +23,22 @@
 />
 
 <script type="text/javascript">
-  $(function () {
-    var table = $('#dataTable').DataTable();
-    
-    // Custom render for potensi (index 4) and masalah (index 5) columns
-    table.on('draw', function () {
-        [4, 5].forEach(function(colIndex) {
-            table.column(colIndex).nodes().each(function(cell, i) {
-                var data = table.cell(cell).data();
-                if (data) {
-                    var tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = data;
-                    var strippedText = tempDiv.textContent || tempDiv.innerText || '';
-                    $(cell).html("<div class='text-wrap'>" + strippedText + "</div>");
-                }
+    $(function () {
+        var table = $('#dataTable').DataTable();
+        
+        // Custom render for potensi (index 4) and masalah (index 5) columns
+        table.on('draw', function () {
+            [4, 5].forEach(function(colIndex) {
+                table.column(colIndex).nodes().each(function(cell, i) {
+                    var data = table.cell(cell).data();
+                    if (data) {
+                        var tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = data;
+                        var strippedText = tempDiv.textContent || tempDiv.innerText || '';
+                        $(cell).html("<div class='text-wrap'>" + strippedText + "</div>");
+                    }
+                });
             });
         });
     });
-  });
 </script>

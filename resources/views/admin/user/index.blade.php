@@ -19,13 +19,5 @@
     </div>
     <x-loading />
 </div>
-<script>
-$(function(){
-    $('#modalku').on('show.bs.modal', function (e) {
-        $(".modal-dialog").addClass('modal-xl');
-    })
-    $("#resultcontent").load("{{ url('user/listdata') }}");
-
-})    
-</script>
+<x-script url="user/listdata" />
 @stop 

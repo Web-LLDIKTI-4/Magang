@@ -1,4 +1,4 @@
-<form id="form-ubah" method="post" action="{{ url('pjdesa/update') }}">
+<form class="ajax-form" method="post" action="{{ url('pjdesa/update') }}">
     @csrf
     @method('PUT')
     <input type="hidden" name="id_pjdesa" value="{{$data->id_pjdesa}}">
@@ -15,21 +15,21 @@
         @endif
         </select>
         <label>Posisi Magang</label>
-       <!-- <input type="hidden" name="id_desa" value="{{$data->id_desa}}"/> -->
+    <!-- <input type="hidden" name="id_desa" value="{{$data->id_desa}}"/> -->
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <select name="email" class="form-control">
         @if($user)
             @foreach($user as $item)
-             <option value="{{$item->email}}" @if($data->email == $item->email) selected @endif>{{$item->name}} | {{$item->mahasiswa->sp->nm_lemb}}</option>
+                <option value="{{$item->email}}" @if($data->email == $item->email) selected @endif>{{$item->name}} | {{$item->mahasiswa->sp->nm_lemb}}</option>
             @endforeach
         @endif
         </select>
         <label>Ketua Kelompok Magang</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-ubah" class="btn btn-sm btn-primary">
+    <x-button type="submit" id="btnSubmit_ubah-pjdesa">
         <i class="ri-save-line me-2"></i>
         Simpan
-    </button>
+    </x-button>
 </form>

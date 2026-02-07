@@ -56,7 +56,7 @@ if (! function_exists('editButton')) {
             'title' => $title,
             'modal' => $modal,
             'modalSrc' => $url,
-            'type' => 'link',
+            'type' => 'button',
             'route' => 'javascript:void(0)',
             'slot' => '',
         ])->render();

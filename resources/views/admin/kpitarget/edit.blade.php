@@ -1,4 +1,4 @@
-<form id="form-ubah" method="post" action="{{ url('kpitarget/update') }}">
+<form class="ajax-form" method="post" action="{{ url('kpitarget/update') }}">
     @csrf
     @method('PUT')
     <input type="hidden" name="id_target" value="{{$data->id_target}}">
@@ -27,8 +27,9 @@
         <label>Persen</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">
-        <i class="ri-save-line ri-16px me-2"></i> Simpan
-    </button>
+    <x-button type="submit" id="btnSubmit_ubah-kpitarget">
+        <i class="ri-save-line me-2"></i>
+        Simpan
+    </x-button>
 </form>
     

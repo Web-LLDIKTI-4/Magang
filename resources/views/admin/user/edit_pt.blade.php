@@ -1,4 +1,4 @@
-<form id="form-ubah" method="post" action="{{ url('user/updateuserpt') }}" data-table="dataTable-user">
+<form method="post" action="{{ url('user/updateuserpt') }}" data-table="dataTable-user" class="ajax-form">
     @csrf
     @method('PUT')
     <input type="hidden" name="id" value="{{$user->id}}">
@@ -33,14 +33,8 @@
         </div>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-ubah" class="btn btn-sm btn-primary">
+    <x-button type="submit" id="btnSubmit_ubah-userpt">
         <i class="ri-save-line me-2"></i>
         Simpan
-    </button>
+    </x-button>
 </form>
-        
-<script>
-$(function(){
-    $('#select2').select2();
-});
-</script>

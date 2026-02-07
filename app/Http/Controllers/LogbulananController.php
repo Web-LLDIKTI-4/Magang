@@ -52,12 +52,11 @@ class LogbulananController extends Controller
         $validator->after(function($validator) use ($request) {
             $plainText = strip_tags($request->deskripsi);
             $wordCount = str_word_count($plainText);
-           
+
             if ($wordCount < 200) {
                 $validator->errors()->add('deskripsi', 'Deskripsi minimal 200 kata!');
             }
         });
-       
         
         if ($validator->fails()) {
             return response()->json(['success'=>false,'message'=>'Data gagal disimpan!','errors' => $validator->errors()], 200);

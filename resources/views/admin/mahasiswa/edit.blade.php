@@ -1,4 +1,4 @@
-<form id="form-ubah" method="post" action="{{ url('mahasiswa/update') }}" data-table="user_datatable">
+<form class="ajax-form" method="post" action="{{ url('mahasiswa/update') }}" data-table="user_datatable">
     @csrf
     @method('PUT')
     <input type="hidden" name="id_mahasiswa" value="{{ $data->id_mahasiswa }}">
@@ -44,7 +44,7 @@
     </div>
     
     <div class="form-group form-floating form-floating-outline mb-4">
-        <select class="form-control" name="kodept">
+        <select class="form-control select2" id="select2-kodept" name="kodept">
             <option value="">-- Pilih Perguruan Tinggi --</option>
             @if($satuanpendidikan)
                 @foreach($satuanpendidikan as $pt)

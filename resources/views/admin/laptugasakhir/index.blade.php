@@ -9,12 +9,5 @@
 <div class="card">
     <x-loading />
 </div>
-<script>
-$(function(){
-    $('#modalku').on('show.bs.modal', function () {
-        $(".modal-dialog").addClass("modal-lg");
-    })
-    $("#resultcontent").load("{{ url('laptugasakhir/listdata') }}");
-})
-</script>
+<x-script url="laptugasakhir/listdata" />
 @stop 

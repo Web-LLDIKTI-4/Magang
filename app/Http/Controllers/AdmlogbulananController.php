@@ -41,6 +41,9 @@ class AdmlogbulananController extends Controller
             ->addColumn('nm_lemb', function($row){
                 return ($row->mahasiswa && $row->mahasiswa->sp) ? $row->mahasiswa->sp->nm_lemb : '-';
             })
+            ->addColumn('prodi', function($row){
+                return $row->mahasiswa ? $row->mahasiswa->prodi : '-';
+            })
             ->addColumn('deskripsi', function($row){
                 $desc = $row->deskripsi ?? '';
                 if ($row->tautan) {

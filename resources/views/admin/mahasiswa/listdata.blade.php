@@ -1,4 +1,3 @@
-
 <x-table 
     tableId="user_datatable"
     :ajaxUrl="route('mahasiswa.listdataserver')"

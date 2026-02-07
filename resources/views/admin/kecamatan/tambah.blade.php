@@ -1,4 +1,4 @@
-<form id="form-tambah" method="post" action="{{ url('kecamatan/insert') }}">
+<form class="ajax-form" method="post" action="{{ url('kecamatan/insert') }}">
     @csrf
     @method('PUT')
     <div class="form-group form-floating form-floating-outline mb-6">
@@ -6,7 +6,8 @@
         <label>Tim Kerja</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">
-        <i class="tf-icons ri-save-3-fill ri-16px me-1"></i>Simpan
-    </button>
+    <x-button type="submit" id="btnSubmit_tambah-kecamatan">
+        <i class="ri-save-line me-2"></i>
+        Simpan
+    </x-button>
 </form>

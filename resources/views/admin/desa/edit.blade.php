@@ -1,4 +1,4 @@
-<form id="form-ubah" method="post" action="{{ url('desa/update') }}">
+<form class="ajax-form" method="post" action="{{ url('desa/update') }}">
     @csrf
     @method('PUT')
     <input type="hidden" name="id_desa" value="{{$data->id_desa}}">
@@ -17,9 +17,10 @@
         <label>Posisi Magang</label>
     </div>
     <hr>
-    <button type="submit" id="btnSubmit_form-ubah" class="btn btn-sm btn-primary">
-        <i class="tf-icons ri-save-3-fill ri-16px me-1"></i>Simpan
-    </button>
+    <x-button type="submit" id="btnSubmit_ubah-desa">
+        <i class="ri-save-line me-2"></i>
+        Simpan
+    </x-button>
 </form>
 
     
