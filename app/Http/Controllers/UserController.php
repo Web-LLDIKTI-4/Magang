@@ -132,9 +132,9 @@ class UserController extends Controller
             // insert data baru
             User::insert($data);
 
-            return response()->json(['success' => 'user berhasil dibuat']);
+            return response()->json(['success' => true, 'message' => 'User berhasil dibuat']);
         } else {
-            return response()->json(['error' => 'user harus dipilih']);
+            return response()->json(['success' => false, 'message' => 'User harus dipilih']);
         }
     }
 

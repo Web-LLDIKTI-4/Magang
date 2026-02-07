@@ -6,7 +6,7 @@
         ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
         ['title' => 'Username'],
         ['title' => 'Nama', 'priority' => 2],
-        ['title' => 'Nim/NIDN'],
+        ['title' => 'NIP/NIP'],
         ['title' => 'Perguruan Tinggi'],
         ['title' => 'Role'],
         ['title' => 'Aksi'],

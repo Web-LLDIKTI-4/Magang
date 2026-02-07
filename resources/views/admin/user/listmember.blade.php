@@ -1,117 +1,58 @@
-<form method="post" id="form-create" action="{{ url('user/insert') }}">
+<form method="post" id="form-create" class="ajax-form" action="{{ url('user/insert') }}" data-table="dataTable-user">
     @csrf
     @method('PUT')
-    <div class="table-responsive">
-        <table class="table table-bordered table-sm" id="tabel-data">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nim</th>
-                    <th>Nama</th>
-                    <th>Perguruan Tinggi</th>
-                    <th class="no-sort">Aksi <input type="checkbox" id="checkAll"></th>
-                </tr>
-            </thead>
-            <tbody>
-                {{-- Content loaded via AJAX --}}
-            </tbody>
-        </table>
-    </div>
+    <x-table 
+        tableId="tabel-data"
+        :ajaxUrl="route('user.getdatamemberserver')"
+        :withSearch="true"
+        :headers="[
+            ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+            ['title' => 'NIM', 'priority' => 2],
+            ['title' => 'Nama', 'priority' => 2],
+            ['title' => 'Perguruan Tinggi'],
+            ['title' => '<input type=checkbox id=checkAll> Aksi'],
+        ]"
+        :columns="[
+            ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
+            ['data' => 'nim', 'name' => 'nim'],
+            ['data' => 'nama', 'name' => 'nama'],
+            ['data' => 'perguruan_tinggi', 'name' => 'perguruan_tinggi', 'orderable' => false],
+            ['data' => 'checkbox', 'name' => 'checkbox', 'orderable' => false, 'searchable' => false],
+        ]"
+    />
     <hr>
-    <button type="submit" id="btnSubmit_form-create" class="btn btn-primary btn-sm">
+    <x-button type="submit" id="btnSubmit_form-create" class="btn-primary" title="Tambah User">
         <i class="ri-user-add-line me-2"></i>
         Tambah User
-    </button>
+    </x-button>
 </form>
+
 <script>
-    
 // Function to uncheck all checkboxes
 function uncheckAllCheckboxes() {
     $("input[name='createuser[]']").prop('checked', false);
+    $('#checkAll').prop('checked', false);
 }
-$('#checkAll').change(function () {
-    $('input[name="createuser[]"]').prop('checked', $(this).prop('checked'));
-});
 
 $('#modalku').on('show.bs.modal', function (e) {
-    // Uncheck all checkboxes when the modal is opened
     uncheckAllCheckboxes();
-    // Optionally, you can clear the checked state object and storage
-    checkedState = {};
-    saveCheckedState(checkedState);
-});    
-    // Function to get checked state from storage
-function getCheckedState() {
-    var checkedState = sessionStorage.getItem('checkedState');
-    return checkedState ? JSON.parse(checkedState) : {};
-}
+});
 
-// Function to save checked state to storage
-function saveCheckedState(checkedState) {
-    sessionStorage.setItem('checkedState', JSON.stringify(checkedState));
-}
+// Check all functionality
+$(document).on('change', '#checkAll', function() {
+    var table = $('#tabel-data').DataTable();
+    table.$("input[name='createuser[]']").prop('checked', $(this).prop('checked'));
+});
+
 $(function () {
-    let checkedState = getCheckedState(); // Initialize checked state
+    var table = $('#tabel-data').DataTable();
 
-    let table = $('#tabel-data').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('user.getdatamemberserver') }}",
-        columns: [
-            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-            { data: 'nim', name: 'nim' },
-            { data: 'nama', name: 'nama' },
-            { data: 'perguruan_tinggi', name: 'perguruan_tinggi', orderable: false },
-            { data: 'checkbox', name: 'checkbox', orderable: false, searchable: false }
-        ],
-        paging: true,
-        lengthChange: true,
-        searching: true,
-        ordering: true,
-        info: true,
-        autoWidth: false,
-        responsive: true,
-        language: {
-            "zeroRecords": "Tidak ada data yang ditemukan",
-            "infoEmpty": "Tidak ada data yang tersedia",
-            "sEmptyTable": "Tidak ada data yang tersedia di tabel"
-        },
-        columnDefs: [
-            { targets: 'no-sort', orderable: false } // Tambahkan class 'no-sort' pada kolom 'Aksi'
-        ],
-        initComplete: function () {
-            // Restore checked state on page load
-            $("input[name='createuser[]']").each(function () {
-                var nip = $(this).val();
-                if (checkedState[nip]) {
-                    $(this).prop('checked', true);
-                }
-            });
-        },
-        drawCallback: function () {
-            // Restore checked state after table redraw
-            $("input[name='createuser[]']").each(function () {
-                var nip = $(this).val();
-                if (checkedState[nip]) {
-                    $(this).prop('checked', true);
-                }
-            });
-        }
-    });
-
-    // Handle checkbox changes
-    $("#tabel-data tbody").on("change", "input[name='createuser[]']", function () {
-        var nip = $(this).val();
-        checkedState[nip] = $(this).prop('checked');
-        console.log('Checked state:', checkedState); // Log the checked state
-        saveCheckedState(checkedState);
-    });
-
-    $("#form-create").on("submit",function(e){
+    // Custom form submit handler for multi-page checkbox handling
+    $("#form-create").on("submit", function(e) {
         e.preventDefault();
-        // Get unique checked checkboxes on all pages
-        var uniqueCheckedCheckboxes = [];
+        e.stopImmediatePropagation(); // Prevent global .ajax-form handler
 
+        var uniqueCheckedCheckboxes = [];
         table.$("input[name='createuser[]']:checked").each(function () {
             var value = $(this).val();
             if (!uniqueCheckedCheckboxes.includes(value)) {
@@ -119,59 +60,46 @@ $(function () {
             }
         });
 
-        // Log the checked checkboxes
-        console.log('Checked checkboxes:', uniqueCheckedCheckboxes);
-
-        // Create a unique checked checkboxes object
-        var uniqueCheckedCheckboxesObject = {};
-        uniqueCheckedCheckboxes.forEach(function (value) {
-            uniqueCheckedCheckboxesObject[value] = true;
-        });
-
-        // Append the checked checkboxes to the form data
         var formData = $(this).serializeArray().filter(function (item) {
-            // Filter out duplicates in formData
-            return !uniqueCheckedCheckboxesObject[item.value];
+            return item.name !== 'createuser[]';
         });
 
-        // Append unique checked checkboxes to formData
         $.each(uniqueCheckedCheckboxes, function (index, value) {
             formData.push({ name: 'createuser[]', value: value });
         });
 
         var action = $(this).attr("action");
         var id = $(this).attr("id");
-        var btnHtml = $("#btnSubmit_"+id+"").html();
+        var btnHtml = $("#btnSubmit_" + id).html();
+
         $.ajax({
             url: action,
-            type:'POST',
+            type: 'POST',
             data: formData,
-            beforeSend:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",true);
-                $("#btnSubmit_"+id+"").html("<span class='spinner-grow spinner-grow-sm' role='status' aria-hidden='true'></span> Loading...");			
+            beforeSend: function() {
+                $("#btnSubmit_" + id).prop("disabled", true);
+                $("#btnSubmit_" + id).html("<span class='spinner-grow spinner-grow-sm me-2' role='status'></span> Loading...");
             },
-            complete:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",false);
-                $("#btnSubmit_"+id+"").html(btnHtml);	
+            complete: function() {
+                $("#btnSubmit_" + id).prop("disabled", false);
+                $("#btnSubmit_" + id).html(btnHtml);
             },
-            success: function(data) {                
-                console.log(data.error);
-                if($.isEmptyObject(data.error)){  
-                    $("#modalku").modal("hide");
-                    toastr.success(data.success)	
-                    var table = $('#dataTable-user').DataTable(); // Menginisialisasi objek tabel
-                    // Memuat ulang data tabel secara manual
-                    table.ajax.reload();    
-                }else{                    
-                    toastr.warning(data.error)	 
+            success: function(data) {
+                if (data.success === true) {
+                    toastr.success(data.message || 'Data berhasil disimpan');
+                    table.ajax.reload();
+                    uncheckAllCheckboxes();
+                    $('#dataTable-user').DataTable().ajax.reload();
+                    $('#modalku').modal('hide');
+                } else {
+                    toastr.warning(data.message || data.error || 'Terjadi kesalahan');
                 }
             },
-            error:function(xhr,ajaxOptions,thrownError){
-                alert(xhr.status+"\n"+xhr.responseText+"\n"+thrownError);				
-            }	
-
+            error: function(xhr, ajaxOptions, thrownError) {
+                console.log(xhr.status + "\n" + xhr.responseText + "\n" + thrownError);
+                toastr.error('Terjadi kesalahan saat menyimpan data');
+            }
         });
-
     });
-}); 
+});
 </script>
