@@ -73,9 +73,9 @@ class UserController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     if ($row->role != 'pt') {
-                        return editButton(url('user/edit/'.$row->id), 'Edit User');
+                        return editButton(url('user/edit/'.$row->id), 'Edit User PT');
                     } else {
-                        return editButton(url('user/edituserpt/'.$row->id), 'Edit User');
+                        return editButton(url('user/edituserpt/'.$row->id), 'Edit User Mentor');
                     }
                 })
                 ->rawColumns(['action'])
