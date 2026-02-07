@@ -1,4 +1,4 @@
-<form id="form-tambah" method="post" action="{{ url('logkegiatan/insert') }}">
+<form id="form-tambah" class="ajax-form" method="post" action="{{ url('logkegiatan/insert') }}">
     @csrf
     @method('PUT')
     <div class="form-group form-floating form-floating-outline mb-6">
@@ -48,7 +48,11 @@
         <input type="text" class="form-control" name="tautan">
         <label>Tautan Dokumen</label>
     </div>
-    <button type="submit" id="btnSubmit_form-tambah" class="btn btn-sm btn-primary">Simpan</button>
+    <hr/>
+    <x-button type="submit" id="btnSubmit_form-tambah" class="btn-primary">
+        <i class="ri-save-3-line ri-16px me-2"></i>
+        Simpan
+    </x-button>
 </form>
         
 <script>
@@ -81,50 +85,5 @@
             }
         }
     });
-  
-    $("#form-tambah").on("submit",function(){       
-        var action = $(this).attr("action");
-        var id = $(this).attr("id");
-        var btnHtml = $("#btnSubmit_"+id+"").html();
-        var dString = $(this).serialize();
-        $("#tanggal_error").html('');
-        $("#deskripsi_error").html('');
-        $("#volume_error").html('');
-        $("#satuan_error").html('');
-        $("#id_kpi").html('');
-        $.ajax({
-            dataType:'json',
-            type:'post',
-            url:action,
-            data:dString,
-            beforeSend:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",true);
-                $("#btnSubmit_"+id+"").html("<span class='spinner-border' role='status' aria-hidden='true'></span> Loading...");			
-            },
-            complete:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",false);
-                $("#btnSubmit_"+id+"").html(btnHtml);	
-            },
-            success:function(ret){
-                if(ret.success == true){		
-                    var table = $('#dataTable').DataTable(); // Menginisialisasi objek tabel
-                    // Memuat ulang data tabel secara manual
-                    table.ajax.reload();
-                    toastr.success(ret.message)			
-                }else{
-                    $.each(ret.errors, function(key, value) {
-                        $("#" + key + "_error").html(value[0]); // Menampilkan pesan error di dalam field yang sesuai
-                    });
-                    toastr.warning(ret.message)	
-                }
-            },
-            error:function(xhr,ajaxOptions,thrownError){
-                console.log(xhr.status+"\n"+xhr.responseText+"\n"+thrownError);				
-            }			
-            
-        });
-        return false;
-    });
 });
-
-  </script>
+</script>

@@ -41,7 +41,7 @@ class LogkegiatanController extends Controller
                     );
                     return $actionBtn;
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['action', 'deskripsi'])
                 ->make(true);
         }
     }
