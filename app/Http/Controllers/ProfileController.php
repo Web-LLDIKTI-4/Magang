@@ -7,6 +7,7 @@ use Session;
 use App\Models\Dpl;
 use App\Models\User;
 use App\Models\Satuanpendidikan;
+use App\Models\Kecamatan;
 use DataTables;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Storage;
@@ -21,9 +22,10 @@ class ProfileController extends Controller
     public function data()
     {
         $sp = Satuanpendidikan::orderByRaw("TRIM(nm_lemb) DESC")->get();
+        $kecamatan = Kecamatan::orderBy('kecamatan', 'ASC')->get();
         $profile = User::where('email',Auth::user()->email)->first();
         $dpl = Dpl::where("email",Auth::user()->email)->first();
-        return view('admin.profile.data',compact('profile','dpl','sp'));
+        return view('admin.profile.data',compact('profile','dpl','sp','kecamatan'));
     }
     public function uploadpoto(){
         return view('admin.profile.uploadpoto');

@@ -17,7 +17,7 @@
                             @if($responsive && isset($header['priority']))
                                 data-priority="{{ $header['priority'] }}"
                             @endif>
-                            {{ $header['title'] }}
+                            {!! $header['title'] !!}
                         </th>
                     @endforeach
                 </tr>

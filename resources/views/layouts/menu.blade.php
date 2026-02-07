@@ -184,7 +184,7 @@
                                 </div>
 
                                 <!-- Data Lain - Admin -->
-                                <div class="col-lg-4 d-none d-lg-block">
+                                {{-- <div class="col-lg-4 d-none d-lg-block">
                                     <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
                                         <div class="avatar avatar-sm flex-shrink-0 me-2">
                                             <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
@@ -208,7 +208,7 @@
                                             </a>
                                         </li>
                                     </ul>
-                                </div>
+                                </div> --}}
                             @endif
 
                             {{-- ========================================
@@ -224,10 +224,15 @@
                                         <span class="ps-1">Setting Data</span>
                                     </div>
                                     <ul class="nav flex-column">
-                                        <li class="nav-item">
+                                        {{-- <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('perguruantinggi') }}">
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i>
                                                 <span data-i18n="Pricing">Perguruan Tinggi</span>
+                                            </a>
+                                        </li> --}}
+                                        <li class="nav-item">
+                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dplmentoring') }}">
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Mentor / Magang
                                             </a>
                                         </li>
                                     </ul>
@@ -243,7 +248,7 @@
                                     </div>
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
-                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogkegiatan') }}">
+                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('admlogharian') }}">
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Log Harian Magang
                                             </a>
                                         </li>
@@ -262,6 +267,11 @@
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Capaian KPI
                                             </a>
                                         </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dpllaptugasakhir') }}">
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Magang
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
 
@@ -271,7 +281,7 @@
                                         <div class="avatar avatar-sm flex-shrink-0 me-2">
                                             <span class="avatar-initial rounded bg-label-primary"><i class="ri-image-fill"></i></span>
                                         </div>
-                                        <span class="ps-1">Kelola Laporan DPL</span>
+                                        <span class="ps-1">Kelola Laporan Mentor</span>
                                     </div>
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
@@ -279,16 +289,11 @@
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Bulanan Mentor
                                             </a>
                                         </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dpllaptugasakhir') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Magang
-                                            </a>
-                                        </li>
                                     </ul>
                                 </div>
 
                                 <!-- Data Lain - DPL -->
-                                <div class="col-lg-4 d-none d-lg-block">
+                                {{-- <div class="col-lg-4 d-none d-lg-block">
                                     <div class="h6 d-flex align-items-center mb-2 mb-lg-4">
                                         <div class="avatar avatar-sm flex-shrink-0 me-2">
                                             <span class="avatar-initial rounded bg-label-primary"><i class="ri-lock-unlock-line"></i></span>
@@ -297,22 +302,17 @@
                                     </div>
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
-                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dplmentoring') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Mahasiswa Mentor
-                                            </a>
-                                        </li>
-                                        <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dplkonversinilai') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Nilai Struktur Form
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Konversi Nilai Struktur Form
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dplfreeform') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Nilai Free Form
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Konversi Nilai Free Form
                                             </a>
                                         </li>
                                     </ul>
-                                </div>
+                                </div> --}}
                             @endif
 
                             {{-- ========================================
@@ -441,7 +441,7 @@
                                 </div>
                                 <div class="flex-grow-1">
                                     <span class="fw-medium d-block small">{{ Auth::user()->name }}</span>
-                                    <small class="text-muted">{{ Auth::user()->role }}</small>
+                                    <small class="text-muted">{{ Auth::user()->role == 'dpl' ? 'Mentor' : ucfirst(Auth::user()->role) }}</small>
                                 </div>
                             </div>
                         </a>

@@ -16,6 +16,10 @@ class Dpl extends Model
     {
         return $this->hasOne(Satuanpendidikan::class,'npsn','kodept');
     }
+    public function kecamatan()
+    {
+        return $this->hasOne(Kecamatan::class,'id_kecamatan','kodept');
+    }
     public function dplmentoring()
     {
         return $this->hasOne(Dplmentoring::class,'email_dpl','email');

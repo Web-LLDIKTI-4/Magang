@@ -213,6 +213,13 @@ Route::middleware(['auth', 'role:dpl,admin'])->group(function () {
     Route::get('admlogkegiatan/listdataserver', [AdmlogkegiatanController::class, 'listdataserver'])->name('admlogkegiatan.listdataserver');
     Route::get('admlogkegiatan/export', [AdmlogkegiatanController::class, 'export'])->name('admlogkegiatan.export');
 
+    Route::get('admlogharian', [AdmlogharianController::class, 'index']);
+    Route::get('admlogharian/listdata', [AdmlogharianController::class, 'listdata'])->name('admlogharian.listdata');
+    Route::get('admlogharian/listdataserver', [AdmlogharianController::class, 'listdataserver'])->name('admlogharian.listdataserver');
+    Route::get('admlogharian/permhs/{email}', [AdmlogharianController::class, 'permhs'])->name('admlogharian.permhs');
+    Route::get('admlogharian/permhsserver/{email}', [AdmlogharianController::class, 'permhsserver'])->name('admlogharian.permhsserver');
+    Route::get('admlogharian/export', [AdmlogharianController::class, 'export']);
+
     Route::get('admlogbulanan', [AdmlogbulananController::class, 'index']);
     Route::get('admlogbulanan/listdata', [AdmlogbulananController::class, 'listdata'])->name('admlogbulanan.listdata');
     Route::get('admlogbulanan/listdataserver', [AdmlogbulananController::class, 'listdataserver'])->name('admlogbulanan.listdataserver');
@@ -243,6 +250,7 @@ Route::middleware(['auth', 'role:dpl'])->group(function () {
     Route::get('dplmentoring/listdata', [DplmentoringController::class, 'listdata'])->name('dplmentoring.listdata');
     Route::get('dplmentoring/listdataserver', [DplmentoringController::class, 'listdataserver'])->name('dplmentoring.listdataserver');
     Route::get('dplmentoring/tambah', [DplmentoringController::class, 'tambah']);
+    Route::get('dplmentoring/tambahserver', [DplmentoringController::class, 'tambahserver'])->name('dplmentoring.tambahserver');
     Route::put('dplmentoring/insert', [DplmentoringController::class, 'insert']);
     Route::put('dplmentoring/destroy', [DplmentoringController::class, 'destroy']);
     Route::get('dplmentoring/rekapnilai/{email}', [DplmentoringController::class, 'rekapnilai']);

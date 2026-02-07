@@ -5,11 +5,11 @@
     :headers="[
         ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
         ['title' => 'Id Lap'],
-        ['title' => 'NIM', 'priority' => 2],
+        ['title' => 'NIM'],
         ['title' => 'Nama', 'priority' => 2],
         ['title' => 'Perguruan Tinggi'],
         ['title' => 'Laporan'],
-        ['title' => 'Nilai'],
+        ['title' => 'Nilai Mentor'],
     ]"
     :columns="[
         ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
@@ -18,7 +18,8 @@
         ['data' => 'nama', 'name' => 'nama'],
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
         ['data' => 'tautan', 'name' => 'tautan'],
-        ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
+        ['data' => 'nilai_dpl', 'name' => 'nilai_dpl', 'className' => 'text-center'],
+        // ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
     ]"
 />
 

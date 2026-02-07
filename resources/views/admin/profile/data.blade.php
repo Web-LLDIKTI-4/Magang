@@ -23,10 +23,10 @@
                   <h4 class="mb-2">{{ $profile->name }} [{{ $profile->email }}]</h4>
                   <ul  class="list-inline mb-0 d-flex align-items-center flex-wrap justify-content-sm-start justify-content-center gap-4">
                       <li class="list-inline-item">
-                          {{ $dpl->sp->nm_lemb ?? '-' }}</span>
+                          {{ $dpl->kecamatan->kecamatan ?? '-' }}</span>
                       </li>
                       <li class="list-inline-item">
-                        <i class="ri-user-line me-2 ri-24px"></i><span class="fw-medium">Level : {{ $profile->role }}</span>
+                        <i class="ri-user-line me-2 ri-24px"></i><span class="fw-medium">Level : @if (Auth::user()->role == 'dpl') Mentor @else {{ ucfirst(Auth::user()->role) }} @endif</span>
                       </li>
                       <li class="list-inline-item">
                       <i class="ri-calendar-line me-2 ri-24px"></i>
@@ -96,7 +96,11 @@
                       aria-expanded="true"
                       data-bs-target="#accordionPayment-1"
                       aria-controls="accordionPayment-1">
-                      Profil Nama
+                      @if (Auth::user()->role == 'dpl')
+                        Profil Mentor
+                      @else
+                        Profil Nama
+                      @endif
                     </button>
                   </h2>
 
@@ -127,7 +131,7 @@
                         @if(!$dpl)
                             <div class="alert alert-info">
                               <span>Penting</span>
-                              <span class="alert-content">Sebelum melakukan aktifitas lain mohon untuk mengisi kelengkapan profil!</span>
+                              <span class="alert-content">Mohon untuk melengkapi profil terlebih dahulu sebelum memulai aktifitas lain!</span>
                             </div>
                         @endif
                         <form method="post" class="ajax-form" action="{{ url('profile/update') }}">
@@ -138,13 +142,13 @@
                             <div class="col-md-6">
                                 <div class="form-group form-floating form-floating-outline mb-6">
                                 <input class="form-control" type="text" name="nama" value="{{ $profile->name }}">
-                                <label class="form-control-label">Nama</label>
+                                <label class="form-control-label">Mentor</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group form-floating form-floating-outline mb-6">
                                 <input class="form-control" type="text" name="nidn" value="{{ $dpl ? $dpl->nidn : '' }}">
-                                <label class="form-control-label">NIDN</label>
+                                <label class="form-control-label">NIP</label>
                                 </div>
                             </div>
                             </div>
@@ -152,16 +156,16 @@
                             <div class="col">
                                 <div class="form-group form-floating form-floating-outline mb-6">
                                 <select class="form-control" id="select2" name="kodept" data-toggle="select">
-                                    @if($sp)
-                                        @foreach($sp as $row)
+                                    @if($kecamatan)
+                                        @foreach($kecamatan as $row)
                                             @php
                                                 $kodept = $dpl ? $dpl->kodept : '';
                                             @endphp
-                                            <option value="{{$row->npsn}}" @if( $kodept == $row->npsn) selected @endif>{{$row->nm_lemb}}</option>
+                                            <option value="{{$row->id_kecamatan}}" @if( $kodept == $row->id_kecamatan) selected @endif>{{$row->kecamatan}}</option>
                                         @endforeach
                                     @endif
                                 </select>
-                                <label class="form-control-label">Perguruan Tinggi</label>
+                                <label class="form-control-label">Tim Kerja</label>
                                 </div>
                             </div>
                             </div>
@@ -169,7 +173,7 @@
                             <div class="col-md-12">
                                 <div class="form-group form-floating form-floating-outline mb-6">
                                 <input class="form-control" type="text" name="prodi" value="{{ $dpl ? $dpl->prodi : '' }}">
-                                <label class="form-control-label">Prodi Homebase</label>
+                                <label class="form-control-label">Jabatan</label>
                                 </div>
                             </div>
                             </div>

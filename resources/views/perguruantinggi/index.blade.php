@@ -16,9 +16,11 @@
                     Sync PDDIKTI
                 </button>
             </form>&nbsp;
-            <a href="#modalku" data-bs-toggle="modal" data-src="{{ url('perguruantinggi/tambah') }}" class="btn btn-primary btn-sm modalButton" title="Tambah Perguruan Tinggi">
-                <i class="ri-play-list-add-line me-2"></i>Tambah PT
-            </a>
+            
+            <x-button modal="modalku" modalSrc="{{ url('perguruantinggi/tambah') }}" title="Tambah Perguruan Tinggi">
+                <i class="ri-add-line me-2"></i>
+                Tambah Perguruan Tinggi
+            </x-button>
         </div>
     </div>
     <x-loading />

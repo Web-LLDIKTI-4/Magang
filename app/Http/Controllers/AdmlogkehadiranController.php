@@ -43,12 +43,34 @@ class AdmlogkehadiranController extends Controller
                 ->addColumn('nm_lemb', function ($row) {
                     return $row->mahasiswa->sp->nm_lemb ?? '-';
                 })
+                ->addColumn('status_kehadiran', function ($row) {
+                    if ($row->status_kehadiran == 'hadir') {
+                        return '<span class="badge bg-success">Hadir</span>';
+                    } elseif ($row->status_kehadiran == 'sakit') {
+                        return '<span class="badge bg-warning">Sakit</span>';
+                    } elseif ($row->status_kehadiran == 'izin') {
+                        return '<span class="badge bg-info">Izin</span>';
+                    } elseif ($row->status_kehadiran == 'tidak_hadir') {
+                        return '<span class="badge bg-danger">Tidak Hadir</span>';
+                    }
+                })
                 ->addColumn('action', function ($row) {
-                    $actionBtn = '<div class="d-felx"><a href="javascript:void(0)" class="btn btn-sm p-0 m-0"><i class="bi bi-pencil-square"></i></a> <a href="javascript:void(0)" class="btn btn-sm p-0 m-0"><i class="bi bi-trash"></i></a></div>';
+                    $actionBtn = actionButtons(
+                        editButton(
+                            url('admlogkehadiran/edit/' . $row->id_kehadiran),
+                            'Edit Kehadiran Mahasiswa'
+                        ),
+                        deleteButton(
+                            $row->id_kehadiran,
+                            'admlogkehadiran/destroy',
+                            'dataTable',
+                            'id_kehadiran'
+                        )
+                    );
 
                     return $actionBtn;
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['action', 'status_kehadiran'])
                 ->make(true);
         }
     }

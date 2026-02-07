@@ -9,6 +9,7 @@
         ['title' => 'Perguruan Tinggi'],
         ['title' => 'Waktu Masuk'],
         ['title' => 'Waktu Pulang'],
+        ['title' => 'Status Kehadiran'],
         ['title' => 'Aksi'],
     ]"
     :columns="[
@@ -18,6 +19,7 @@
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
         ['data' => 'waktu_masuk', 'name' => 'waktu_masuk'],
         ['data' => 'waktu_pulang', 'name' => 'waktu_pulang'],
+        ['data' => 'status_kehadiran', 'name' => 'status_kehadiran', 'className' => 'text-center'],
         ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false, 'visible' => false],
     ]"
 />

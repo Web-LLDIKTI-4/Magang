@@ -8,8 +8,8 @@
 
 <div class="card">
     <div class="card-header">
-        <div class="row">
-            <div class="col form-group form-floating form-floating-outline mb-6">
+        <div class="d-flex flex-column flex-md-row gap-3">
+            <div class="col form-group form-floating form-floating-outline">
                 <select name="tahun" id="filter_tahun" class="form-control form-control-sm">
                     @for($th=date('Y')-1; $th<=date('Y'); $th++)
                         <option value="{{ $th }}" @if($th == date("Y")) selected @endif>{{ $th }}</option>
@@ -17,7 +17,7 @@
                 </select>
                 <label>Pilih Tahun</label>
             </div>
-            <div class="col form-group form-floating form-floating-outline mb-6">
+            <div class="col form-group form-floating form-floating-outline">
                 <select name="bulan" id="filter_bulan" class="form-control form-control-sm">
                     @foreach ($namaBulan as $nomorBulan => $bulan)
                         <option value="{{ $nomorBulan }}" @if($nomorBulan == date("m")) selected @endif>{{ $bulan }}</option>
@@ -25,14 +25,14 @@
                 </select>
                 <label> Pilih Bulan </label>
             </div>
-            <div class="col mt-1">
-                <button type="button" id="btn-filter" class="btn btn-lg btn-secondary me-2">
-                    <i class="ri-filter-3-fill pe-1"></i> Filter
-                </button>
-                <button type="button" id="btn-tambah-laporan" class="btn btn-lg btn-primary" data-bs-toggle="modal" data-bs-target="#modalku">
-                    <i class="ri-add-line pe-1"></i> Tambah/Edit Laporan
-                </button>
-            </div>
+            <x-button id="btn-filter" class="btn-success">
+                <i class="ri-filter-2-line me-2"></i>
+                Filter
+            </x-button>
+            <x-button id="btn-tambah-laporan" title="Tambah Laporan Bulanan Mentor">
+                <i class="ri-add-line me-2"></i>
+                Tambah / Edit Laporan Bulanan Mentor
+            </x-button>
         </div>
     </div>
     

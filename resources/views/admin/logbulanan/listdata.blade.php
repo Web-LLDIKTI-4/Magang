@@ -9,7 +9,7 @@
         ['title' => 'Perguruan Tinggi'],
         ['title' => 'Program Studi'],
         ['title' => 'Deskripsi'],
-        ['title' => 'Nilai Mentor', 'priority' => 1],
+        // ['title' => 'Nilai Mentor', 'priority' => 1],
     ]"
     :columns="[
         ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
@@ -18,7 +18,7 @@
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
         ['data' => 'prodi', 'name' => 'prodi'],
         ['data' => 'deskripsi', 'name' => 'deskripsi'],
-        ['data' => 'nilai', 'name' => 'nilai', 'className' => 'text-center', 'orderable' => false, 'searchable' => false],
+        // ['data' => 'nilai', 'name' => 'nilai', 'className' => 'text-center', 'orderable' => false, 'searchable' => false],
     ]"
 />
 

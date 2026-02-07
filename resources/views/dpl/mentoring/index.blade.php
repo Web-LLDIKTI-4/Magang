@@ -2,8 +2,8 @@
 @section('container')
 
 <x-header-page 
-    title="Mentoring Mahasiswa Magang" 
-    subtitle="Daftar Mahasiswa Mentor Magang"
+    title="Mentoring Peserta Magang" 
+    subtitle="Daftar Mentoring Peserta Magang"
 />
 
 <div class="card">
@@ -11,9 +11,9 @@
         <x-button 
             modal="modalku" 
             modalSrc="{{ url('dplmentoring/tambah') }}" 
-            title="Tambah Mahasiswa"
+            title="Tambah Mentor / Peserta Magang"
             icon="ri-add-line me-1"
-        >Tambah mahasiswa</x-button>
+        >Tambah Mentor / Peserta Magang</x-button>
     </div>
     <x-loading />
 </div>

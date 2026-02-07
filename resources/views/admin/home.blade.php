@@ -52,7 +52,7 @@
                         
                     </div>
                 </div>
-                <div class="d-flex align-items-center">
+                {{-- <div class="d-flex align-items-center">
                     <div class="avatar">
                         <div class="avatar-initial bg-label-info rounded">
                         <i class="ri-star-line ri-24px"></i>
@@ -69,7 +69,7 @@
                         @endphp
                         <small>{{ $jumlahdplnilaikonversi }} : {{$persenjumlahdplnilaikonversi}} %</small>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div>
@@ -105,17 +105,19 @@
                         <p class="mb-0 card-subtitle">Magang</p>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex align-items-center mb-6">
-                            <div class="avatar">
-                                <div class="avatar-initial bg-label-primary rounded">
-                                <i class="ri-graduation-cap-line ri-24px"></i>
+                        @if (Auth::user()->role == 'admin')
+                            <div class="d-flex align-items-center mb-6">
+                                <div class="avatar">
+                                    <div class="avatar-initial bg-label-primary rounded">
+                                    <i class="ri-graduation-cap-line ri-24px"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <h6 class="mb-1">Perguruan Tinggi Peserta Magang</h6>
+                                    <small>{{ $jumlahpt }}</small>
                                 </div>
                             </div>
-                            <div class="ms-3">
-                                <h6 class="mb-1">Perguruan Tinggi Peserta Magang</h6>
-                                <small>{{ $jumlahpt }}</small>
-                            </div>
-                        </div>
+                        @endif
                         <div class="d-flex align-items-center mb-6">
                             <div class="avatar">
                                 <div class="avatar-initial bg-label-primary rounded">
