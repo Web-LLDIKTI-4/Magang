@@ -32,7 +32,7 @@
                         </div>
                     </div>
                     <div class="ms-3 d-flex flex-column">
-                        @if(Auth::user()->role === "dpl")
+                        @if(Auth::user()->role === 'dpl')
                             @php
                                 $persenjumlahlaporandpl = round(($jumlahlaporandpl/4)*100,1);
                             @endphp

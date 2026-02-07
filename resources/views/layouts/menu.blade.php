@@ -227,7 +227,7 @@
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('perguruantinggi') }}">
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i>
-                                                <span data-i18n="Pricing">Satuan Pendidikan</span>
+                                                <span data-i18n="Pricing">Perguruan Tinggi</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -276,12 +276,12 @@
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dpllaporan') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Log Bulanan
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Bulanan Mentor
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('dpllaptugasakhir') }}">
-                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Tugas Akhir PKM
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i> Laporan Magang
                                             </a>
                                         </li>
                                     </ul>

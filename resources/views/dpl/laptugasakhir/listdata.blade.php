@@ -23,4 +23,8 @@
 />
 
 <hr>
-<a href="{{ url('dpllaptugasakhir/export') }}"><i class="ri-file-excel-2-line"></i> Export data</a>
+<div>
+    <x-button class="btn-success mb-3 w-fit" route="{{ url('dpllaptugasakhir/export') }}">
+        <i class="ri-file-excel-2-line me-3"></i> Export Data
+    </x-button>
+</div>

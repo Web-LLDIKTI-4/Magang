@@ -137,7 +137,7 @@ class ProfileController extends Controller
         $dataup->save();
         
         // Lakukan pembaruan atau penyisipan data DPL
-        if (Auth::user()->role == "dpl") {
+        if (Auth::user()->role == 'dpl') {
             $dplData = [
                 'nidn' => $request->nidn,
                 'nama' => $request->nama,

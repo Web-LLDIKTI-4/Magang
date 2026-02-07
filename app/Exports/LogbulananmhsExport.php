@@ -3,19 +3,19 @@
 namespace App\Exports;
 
 use App\Models\Logbulanan;
+use Auth;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
-use Auth;
 
 class LogbulananmhsExport implements FromCollection, WithHeadings
 {
     /**
-    * @return \Illuminate\Support\Collection
-    */
+     * @return \Illuminate\Support\Collection
+     */
     public function collection()
     {
         // Ambil data log bulanan
-        //$logbulanan = Logbulanan::all();
+        // $logbulanan = Logbulanan::all();
         if (Auth::check() && Auth::user()->role == 'dpl') {
             $logbulanan = Logbulanan::with(['mahasiswa.sp', 'dplmentoring'])
                 ->whereHas('dplmentoring', function ($query) {
@@ -24,14 +24,14 @@ class LogbulananmhsExport implements FromCollection, WithHeadings
                 ->get();
         } else {
             $logbulanan = Logbulanan::with(['mahasiswa.sp'])->get();
-        }                      
+        }
         // Lakukan relasi yang diperlukan dan tambahkan judul kolom
         $data = $logbulanan->map(function ($item, $key) {
             return [
-                'No' => $key + 1, 
-                'Nama Mahasiswa' => $item->mahasiswa ? $item->mahasiswa->nama : '-', 
-                'NIM' => $item->mahasiswa ? $item->mahasiswa->nim : '-', 
-                'Perguruan Tinggi' => ($item->mahasiswa && $item->mahasiswa->sp) ? $item->mahasiswa->sp->nm_lemb : '-', 
+                'No' => $key + 1,
+                'Nama Mahasiswa' => $item->mahasiswa ? $item->mahasiswa->nama : '-',
+                'NIM' => $item->mahasiswa ? $item->mahasiswa->nim : '-',
+                'Perguruan Tinggi' => ($item->mahasiswa && $item->mahasiswa->sp) ? $item->mahasiswa->sp->nm_lemb : '-',
                 'Bulan' => $item->bulan ?? '-',
                 'Deskripsi' => $item->deskripsi ?? '-',
                 'Nilai' => $item->nilai ?? '0',
@@ -42,9 +42,6 @@ class LogbulananmhsExport implements FromCollection, WithHeadings
         return $data;
     }
 
-    /**
-     * @return array
-     */
     public function headings(): array
     {
         // Tentukan judul kolom

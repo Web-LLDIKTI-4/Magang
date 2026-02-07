@@ -19,8 +19,12 @@
         </div>
         <div class="form-group col form-floating form-floating-outline mb-6">
             <select id="role" class="form-control form-control-sm" disabled>
-                @foreach($role as $row)
-                    <option value="{{ trim($row) }}" @if($data->role == $row) selected @endif>{{$row}}</option>
+                @foreach($role as $val)
+                    @if ($val == "dpl")
+                        <option value="dpl" @if($data->role == "dpl") selected @endif>Mentor</option>
+                    @else
+                        <option value="{{ $val }}" @if($data->role == $val) selected @endif>{{ ucwords($val) }}</option>
+                    @endif
                 @endforeach
             </select>
             <label>Role</label>

@@ -2,82 +2,42 @@
 @section('container')
 
 <x-header-page 
-    title="Laporan Tugas Akhir KKN" 
-    subtitle="Daftar Laporan Tugas Akhir KKN Magang"
+    title="Laporan Magang" 
+    subtitle="Daftar Laporan Magang"
 />
 
 <div class="card">
     <x-loading />
 </div>
+<x-script url="dpllaptugasakhir/listdata" />
 <script>
 $(function(){
-    $('#modalku').on('show.bs.modal', function () {
-        $(".modal-dialog").addClass("modal-lg");
-    })
-    $("#resultcontent").load("{{ url('dpllaptugasakhir/listdata') }}");
     $("body").on("change","[id^=form-nilai-]",function(e){
         e.preventDefault();     
-        var action = $(this).attr("action");
-        var id = $(this).attr("id");
-        var btnHtml = $("#btnSubmit_"+id+"").html();
-        var dString = $(this).serialize();
+        var form = $(this);
+        var action = form.attr("action");
+        var dString = form.serialize();
         $.ajax({
             type:'post',
             url:action,
             data:dString,
-            beforeSend:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",true);
-            },
-            complete:function(){
-                $("#btnSubmit_"+id+"").prop("disabled",false);
-            },
             success:function(ret){
+                var msg = ret.message || ret.messages;
                 if(ret.success == true){		
-                    var table = $('#dataTable').DataTable(); // Menginisialisasi objek tabel
-                    // Memuat ulang data tabel secara manual
-                    table.ajax.reload();
-                    $.notify(ret.message, {
-                        type: 'success',
-                        animate: {
-                            enter: 'animated rollIn',
-                            exit: 'animated rollOut'
-                        },
-                        z_index: 2000
-                    });			
-                }else{                    
-                    $.notify(ret.message, {
-                        type: 'danger',
-                        animate: {
-                            enter: 'animated rollIn',
-                            exit: 'animated rollOut'
-                        },
-                        z_index: 2000
-                    });
-                    if (ret.hasOwnProperty('errors')) {
-                                // Ada kesalahan validasi
-                        var errors = ret.errors;
-
-                        // Menghapus pesan error sebelumnya
-                        $('.errors-message').remove();
-
-                        // Menampilkan pesan error pada setiap field
-                        $.each(errors, function(key, value) {
-                            var inputField = $('[name="' + key + '"]');
-                            inputField.after('<span class="errors-message text-danger">' + value[0] + '</span>');
-                            // Menambahkan event listener untuk menghapus pesan error saat field mendapatkan fokus
-                            inputField.on('focus', function(){
-                                    $(this).siblings('.errors-message').remove();
-                                });
-                        });
+                    if ($('#dataTable').length && $.fn.DataTable.isDataTable('#dataTable')) {
+                        $('#dataTable').DataTable().ajax.reload();
                     }
+                    toastr.success(msg);
+                }else{                    
+                    toastr.warning(msg);
                 }
             },
             error:function(xhr,ajaxOptions,thrownError){
-                console.log(xhr.status+"\n"+xhr.responseText+"\n"+thrownError);				
+                console.log(xhr.status+"\n"+xhr.responseText+"\n"+thrownError);
+                toastr.error('Terjadi kesalahan');
             }			
-            
-        })
-    })
-})
+        });
+    });
+});
 </script>
 @stop 

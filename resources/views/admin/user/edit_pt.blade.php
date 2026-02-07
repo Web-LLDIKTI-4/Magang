@@ -25,7 +25,11 @@
             <select name="role" class="form-control form-control-sm">
                 @if($role)
                     @foreach($role as $val)
-                        <option value="{{$val}}">{{$val}}</option>
+                        @if ($val == "dpl")
+                            <option value="dpl" @if($user->role == "dpl") selected @endif>Mentor</option>
+                        @else
+                            <option value="{{ $val }}" @if($user->role == $val) selected @endif>{{ ucwords($val) }}</option>
+                        @endif
                     @endforeach
                 @endif
             </select>

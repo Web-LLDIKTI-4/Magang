@@ -234,7 +234,8 @@ Route::middleware(['auth', 'role:dpl,admin'])->group(function () {
 Route::middleware(['auth', 'role:dpl'])->group(function () {
     Route::get('dpllaporan', [DpllaporanController::class, 'index']);
     Route::get('dpllaporan/listdata', [DpllaporanController::class, 'listdata']);
-    Route::post('dpllaporan/tambah', [DpllaporanController::class, 'tambah'])->name('dpllaporan.tambah');
+    Route::get('dpllaporan/listdataserver', [DpllaporanController::class, 'listdataserver'])->name('dpllaporan.listdataserver');
+    Route::get('dpllaporan/tambah', [DpllaporanController::class, 'tambah'])->name('dpllaporan.tambah');
     Route::put('dpllaporan/insert', [DpllaporanController::class, 'insert']);
     Route::put('dpllaporan/destroy', [DpllaporanController::class, 'destroy']);
 

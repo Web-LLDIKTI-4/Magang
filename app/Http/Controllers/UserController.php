@@ -60,6 +60,17 @@ class UserController extends Controller
 
                     return '-';
                 })
+                ->addColumn('role', function ($row) {
+                    if ($row->role == 'mahasiswa') {
+                        return 'Mahasiswa';
+                    } elseif ($row->role == 'dpl') {
+                        return 'Mentor';
+                    } elseif ($row->role == 'pt') {
+                        return 'Perguruan Tinggi';
+                    } else {
+                        return ucfirst($row->role);
+                    }
+                })
                 ->addColumn('action', function ($row) {
                     if ($row->role != 'pt') {
                         return editButton(url('user/edit/'.$row->id), 'Edit User');

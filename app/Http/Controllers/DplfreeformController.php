@@ -43,10 +43,10 @@ class DplfreeformController extends Controller
                     return $row->mahasiswa->prodi;
                 })
                 ->addColumn('action', function($row){
-                    $actionBtn = '<div class="d-felx">';
-                    $actionBtn .= '<a href="#modalku" data-bs-toggle="modal" data-src="'.url('dplfreeform/edit/'.$row->id_freeform).'"  class="btn btn-sm modalButton p-0 m-0" title="Edit Nilai"><i class="fa fa-edit"></i></a>';
-                    $actionBtn .= ' <a href="javascript:void(0)" id="hapus_'.$row->id_freeform.'"  class="btn btn-sm p-0 m-0"><i class="fa fa-trash"></i></a>';
-                    $actionBtn .= '</div>';
+                    $actionBtn = actionButtons(
+                        editButton(url('dplfreeform/edit/'.$row->id_freeform), 'Edit Nilai Free Form'),
+                        deleteButton($row->id_freeform, 'dplfreeform/destroy', 'user_datatable')
+                    );
                     return $actionBtn;
                 })
                 ->rawColumns(['action','rekapnilai'])

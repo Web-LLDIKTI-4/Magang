@@ -20,7 +20,11 @@
             <select name="role" class="form-control form-control-sm">
                 @if($role)
                     @foreach($role as $val)
-                        <option value="{{$val}}">{{$val}}</option>
+                        @if ($val == "dpl")
+                            <option value="dpl">Mentor</option>
+                        @else
+                            <option value="{{ $val }}">{{ ucwords($val) }}</option>
+                        @endif
                     @endforeach
                 @endif
             </select>

@@ -8,17 +8,14 @@
 
 <div class="card">
     <div class="card-header">
-        <a href="#modalku" data-bs-toggle="modal" class="btn btn-primary btn-sm modalButton" data-src="{{ url('dplmentoring/tambah') }}" title="Tambah Mahasiswa">Tambah mahasiswa</a>
+        <x-button 
+            modal="modalku" 
+            modalSrc="{{ url('dplmentoring/tambah') }}" 
+            title="Tambah Mahasiswa"
+            icon="ri-add-line me-1"
+        >Tambah mahasiswa</x-button>
     </div>
     <x-loading />
 </div>
-<script>
-$(function(){
-    $('#modalku').on('show.bs.modal', function (e) {
-        $(".modal-dialog").addClass('modal-xl');
-    })
-    $("#resultcontent").load("{{ url('dplmentoring/listdata') }}");
-
-})
-</script>
+<x-script url="dplmentoring/listdata" modalSize="modal-xl" />
 @stop 
