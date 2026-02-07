@@ -32,15 +32,17 @@
         </div>
     </div>
 
-    <div class="form-group form-floating form-floating-outline mb-6">
-        <select id="akses" class="form-control form-control-sm" name="akses">
-            <option value="null" selected>--pilih--</option>
-            @foreach($akses as $key=>$val)
-                <option value="{{ trim($key) }}" @if($data->akses == $key) selected @endif>{{$val}}</option>
-            @endforeach
-        </select>  
-        <label>Tambah akses (<span class="text-danger">Hanya role mahasiswa yang bisa jadi Ketua Kelompok Magang</span>)</label>
-    </div>
+    @if ($data->role == 'mahasiswa')
+        <div class="form-group form-floating form-floating-outline mb-6">
+            <select id="akses" class="form-control form-control-sm" name="akses">
+                <option value="null" selected>--pilih--</option>
+                @foreach($akses as $key=>$val)
+                    <option value="{{ trim($key) }}" @if($data->akses == $key) selected @endif>{{$val}}</option>
+                @endforeach
+            </select>  
+            <label>Tambah akses (<span class="text-danger">Hanya role mahasiswa yang bisa jadi Ketua Kelompok Magang</span>)</label>
+        </div>
+    @endif
     <hr>
     <x-button type="submit" id="btnSubmit_ubah-user">
         <i class="ri-save-line me-2"></i>
