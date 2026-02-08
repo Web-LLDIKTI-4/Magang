@@ -12,6 +12,12 @@ use Illuminate\Support\Facades\Auth;
 class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
 {
     private $index = 0;
+    private $email;
+
+    public function __construct($email = null)
+    {
+        $this->email = $email;
+    }
 
     /**
      * Mengambil koleksi data dari model Kehadiran
@@ -20,6 +26,13 @@ class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
      */
     public function collection()
     {
+        // Jika email diberikan, filter berdasarkan email tersebut (untuk mahasiswa)
+        if ($this->email) {
+            return Kehadiran::with(['mahasiswa'])
+                ->where('email', $this->email)
+                ->get();
+        }
+        
         // Ambil data sesuai dengan role user
         if (Auth::check() && Auth::user()->role == 'dpl') {
             return Kehadiran::with(['mahasiswa', 'dplmentoring'])
