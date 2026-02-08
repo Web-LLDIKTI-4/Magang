@@ -9,7 +9,7 @@
         ['title' => 'Nama', 'priority' => 2],
         ['title' => 'Perguruan Tinggi'],
         ['title' => 'Laporan'],
-        ['title' => 'Nilai Mentor'],
+        // ['title' => 'Nilai Mentor'],
     ]"
     :columns="[
         ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
@@ -18,7 +18,7 @@
         ['data' => 'nama', 'name' => 'nama'],
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
         ['data' => 'tautan', 'name' => 'tautan'],
-        ['data' => 'nilai_dpl', 'name' => 'nilai_dpl', 'className' => 'text-center'],
+        // ['data' => 'nilai_dpl', 'name' => 'nilai_dpl', 'className' => 'text-center'],
         // ['data' => 'action', 'name' => 'action', 'orderable' => false, 'searchable' => false],
     ]"
 />

@@ -4,11 +4,11 @@
     <input type="hidden" name="bulan" value="{{$bulan}}">
     <input type="hidden" name="tahun" value="{{$tahun}}">
     <div class="alert alert-info">
-        Panduan Pengisian :<br>
-        1. Bagaimana aktifitas mentoring dan koordinasi dengan mahasiswa maupun perangkat desa dan atau kecamatan ?<br>
-        2. Tantangan apa yang dihadapi selama di lokasi dan berikan alternatif solusi untuk menghadapainya ?<br>
-        3. Apa saja dan jelaskan pengembangan kompetensi (hardskill maupun softskill) mahasiswa yang telah dicapai ?<br>
-        4. Bagaimana capaian KPI yang telah ditetapkan berdasarkan program kerja para mahasiswa dan berikan penjelasannya?<br>
+        Panduan Pengisian Log Bulanan Mentor : <br />
+        1. Bagaimana aktifitas mentoring dan koordinasi dengan mahasiswa ? <br />
+        2. Tantangan apa yang dihadapi selama di melakukan mentoring dan berikan alternatif solusi untuk menghadapainya ? <br />
+        3. Apa saja dan jelaskan pengembangan pengetahuan dan kompetensi (hardskill maupun softskill) mahasiswa yang telah dicapai ? <br />
+        4. Bagaimana capaian KPI para mentee selama proses magang dan berikan penjelasannya? <br />
         minimal 200 kata (angka dan tanda baca tidak di hitung kata).
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
