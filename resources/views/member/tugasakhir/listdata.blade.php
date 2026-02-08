@@ -3,7 +3,7 @@
     :ajaxUrl="route('tugasakhir.listdataserver')"
     :headers="[
         ['title' => 'No', 'attr' => 'width=1'],
-        ['title' => 'Tautan Laporan Tugas Akhir KKN'],
+        ['title' => 'Tautan Laporan Magang'],
         ['title' => 'Aksi'],
     ]"
     :columns="[

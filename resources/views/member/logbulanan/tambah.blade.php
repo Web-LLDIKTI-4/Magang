@@ -34,11 +34,11 @@
     <input type="hidden" name="bulan" value="{{$bulan}}">
     <input type="hidden" name="tahun" value="{{$tahun}}">    
     <div class="alert alert-solid-info d-flex align-items-center">
-    Panduan Pengisian :<br>
-        1. Bagaimana aktifitas mentoring dan koordinasi dengan DPL maupun perangkat desa dan atau kecamatan ?<br>
-        2. Apa yang telah kamu kerjakan dan bagaimana perkembangannya, apakah itu pekerjaan rutin atau yang berkaitan dengan KPI ?<br>
-        3. Tantangan apa yang dihadapi selama di lokasi dan berikan alternatif solusi untuk menghadapainya ?<br>
-        4. Apa saja dan jelaskan pengembangan kompetensi (hardskill maupun softskill) yang telah dicapai ?<br>
+        Panduan Pengisian Log Bulanan : <br />
+        1. Bagaimana aktifitas mentoring oleh mentor ? <br />
+        2. Apa yang dikerjakan dan bagaimana perkembangannya, apakah itu pekerjaan rutin atau yang berkaitan dengan KPI ? <br />
+        3. Tantangan apa yang dihadapi selama magang dan berikan alternatif solusi untuk menghadapainya ? <br />
+        4. Apa saja dan jelaskan pengembangan kompetensi (hardskill maupun softskill) yang telah dicapai ? <br />
         minimal 200 kata (angka dan tanda baca tidak di hitung kata).
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">

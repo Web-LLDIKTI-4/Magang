@@ -10,6 +10,9 @@
 </div>
 <div class="card">
     <div class="card-header">
+        <div class="alert alert-info">
+            Pilih tahun dan bulan lalu tekan filter untuk menambahkan log bulanan (Jika pada bulan tersebut sudah ada data, maka data akan ditampilkan).
+        </div>
         <form method="post" id="form-filter-bulan" action="{{ url('logbulanan/tambah') }}">
             @csrf
             <div class="row">
@@ -34,9 +37,6 @@
                 </div>
             </div>
         </form> 
-    </div>
-    <div class="card-body">
-        <p id="resultcontent">Pilih dulu bulan dan tahun</p>
     </div>
 </div>
 <x-script url="logbulanan/listdata" />

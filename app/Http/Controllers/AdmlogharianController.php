@@ -26,8 +26,22 @@ class AdmlogharianController extends Controller
     {
 
         if ($request->ajax()) {
-
-            $data = Mahasiswa::get();
+            $user = auth()->user();
+            if ($user->role === 'admin') {
+                // Admin: tampilkan semua mahasiswa
+                $data = Mahasiswa::with('dplmentoring')->get();
+            } else if ($user->role === 'dpl') {
+                // DPL: tampilkan hanya mahasiswa yang dimentor
+                $email_dpl = $user->email;
+                $mahasiswa_emails = \App\Models\Dplmentoring::where('email_dpl', $email_dpl)
+                    ->pluck('email_mahasiswa');
+                $data = Mahasiswa::with('dplmentoring')
+                    ->whereIn('email', $mahasiswa_emails)
+                    ->get();
+            } else {
+                // Role lain: kosongkan data
+                $data = collect([]);
+            }
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -35,19 +49,17 @@ class AdmlogharianController extends Controller
                     if ($row->sp) {
                         return $row->sp->nm_lemb;
                     } else {
-                        return 'No PT'; // or any default value you prefer
+                        return 'No PT';
                     }
                 })
                 ->addColumn('jumlah_log', function ($row) {
                     $log_mhs = Logkegiatan::where('email', $row->email)
                         ->select(DB::raw('count(distinct tanggal) as count'))
                         ->value('count');
-
                     return $log_mhs;
                 })
                 ->addColumn('action', function ($row) {
                     $actionBtn = viewButton(url('admlogharian/permhs/'.$row->email), 'Lihat Log Harian');
-
                     return $actionBtn;
                 })
                 ->rawColumns(['action'])

@@ -22,9 +22,11 @@
                   <div class="user-profile-info">
                   <h4 class="mb-2">{{ $profile->name }} [{{ $profile->email }}]</h4>
                   <ul  class="list-inline mb-0 d-flex align-items-center flex-wrap justify-content-sm-start justify-content-center gap-4">
-                      <li class="list-inline-item">
-                          {{ $dpl->kecamatan->kecamatan ?? '-' }}</span>
-                      </li>
+                      @if (Auth::user()->role == 'dpl')
+                        <li class="list-inline-item">
+                          Jabatan : Pelaksana
+                        </li>
+                      @endif
                       <li class="list-inline-item">
                         <i class="ri-user-line me-2 ri-24px"></i><span class="fw-medium">Level : @if (Auth::user()->role == 'dpl') Mentor @else {{ ucfirst(Auth::user()->role) }} @endif</span>
                       </li>

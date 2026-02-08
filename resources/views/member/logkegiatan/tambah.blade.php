@@ -39,7 +39,7 @@
                 @endforeach
             @endif
         </select>
-        <label>Key performance indicator</label>
+        <label>KPI</label>
         <span id="id_kpi_error" class="text-danger"></span>
     </div>
     <div class="alert alert-solid-info d-flex align-items-center">Keterangan : Tautan dokumentasi kegiatan dalam bentuk google drive atau media sosial</div>

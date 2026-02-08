@@ -36,7 +36,7 @@
                             @php
                                 $persenjumlahlaporandpl = round(($jumlahlaporandpl/4)*100,1);
                             @endphp
-                            <h6 class="mb-1">Laporan Anda</h6>
+                            <h6 class="mb-1">Laporan Bulanan</h6>
                             <small>{{$jumlahlaporandpl}} : {{$persenjumlahlaporandpl}} %</small>
                         @else
                             @php

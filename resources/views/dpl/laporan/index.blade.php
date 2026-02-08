@@ -8,6 +8,9 @@
 
 <div class="card">
     <div class="card-header">
+        <div class="alert alert-info">
+            Pilih tahun dan bulan yang belum terisi untuk menambahkan laporan bulanan baru.
+        </div>
         <div class="d-flex flex-column flex-md-row gap-3">
             <div class="col form-group form-floating form-floating-outline">
                 <select name="tahun" id="filter_tahun" class="form-control form-control-sm">
@@ -25,17 +28,16 @@
                 </select>
                 <label> Pilih Bulan </label>
             </div>
-            <x-button id="btn-filter" class="btn-success">
+            <button type="button" id="btn-filter" class="btn btn-success">
                 <i class="ri-filter-2-line me-2"></i>
                 Filter
-            </x-button>
-            <x-button id="btn-tambah-laporan" title="Tambah Laporan Bulanan Mentor">
+            </button>
+            <button type="button" id="btn-tambah-laporan" class="btn btn-primary" title="Tambah Laporan Bulanan Mentor">
                 <i class="ri-add-line me-2"></i>
                 Tambah / Edit Laporan Bulanan Mentor
-            </x-button>
+            </button>
         </div>
     </div>
-    
     <x-loading />
 </div>
 <x-script url="dpllaporan/listdata" />
@@ -43,6 +45,7 @@
 $(function(){
     // Filter button handler
     $('#btn-filter').on('click', function(){
+        console.log('filter clicked');
         var tahun = $('#filter_tahun').val();
         var bulan = $('#filter_bulan').val();
         var table = $('#laporandpl-dataTable').DataTable();
@@ -50,9 +53,16 @@ $(function(){
     });
 
     $('#btn-tambah-laporan').on('click', function(){
+        console.log('tambah laporan clicked');
         var tahun = $('#filter_tahun').val();
         var bulan = $('#filter_bulan').val();
         var url = "{{ url('dpllaporan/tambah') }}?tahun=" + tahun + "&bulan=" + bulan;
+        
+        // Tampilkan modal
+        $('#modalku').modal('show');
+        
+        // Load konten dengan parameter tahun dan bulan
+        $('#modalku .modal-body').html('<div class="text-center p-4"><i class="ri-loader-4-line ri-spin ri-2x"></i></div>');
         $('#modalku .modal-body').load(url, function(){
             // Init select2 if any
             $(this).find('.select2').each(function(){
