@@ -10,7 +10,7 @@
         ['title' => 'Perguruan Tinggi'],
         ['title' => 'Program Studi'],
         ['title' => 'Laporan'],
-        ['title' => 'Nilai Akhir Magang'],
+        // ['title' => 'Nilai Akhir Magang'],
     ]"
     :columns="[
         ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex', 'orderable' => false, 'searchable' => false],
@@ -20,7 +20,7 @@
         ['data' => 'nm_lemb', 'name' => 'nm_lemb'],
         ['data' => 'prodi', 'name' => 'prodi'],
         ['data' => 'tautan', 'name' => 'tautan'],
-        ['data' => 'nilai_dpl', 'name' => 'nilai_dpl', 'className' => 'text-center'],
+        // ['data' => 'nilai_dpl', 'name' => 'nilai_dpl', 'className' => 'text-center'],
         // ['data' => 'action', 'name' => 'action', 'className' => 'text-center', 'orderable' => false, 'searchable' => false, 'visible' => false],
     ]"
 />
