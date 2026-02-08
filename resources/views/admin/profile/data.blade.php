@@ -24,7 +24,7 @@
                   <ul  class="list-inline mb-0 d-flex align-items-center flex-wrap justify-content-sm-start justify-content-center gap-4">
                       @if (Auth::user()->role == 'dpl')
                         <li class="list-inline-item">
-                          Jabatan : Pelaksana
+                          Jabatan : {{ $dpl->prodi ?? '-' }}
                         </li>
                       @endif
                       <li class="list-inline-item">
