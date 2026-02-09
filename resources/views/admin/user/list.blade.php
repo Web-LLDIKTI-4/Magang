@@ -7,7 +7,7 @@
         ['title' => 'Username'],
         ['title' => 'Nama', 'priority' => 2],
         ['title' => 'NIM/NIP'],
-        ['title' => 'Perguruan Tinggi'],
+        ['title' => 'Tim Kerja/Perguruan Tinggi'],
         ['title' => 'Role'],
         ['title' => 'Aksi'],
     ]"
