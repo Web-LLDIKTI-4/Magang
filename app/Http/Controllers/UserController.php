@@ -33,7 +33,7 @@ class UserController extends Controller
     public function listdataserver(Request $request)
     {
         try {
-            $data = User::with(['mahasiswa.sp', 'dpl.sp'])
+            $data = User::with(['mahasiswa.sp', 'dpl.kecamatan'])
                 ->whereIn('role', ['mahasiswa', 'dpl', 'pt']);
 
             return DataTables::eloquent($data)
@@ -53,8 +53,8 @@ class UserController extends Controller
                             ? $row->mahasiswa->sp->nm_lemb
                             : ($row->mahasiswa->kodept ?? '-');
                     } elseif ($row->role === 'dpl' && $row->dpl) {
-                        return ($row->dpl->sp && $row->dpl->sp->nm_lemb)
-                            ? $row->dpl->sp->nm_lemb
+                        return ($row->dpl->kecamatan && $row->dpl->kecamatan->kecamatan)
+                            ? $row->dpl->kecamatan->kecamatan
                             : ($row->dpl->kodept ?? '-');
                     }
 
