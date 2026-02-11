@@ -52,13 +52,15 @@ use App\Http\Controllers\TugasakhirController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('login');
+Route::middleware(['guest'])->group(function () {
+    Route::get('/', function () {
+        return view('login');
+    });
+    Route::put('login', [LoginController::class, 'proseslogin']);
+    Route::get('login', [LoginController::class, 'index'])->name('login');
 });
 
 Route::get('logout', [LoginController::class, 'logout']);
-Route::put('login', [LoginController::class, 'proseslogin']);
-Route::get('login', [LoginController::class, 'index'])->name('login');
 // Route::get('login/createuser', [LoginController::class, 'createuser']);
 Route::put('saran/insert', [SaranController::class, 'insert']);
 
