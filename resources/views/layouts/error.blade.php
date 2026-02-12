@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
+    <title>@yield('error_code') @yield('title')</title>
     <style>
         body {
             text-align: center;
@@ -35,7 +35,7 @@
 </head>
 <body>
     <article>
-        <h1>@yield('heading')</h1>
+        <h1>@yield('error_code') @yield('heading')</h1>
         <div>
             <p>@yield('message') atau klik <a href="{{ url('index') }}">disini</a> untuk kembali dulu!</p>
             <p>&mdash; Tim Support</p>

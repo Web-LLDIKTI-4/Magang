@@ -60,18 +60,38 @@ Route::middleware(['guest'])->group(function () {
     Route::get('login', [LoginController::class, 'index'])->name('login');
 });
 
-Route::get('logout', [LoginController::class, 'logout']);
-// Route::get('login/createuser', [LoginController::class, 'createuser']);
-Route::put('saran/insert', [SaranController::class, 'insert']);
-
-Route::get('ptpeserta', [PtpesertaController::class, 'index']);
-Route::get('ptpeserta/listdata', [PtpesertaController::class, 'listdata'])->name('ptpeserta.listdata');
-Route::get('ptpeserta/listdataserver', [PtpesertaController::class, 'listdataserver'])->name('ptpeserta.listdataserver');
-
 Route::group(['middleware' => ['auth']], function () {
     Route::get('home', [HomeController::class, 'index']);
     Route::get('setting', [SettingController::class, 'index']);
     Route::put('setting/update', [SettingController::class, 'update']);
+
+    Route::get('logout', [LoginController::class, 'logout']);
+    // Route::get('login/createuser', [LoginController::class, 'createuser']);
+    Route::put('saran/insert', [SaranController::class, 'insert']);
+
+    Route::get('ptpeserta', [PtpesertaController::class, 'index']);
+    Route::get('ptpeserta/listdata', [PtpesertaController::class, 'listdata'])->name('ptpeserta.listdata');
+    Route::get('ptpeserta/listdataserver', [PtpesertaController::class, 'listdataserver'])->name('ptpeserta.listdataserver');
+});
+
+Route::middleware(['auth', 'role:admin,dpl'])->group(function () {
+    Route::get('kpi', [KpiController::class, 'index']);
+    Route::get('kpi/listdata', [KpiController::class, 'listdata'])->name('kpi.listdata');
+    Route::get('kpi/listdataserver', [KpiController::class, 'listdataserver'])->name('kpi.listdataserver');
+    Route::get('kpi/tambah', [KpiController::class, 'tambah']);
+    Route::put('kpi/insert', [KpiController::class, 'insert']);
+    Route::get('kpi/edit/{id_kpi}', [KpiController::class, 'edit']);
+    Route::put('kpi/update', [KpiController::class, 'update']);
+    Route::put('kpi/destroy', [KpiController::class, 'destroy']);
+
+    Route::get('kpitarget', [KpitargetController::class, 'index']);
+    Route::get('kpitarget/listdata', [KpitargetController::class, 'listdata'])->name('kpitarget.listdata');
+    Route::get('kpitarget/listdataserver', [KpitargetController::class, 'listdataserver'])->name('kpitarget.listdataserver');
+    Route::get('kpitarget/tambah', [KpitargetController::class, 'tambah']);
+    Route::put('kpitarget/insert', [KpitargetController::class, 'insert']);
+    Route::get('kpitarget/edit/{id_target}', [KpitargetController::class, 'edit']);
+    Route::put('kpitarget/update', [KpitargetController::class, 'update']);
+    Route::put('kpitarget/destroy', [KpitargetController::class, 'destroy']);
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -100,26 +120,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('mahasiswa/update', [MahasiswaController::class, 'update']);
     Route::put('mahasiswa/destroy', [MahasiswaController::class, 'destroy']);
 
-    Route::get('kpi', [KpiController::class, 'index']);
-    Route::get('kpi/listdata', [KpiController::class, 'listdata'])->name('kpi.listdata');
-    Route::get('kpi/listdataserver', [KpiController::class, 'listdataserver'])->name('kpi.listdataserver');
-    Route::get('kpi/tambah', [KpiController::class, 'tambah']);
-    Route::put('kpi/insert', [KpiController::class, 'insert']);
-    Route::get('kpi/edit/{id_kpi}', [KpiController::class, 'edit']);
-    Route::put('kpi/update', [KpiController::class, 'update']);
-    Route::put('kpi/destroy', [KpiController::class, 'destroy']);
-
-    Route::get('kpitarget', [KpitargetController::class, 'index']);
-    Route::get('kpitarget/listdata', [KpitargetController::class, 'listdata'])->name('kpitarget.listdata');
-    Route::get('kpitarget/listdataserver', [KpitargetController::class, 'listdataserver'])->name('kpitarget.listdataserver');
-    Route::get('kpitarget/tambah', [KpitargetController::class, 'tambah']);
-    Route::put('kpitarget/insert', [KpitargetController::class, 'insert']);
-    Route::get('kpitarget/edit/{id_target}', [KpitargetController::class, 'edit']);
-    Route::put('kpitarget/update', [KpitargetController::class, 'update']);
-    Route::put('kpitarget/destroy', [KpitargetController::class, 'destroy']);
-
     // semua route dalam grup ini hanya bisa diakses oleh operator
-
     Route::get('admlaporandpl', [AdmlaporandplController::class, 'index']);
     Route::get('admlaporandpl/listdata', [AdmlaporandplController::class, 'listdata'])->name('admlaporandpl.listdata');
     Route::get('admlaporandpl/listdataserver', [AdmlaporandplController::class, 'listdataserver'])->name('admlaporandpl.listdataserver');
@@ -195,7 +196,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:dpl,admin'])->group(function () {
-
     Route::get('profile', [ProfileController::class, 'index']);
     Route::get('profile/data', [ProfileController::class, 'data']);
     Route::get('profile/getPoto', [ProfileController::class, 'getPoto'])->name('profile.getPoto');
@@ -284,6 +284,7 @@ Route::middleware(['auth', 'role:dpl'])->group(function () {
     Route::get('dpllaptugasakhir/export', [DpllaptugasakhirController::class, 'export']);
     Route::put('dpllaptugasakhir/nilai', [DpllaptugasakhirController::class, 'nilai']);
 });
+
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('logkehadiran', [LogkehadiranController::class, 'index']);
     Route::get('logkehadiran/listdata', [LogkehadiranController::class, 'listdata'])->name('logkehadiran.listdata');
@@ -343,6 +344,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::put('tugasakhir/update', [TugasakhirController::class, 'update']);
     Route::put('tugasakhir/destroy', [TugasakhirController::class, 'destroy']);
 });
+
 Route::middleware(['auth', 'role:pt'])->group(function () {
     Route::get('ptevaluasikegiatan', [PtevaluasikegiatanController::class, 'index']);
     Route::get('ptevaluasikegiatan/tambah', [PtevaluasikegiatanController::class, 'tambah']);

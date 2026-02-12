@@ -1,5 +1,6 @@
 @extends('layouts.error')
 
-@section('title', '401 Unauthorized')
+@section('error_code', '401')
+@section('title', 'Unauthorized')
 @section('heading', 'Unauthorized')
 @section('message', 'Anda harus login untuk mengakses halaman ini.')

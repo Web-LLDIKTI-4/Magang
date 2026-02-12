@@ -1,5 +1,6 @@
 @extends('layouts.error')
 
-@section('title', '429 Too Many Requests')
-@section('heading', 'Oops!')
+@section('error_code', '429')
+@section('title', 'Too Many Requests')
+@section('heading', 'Too Many Requests')
 @section('message', 'Terlalu banyak permintaan.')

@@ -1,5 +1,6 @@
 @extends('layouts.error')
 
-@section('title', '500 Internal Server Error')
-@section('heading', 'Server Error')
+@section('error_code', '500')
+@section('title', 'Internal Server Error')
+@section('heading', 'Internal Server Error')
 @section('message', 'Terjadi kesalahan pada server kami.')

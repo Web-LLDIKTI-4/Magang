@@ -235,6 +235,18 @@
                                                 <i class="menu-icon tf-icons ri-circle-line me-2"></i> Data Mentor / Magang
                                             </a>
                                         </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpi') }}">
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                                <span data-i18n="Pricing">Kelola KPI</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link mega-dropdown-link d-flex align-items-center" href="{{ url('kpitarget') }}">
+                                                <i class="menu-icon tf-icons ri-circle-line me-2"></i>
+                                                <span data-i18n="Pricing">Kelola Target KPI</span>
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
 

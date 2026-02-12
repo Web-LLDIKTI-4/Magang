@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -9,7 +10,6 @@ class Role
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse)  $next
      * @param  string  $role
      * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
@@ -23,7 +23,7 @@ class Role
             }
         }
 
-        // Jika peran pengguna tidak diizinkan, arahkan kembali ke halaman tertentu
-        return redirect()->route('home'); // Ganti 'home' dengan nama rute yang diinginkan
+        // Jika peran pengguna tidak diizinkan, kembalikan error 403 Forbidden
+        abort(403, 'Anda tidak memiliki akses ke halaman ini.');
     }
 }
