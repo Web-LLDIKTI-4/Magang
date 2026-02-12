@@ -52,6 +52,13 @@ use App\Http\Controllers\TugasakhirController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+// Route::get('login/createuser', [LoginController::class, 'createuser']);
+Route::put('saran/insert', [SaranController::class, 'insert']);
+
+Route::get('ptpeserta', [PtpesertaController::class, 'index']);
+Route::get('ptpeserta/listdata', [PtpesertaController::class, 'listdata'])->name('ptpeserta.listdata');
+Route::get('ptpeserta/listdataserver', [PtpesertaController::class, 'listdataserver'])->name('ptpeserta.listdataserver');
+
 Route::middleware(['guest'])->group(function () {
     Route::get('/', function () {
         return view('login');
@@ -66,12 +73,6 @@ Route::group(['middleware' => ['auth']], function () {
     Route::put('setting/update', [SettingController::class, 'update']);
 
     Route::get('logout', [LoginController::class, 'logout']);
-    // Route::get('login/createuser', [LoginController::class, 'createuser']);
-    Route::put('saran/insert', [SaranController::class, 'insert']);
-
-    Route::get('ptpeserta', [PtpesertaController::class, 'index']);
-    Route::get('ptpeserta/listdata', [PtpesertaController::class, 'listdata'])->name('ptpeserta.listdata');
-    Route::get('ptpeserta/listdataserver', [PtpesertaController::class, 'listdataserver'])->name('ptpeserta.listdataserver');
 });
 
 Route::middleware(['auth', 'role:admin,dpl'])->group(function () {
