@@ -24,7 +24,10 @@ class KpitargetController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = Kpitarget::get();
+            $data = Kpitarget::join('kpi', 'kpi_target.id_kpi', '=', 'kpi.id_kpi')
+                ->orderBy('kpi.nama_kpi', 'asc')
+                ->select('kpi_target.*')
+                ->get();
 
             return Datatables::of($data)
                 ->addIndexColumn()
