@@ -14,7 +14,7 @@
     <div class="row">
         <div class="form-group col-md-4 form-floating form-floating-outline mb-6">
             <input type="text" name="tahapan" class="form-control form-control-sm">
-            <label>Tahapan</label>
+            <label>Satuan</label>
         </div>
         <div class="form-group col form-floating form-floating-outline mb-6">
             <input type="text" name="nama_kpitarget" class="form-control form-control-sm">
@@ -23,7 +23,7 @@
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <input type="text" name="persen" class="form-control form-control-sm">
-        <label>Persen</label>
+        <label>Jumlah</label>
     </div>
     <hr>
     <x-button type="submit" id="btnSubmit_tambah-kpitarget">
