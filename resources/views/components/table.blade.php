@@ -13,7 +13,7 @@
             <thead>
                 <tr>
                     @foreach($headers as $header)
-                        <th {!! isset($header['attr']) ? $header['attr'] : '' !!}
+                        <th class="text-center" {!! isset($header['attr']) ? $header['attr'] : '' !!}
                             @if($responsive && isset($header['priority']))
                                 data-priority="{{ $header['priority'] }}"
                             @endif>

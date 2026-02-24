@@ -5,7 +5,7 @@
     :headers="[
         ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
         ['title' => 'KPI', 'priority' => 2],
-        ['title' => 'Target KPI'],
+        ['title' => 'Target'],
         ['title' => 'Jumlah'],
         ['title' => 'Satuan'],
         ['title' => 'Aksi', 'priority' => 1],

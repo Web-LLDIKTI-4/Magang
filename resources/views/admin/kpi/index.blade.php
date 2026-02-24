@@ -2,8 +2,8 @@
 @section('container')
 
 <x-header-page 
-    title="KPI Magang" 
-    subtitle="Daftar KPI Magang"
+    title="KPI" 
+    subtitle="Daftar KPI"
 />
 
 <div class="card">

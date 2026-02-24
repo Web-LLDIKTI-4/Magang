@@ -3,7 +3,7 @@
 
 <x-header-page 
     title="Target KPI" 
-    subtitle="Daftar Target KPI Magang"
+    subtitle="Daftar Target KPI"
 />
 
 <div class="card">
