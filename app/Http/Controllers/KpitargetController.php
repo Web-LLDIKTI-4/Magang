@@ -36,7 +36,7 @@ class KpitargetController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $actionBtn = actionButtons(
-                        editButton(url('kpitarget/edit/'.$row->id_target), 'Edit Target KPI'),
+                        editButton(url('kpitarget/edit/'.$row->id_target), 'Edit Target'),
                         deleteButton($row->id_target, 'kpitarget/destroy', 'dataTable', 'id_target')
                     );
 
