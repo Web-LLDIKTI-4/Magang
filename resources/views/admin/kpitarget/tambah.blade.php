@@ -18,7 +18,7 @@
         </div>
         <div class="form-group col form-floating form-floating-outline mb-6">
             <input type="text" name="nama_kpitarget" class="form-control form-control-sm">
-            <label>Target KPI</label>
+            <label>Target</label>
         </div>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
