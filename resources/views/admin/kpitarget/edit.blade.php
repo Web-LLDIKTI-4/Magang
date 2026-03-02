@@ -6,7 +6,7 @@
         <select name="id_kpi" class="form-control form-control-sm">
             @if($kpi)
                 @foreach($kpi as $item)
-                    <option value="{{$item->id_kpi}}" @if($data->id_kpi == $data->id_kpi) selected @endif>{{$item->nama_kpi}}</option>
+                    <option value="{{$item->id_kpi}}" @if($data->id_kpi == $item->id_kpi) selected @endif>{{$item->nama_kpi}}</option>
                 @endforeach
             @endif
         </select>
