@@ -12,13 +12,11 @@
         </select>
         <label>KPI</label>
     </div>
-    <div id="resulttargetkpi">
-        <div class="form-group form-floating form-floating-outline mb-6">
-            <select name="id_target" class="form-control form-control-sm">
-                <option value="null">--pilih dulu KPI--</option>
-            </select>
-            <label>Target KPI</label>
-        </div>
+    <div class="form-group form-floating form-floating-outline mb-6">
+        <select name="id_target" id="select_target" class="form-control form-control-sm">
+            <option value="null">--pilih dulu KPI--</option>
+        </select>
+        <label>Target KPI</label>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <select name="status_capaian" class="form-control form-control-sm">
@@ -52,26 +50,38 @@
 </form>
 <script>
 $(function(){
+    // Data kpitarget dari server
+    var allKpitarget = @json($kpitarget);
+    
+    // Natural sort function
+    function naturalSort(a, b) {
+        return a.nama_kpitarget.localeCompare(b.nama_kpitarget, undefined, {numeric: true, sensitivity: 'base'});
+    }
+    
     $('select[name="id_kpi"]').on('change', function(){
         var id_kpi = $(this).val();
+        var $selectTarget = $('#select_target');
+        
+        $selectTarget.empty();
+        
         if(id_kpi && id_kpi !== 'null'){
-            $('#resulttargetkpi').html('<div class="text-center"><span class="spinner-border spinner-border-sm"></span> Loading...</div>');
-            $.ajax({
-                url: "{{ url('kpicapaian/kpitarget') }}",
-                type: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    id_kpi: id_kpi
-                },
-                success: function(html){
-                    $('#resulttargetkpi').html(html);
-                },
-                error: function(){
-                    $('#resulttargetkpi').html('<div class="alert alert-danger">Gagal memuat target KPI</div>');
-                }
+            // Filter kpitarget berdasarkan id_kpi
+            var filtered = allKpitarget.filter(function(item){
+                return item.id_kpi == id_kpi;
             });
+            
+            // Sort dengan natural sort
+            filtered.sort(naturalSort);
+            
+            if(filtered.length > 0){
+                filtered.forEach(function(item){
+                    $selectTarget.append('<option value="' + item.id_target + '">' + item.nama_kpitarget + '</option>');
+                });
+            } else {
+                $selectTarget.append('<option value="null">--tidak ada target untuk KPI ini--</option>');
+            }
         } else {
-            $('#resulttargetkpi').html('<div class="form-group form-floating form-floating-outline mb-6"><select name="id_target" class="form-control form-control-sm"><option value="null">--pilih dulu KPI--</option></select><label>Target KPI</label></div>');
+            $selectTarget.append('<option value="null">--pilih dulu KPI--</option>');
         }
     });
 });

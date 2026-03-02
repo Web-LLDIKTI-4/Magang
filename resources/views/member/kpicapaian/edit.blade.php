@@ -54,6 +54,11 @@ $(function(){
     var allKpitarget = @json($kpitarget);
     var selectedTarget = {{ $data->id_target }};
     
+    // Natural sort function
+    function naturalSort(a, b) {
+        return a.nama_kpitarget.localeCompare(b.nama_kpitarget, undefined, {numeric: true, sensitivity: 'base'});
+    }
+    
     function updateTargetOptions(id_kpi) {
         var $selectTarget = $('#select_target');
         $selectTarget.empty();
@@ -62,6 +67,9 @@ $(function(){
             var filtered = allKpitarget.filter(function(item){
                 return item.id_kpi == id_kpi;
             });
+            
+            // Sort dengan natural sort
+            filtered.sort(naturalSort);
             
             if(filtered.length > 0){
                 filtered.forEach(function(item){

@@ -74,9 +74,11 @@ class KpicapaianController extends Controller
 
     public function tambah()
     {
+        $kpi = Kpi::orderBy('nama_kpi')->get();
+        $kpitarget = Kpitarget::orderBy('nama_kpitarget')->get();
         $data = [
-            'kpi' => Kpi::orderBy('nama_kpi')->get(),
-            'kpitarget' => Kpitarget::orderBy('nama_kpitarget')->get(),
+            'kpi' => $kpi,
+            'kpitarget' => $kpitarget,
         ];
 
         return view('member.kpicapaian.tambah', $data);
