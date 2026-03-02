@@ -76,7 +76,7 @@ class KpicapaianController extends Controller
     {
         $data = [
             'kpi' => Kpi::orderBy('nama_kpi')->get(),
-            'kpitarget' => Kpitarget::orderBy('id_kpi')->get(),
+            'kpitarget' => Kpitarget::orderBy('nama_kpitarget')->get(),
         ];
 
         return view('member.kpicapaian.tambah', $data);
@@ -173,7 +173,7 @@ class KpicapaianController extends Controller
     {
         $kpicapaian = Kpicapaian::where('id_capaian', $request->id_capaian)->first();
         $kpi = Kpi::orderBy('nama_kpi')->get();
-        $kpitarget = Kpitarget::orderBy('id_kpi')->get();
+        $kpitarget = Kpitarget::orderBy('nama_kpitarget')->get();
         $data = [
             'kpi' => $kpi,
             'data' => $kpicapaian,
