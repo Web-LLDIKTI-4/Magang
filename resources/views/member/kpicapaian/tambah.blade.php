@@ -20,11 +20,10 @@
             <label>Target KPI</label>
         </div>
     </div>
-    </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <select name="status_capaian" class="form-control form-control-sm">
-            @foreach(array('Y','N') as $item)
-                <option value="{{$item}}">{{$item}}</option>
+            @foreach(array('Y' => 'Tercapai', 'N' => 'Tidak Tercapai') as $key => $value)
+                <option value="{{$key}}">{{$value}}</option>
             @endforeach
         </select>
         <label>Capaian</label>
@@ -43,7 +42,7 @@
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <textarea name="kendala" class="form-control"></textarea>
-        <label>Kendala</label>
+        <label>Rencana Selanjutnya</label>
     </div>
     <hr>
     <x-button type="submit" id="btnSubmit_form-tambah" class="btn-primary">

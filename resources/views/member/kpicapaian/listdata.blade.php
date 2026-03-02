@@ -3,11 +3,10 @@
     :ajaxUrl="route('kpicapaian.listdataserver')"
     :headers="[
         ['title' => 'No', 'attr' => 'width=1'],
-        ['title' => 'Id kpicapaian'],
         ['title' => 'KPI'],
         ['title' => 'Tahapan'],
         ['title' => 'Target KPI'],
-        ['title' => 'Sudah Terlaksana'],
+        ['title' => 'Status Capaian'],
         ['title' => 'Tautan'],
         ['title' => 'Permasalahan'],
         ['title' => 'Solusi'],
@@ -16,7 +15,6 @@
     ]"
     :columns="[
         ['data' => 'DT_RowIndex', 'name' => 'DT_RowIndex'],
-        ['data' => 'id_target', 'name' => 'id_target', 'visible' => false],
         ['data' => 'nama_kpi', 'name' => 'nama_kpi'],
         ['data' => 'tahapan', 'name' => 'tahapan'],
         ['data' => 'nama_kpitarget', 'name' => 'nama_kpitarget'],

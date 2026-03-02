@@ -12,23 +12,16 @@
         </select>
         <label>KPI</label>
     </div>
-    <div id="resulttargetkpi">
-        <div class="form-group form-floating form-floating-outline mb-6">
-            <select name="id_target" class="form-control form-control-sm">
-                @if($kpitarget)
-                    @foreach($kpitarget as $item)
-                        <option value="{{$item->id_target}}" @if($data->id_target == $item->id_target) selected @endif>{{$item->tahapan}} | {{$item->nama_kpitarget}} ({{$item->persen}} Persen)</option>
-                    @endforeach
-                @endif
-            </select>
-            <label>Target KPI</label>
-        </div>
+    <div class="form-group form-floating form-floating-outline mb-6">
+        <select name="id_target" id="select_target" class="form-control form-control-sm">
+        </select>
+        <label>Target KPI</label>
     </div>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <select name="status_capaian" class="form-control form-control-sm">
-            @foreach(array('Y','N') as $item)
-                <option value="{{$item}}" @if($data->status_capaian == $item) selected @endif>{{$item}}</option>
+            @foreach(array('Y' => 'Tercapai', 'N' => 'Tidak Tercapai') as $key => $item)
+                <option value="{{$key}}" @if($data->status_capaian == $key) selected @endif>{{$item}}</option>
             @endforeach
         </select>
         <label>Capaian</label>
@@ -43,7 +36,7 @@
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <textarea name="kendala" class="form-control">{{ $data->kendala }}</textarea>
-        <label>Kendala</label>
+        <label>Rencana Selanjutnya</label>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <input type="text" name="tautan" value="{{ $data->tautan }}" class="form-control form-control-sm">
@@ -55,4 +48,42 @@
         Simpan
     </x-button>
 </form>
+<script>
+$(function(){
+    // Data kpitarget dari server
+    var allKpitarget = @json($kpitarget);
+    var selectedTarget = {{ $data->id_target }};
+    
+    function updateTargetOptions(id_kpi) {
+        var $selectTarget = $('#select_target');
+        $selectTarget.empty();
+        
+        if(id_kpi && id_kpi !== 'null'){
+            var filtered = allKpitarget.filter(function(item){
+                return item.id_kpi == id_kpi;
+            });
+            
+            if(filtered.length > 0){
+                filtered.forEach(function(item){
+                    var isSelected = item.id_target == selectedTarget ? ' selected' : '';
+                    $selectTarget.append('<option value="' + item.id_target + '"' + isSelected + '>' + item.nama_kpitarget + '</option>');
+                });
+            } else {
+                $selectTarget.append('<option value="null">--tidak ada target untuk KPI ini--</option>');
+            }
+        } else {
+            $selectTarget.append('<option value="null">--pilih dulu KPI--</option>');
+        }
+    }
+    
+    // Load target berdasarkan KPI yang sudah dipilih saat halaman dibuka
+    updateTargetOptions($('select[name="id_kpi"]').val());
+    
+    // Update target ketika KPI diubah
+    $('select[name="id_kpi"]').on('change', function(){
+        selectedTarget = null; // Reset selected target ketika KPI berubah
+        updateTargetOptions($(this).val());
+    });
+});
+</script>
     

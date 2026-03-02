@@ -40,6 +40,15 @@ class KpicapaianController extends Controller
                 ->addColumn('nama_kpitarget', function ($row) {
                     return $row->target->nama_kpitarget;
                 })
+                ->editColumn('status_capaian', function ($row) {
+                    if ($row->status_capaian == 'Y') {
+                        return '<span class="badge bg-success">Tercapai</span>';
+                    } elseif ($row->status_capaian == 'N') {
+                        return '<span class="badge bg-danger">Tidak Tercapai</span>';
+                    } else {
+                        return '<span class="badge bg-secondary">Belum Diisi</span>';
+                    }
+                })
                 ->addColumn('tautan', function ($row) {
                     return '<a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>';
                 })
@@ -51,7 +60,7 @@ class KpicapaianController extends Controller
 
                     return $actionBtn;
                 })
-                ->rawColumns(['action', 'tautan'])
+                ->rawColumns(['action', 'tautan', 'status_capaian'])
                 ->make(true);
         }
     }
@@ -66,7 +75,8 @@ class KpicapaianController extends Controller
     public function tambah()
     {
         $data = [
-            'kpi' => Kpi::get(),
+            'kpi' => Kpi::orderBy('nama_kpi')->get(),
+            'kpitarget' => Kpitarget::orderBy('id_kpi')->get(),
         ];
 
         return view('member.kpicapaian.tambah', $data);
@@ -96,10 +106,10 @@ class KpicapaianController extends Controller
                 },
             ],
         ], [
-            'tautan.required' => 'Tatutan harus isi.',
+            'tautan.required' => 'Tautan harus isi.',
             'permasalahan.required' => 'Permasalahan harus isi.',
             'solusi.required' => 'Solusi harus isi.',
-            'kendala.required' => 'Kendala harus isi.',
+            'kendala.required' => 'Rencana Selanjutnya harus isi.',
             'id_target.required' => 'Tahapan harus dipilih.',
         ]);
         if ($validator->fails()) {
@@ -126,9 +136,9 @@ class KpicapaianController extends Controller
                 ->where('email', Auth::user()->email)
                 ->max('tahapan');
 
-            if ($tahapan != 1 && $tahapansebelumnya + 1 != $tahapan) {
-                $validator->errors()->add('id_target', ''.$tahapan.'Tahapan sebelumnya harus di isi!'.$tahapansebelumnya + 1);
-            }
+            // if ($tahapan != 1 && $tahapansebelumnya + 1 != $tahapan) {
+            //     $validator->errors()->add('id_target', ''.$tahapan.'Tahapan sebelumnya harus di isi!'.$tahapansebelumnya + 1);
+            // }
 
             $pjdesa = Pjdesa::where('email', Auth::user()->email)->exists();
             if (! $pjdesa) {
@@ -162,8 +172,8 @@ class KpicapaianController extends Controller
     public function edit(Request $request)
     {
         $kpicapaian = Kpicapaian::where('id_capaian', $request->id_capaian)->first();
-        $kpi = Kpi::get();
-        $kpitarget = Kpitarget::where('id_kpi', $kpicapaian->id_kpi)->get();
+        $kpi = Kpi::orderBy('nama_kpi')->get();
+        $kpitarget = Kpitarget::orderBy('id_kpi')->get();
         $data = [
             'kpi' => $kpi,
             'data' => $kpicapaian,
@@ -189,10 +199,10 @@ class KpicapaianController extends Controller
                 },
             ],
         ], [
-            'tautan.required' => 'Tatutan harus isi.',
+            'tautan.required' => 'Tautan harus isi.',
             'permasalahan.required' => 'Permasalahan harus isi.',
             'solusi.required' => 'Solusi harus isi.',
-            'kendala.required' => 'Kendala harus isi.',
+            'kendala.required' => 'Rencana Selanjutnya harus isi.',
             'id_target.required' => 'Tahapan harus dipilih.',
         ]);
         if ($validator->fails()) {
