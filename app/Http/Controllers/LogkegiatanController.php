@@ -73,13 +73,20 @@ class LogkegiatanController extends Controller
                 $validator->errors()->add('tanggal', 'Kegiatan tanggal '.$request->tanggal.' sudah ada!');
             }
         });
-       
         
         if ($validator->fails()) {
             return response()->json(['success'=>false,'message'=>'Data gagal disimpan!','errors' => $validator->errors()], 200);
         }
 
-         // Jika validasi berhasil, lanjutkan dengan menyimpan data ke dalam database
+        // Cek apakah sudah mencapai batas maksimal 2 log per hari
+        $todayMax2Log = Logkegiatan::where("email", Auth::user()->email)
+                ->whereDate("created_at", now()->toDateString())
+                ->count();
+        if ($todayMax2Log >= 2) {
+            return response()->json(['success'=>false,'message'=>'Anda sudah mencapai maksimal 2 log harian per hari!' ], 200);
+        }
+
+        // Jika validasi berhasil, lanjutkan dengan menyimpan data ke dalam database
         $data =[
             'email'=>Auth::user()->email,
             'tanggal'=>$request->tanggal,
@@ -88,6 +95,8 @@ class LogkegiatanController extends Controller
             'satuan'=>$request->satuan,
             'id_kpi'=>$request->id_kpi,
             'tautan'=>$request->tautan,
+            'created_at'=>now(),
+            'updated_at'=>now(),
         ];
         Logkegiatan::insert($data);
         
@@ -150,6 +159,7 @@ class LogkegiatanController extends Controller
         $dataup->satuan = $request->satuan; // Update data
         $dataup->id_kpi = $request->id_kpi; // Update data
         $dataup->tautan = $request->tautan; // Update data
+        $dataup->updated_at = now(); // Update timestamp
         $dataup->save();
 
         //insert data dan tampilkan pesan
