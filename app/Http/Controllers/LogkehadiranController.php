@@ -23,9 +23,9 @@ class LogkehadiranController extends Controller
     }
     public function listdataserver(Request $request)
     {
-
         if ($request->ajax()) {
-            $data = Kehadiran::where("email",Auth::user()->email)->get();
+            $data = Kehadiran::where("email",Auth::user()->email)
+                                ->orderBy('tanggal', 'desc')->get();
 
             return Datatables::of($data)
                 ->addIndexColumn()

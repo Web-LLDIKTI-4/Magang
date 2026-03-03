@@ -30,9 +30,10 @@ class AdmlogkehadiranController extends Controller
                     ->whereHas('dplmentoring', function ($query) {
                         $query->where('email_dpl', Auth::user()->email);
                     })
+                    ->orderBy('tanggal', 'desc')
                     ->get();
             } else {
-                $data = Kehadiran::with(['mahasiswa'])->get();
+                $data = Kehadiran::with(['mahasiswa'])->orderBy('tanggal', 'desc')->get();
             }
 
             return Datatables::of($data)
