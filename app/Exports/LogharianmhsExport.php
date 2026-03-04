@@ -23,13 +23,20 @@ class LogharianmhsExport implements FromCollection, WithHeadings
         
         // Lakukan relasi yang diperlukan dan tambahkan judul kolom
         $data = $logkegiatan->map(function ($item, $key) {
+            // Strip HTML tags dan decode HTML entities dari deskripsi
+            $deskripsi = $item->deskripsi ?? '-';
+            if ($deskripsi !== '-') {
+                $deskripsi = html_entity_decode(strip_tags($deskripsi));
+                $deskripsi = preg_replace('/\s+/', ' ', trim($deskripsi)); // Normalize whitespace
+            }
+
             return [
                 'No' => $key + 1, 
                 'Nama Mahasiswa' => $item->mahasiswa->nama, 
                 'NIM' => $item->mahasiswa->nim,
                 'Perguruan Tinggi' => $item->mahasiswa->sp->nm_lemb, 
                 'Tanggal' => $item->tanggal,
-                'Deskripsi' => $item->deskripsi,    
+                'Deskripsi' => $deskripsi,    
                 'KPI' => $item->kpi->nama_kpi,
                 // Tambahkan kolom lain sesuai kebutuhan
             ];

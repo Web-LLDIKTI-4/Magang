@@ -22,13 +22,20 @@ class LogbulanandplExport implements FromCollection, WithHeadings
             $nama = $item->dpl ? $item->dpl->nama : null;
             $nidn = $item->dpl ? $item->dpl->nidn : null;
 
+            // Strip HTML tags dan decode HTML entities dari deskripsi
+            $deskripsi = $item->deskripsi ?? '-';
+            if ($deskripsi !== '-') {
+                $deskripsi = html_entity_decode(strip_tags($deskripsi));
+                $deskripsi = preg_replace('/\s+/', ' ', trim($deskripsi));
+            }
+
             return [
                 'No' => $key + 1, 
                 'Nama DPL' => $nama, 
                 'NIDN' => $nidn, 
                 'Perguruan Tinggi' => $nama_lemb, 
                 'Bulan' => $item->bulan,
-                'Deskripsi' => $item->deskripsi,
+                'Deskripsi' => $deskripsi,
                 // Tambahkan kolom lain sesuai kebutuhan
             ];
         });

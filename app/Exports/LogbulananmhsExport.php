@@ -27,13 +27,20 @@ class LogbulananmhsExport implements FromCollection, WithHeadings
         }
         // Lakukan relasi yang diperlukan dan tambahkan judul kolom
         $data = $logbulanan->map(function ($item, $key) {
+            // Strip HTML tags dari deskripsi
+            $deskripsi = $item->deskripsi ?? '-';
+            if ($deskripsi !== '-') {
+                $deskripsi = html_entity_decode(strip_tags($deskripsi));
+                $deskripsi = preg_replace('/\s+/', ' ', trim($deskripsi)); // Normalize whitespace
+            }
+
             return [
                 'No' => $key + 1,
                 'Nama Mahasiswa' => $item->mahasiswa ? $item->mahasiswa->nama : '-',
                 'NIM' => $item->mahasiswa ? $item->mahasiswa->nim : '-',
                 'Perguruan Tinggi' => ($item->mahasiswa && $item->mahasiswa->sp) ? $item->mahasiswa->sp->nm_lemb : '-',
                 'Bulan' => $item->bulan ?? '-',
-                'Deskripsi' => $item->deskripsi ?? '-',
+                'Deskripsi' => $deskripsi,
                 'Nilai' => $item->nilai ?? '0',
                 // Tambahkan kolom lain sesuai kebutuhan
             ];
