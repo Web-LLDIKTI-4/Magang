@@ -3,7 +3,7 @@
     :ajaxUrl="route('lapcapaiankpi.listdataserver')"
     :withSearch="false"
     :headers="[
-        ['title' => 'No', 'attr' => 'width=\'1\'', 'priority' => 1],
+        ['title' => 'No', 'priority' => 1],
         ['title' => 'Id kpicapaian'],
         ['title' => 'Posisi Magang', 'priority' => 2],
         ['title' => 'Ketua Kelompok', 'priority' => 2],
