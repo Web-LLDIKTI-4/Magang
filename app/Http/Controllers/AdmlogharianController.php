@@ -96,4 +96,9 @@ class AdmlogharianController extends Controller
     {
         return Excel::download(new LogkegiatanExport, 'logharian_mahasiswa.xlsx');
     }
+
+    public function exportMhs($email)
+    {
+        return Excel::download(new LogkegiatanExport($email), 'logharian_'.$email.'.xlsx');
+    }
 }

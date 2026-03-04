@@ -130,9 +130,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admlogharian', [AdmlogharianController::class, 'index']);
     Route::get('admlogharian/listdata', [AdmlogharianController::class, 'listdata'])->name('admlogharian.listdata');
     Route::get('admlogharian/listdataserver', [AdmlogharianController::class, 'listdataserver'])->name('admlogharian.listdataserver');
-    Route::get('admlogharian/permhs/{email}', [AdmlogharianController::class, 'permhs'])->name('admlogharian.permhs');
-    Route::get('admlogharian/permhsserver/{email}', [AdmlogharianController::class, 'permhsserver'])->name('admlogharian.permhsserver');
+    Route::get('admlogharian/permhs/{email}', [AdmlogharianController::class, 'permhs'])->name('admlogharian.permhs')->where('email', '.*');
+    Route::get('admlogharian/permhsserver/{email}', [AdmlogharianController::class, 'permhsserver'])->name('admlogharian.permhsserver')->where('email', '.*');
     Route::get('admlogharian/export', [AdmlogharianController::class, 'export']);
+    Route::get('admlogharian/export/{email}', [AdmlogharianController::class, 'exportMhs'])->where('email', '.*');
 
     Route::get('kecamatan', [KecamatanController::class, 'index']);
     Route::get('kecamatan/listdata', [KecamatanController::class, 'listdata'])->name('kecamatan.listdata');

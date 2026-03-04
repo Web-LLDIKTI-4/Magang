@@ -9,17 +9,47 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Illuminate\Support\Facades\Auth;
 use DB;
+
 class LogkegiatanExport implements FromCollection, WithHeadings
 {
+    protected $email;
+
+    public function __construct($email = null)
+    {
+        $this->email = $email;
+    }
+
     /**
     * @return \Illuminate\Support\Collection
     */
     public function collection()
     {
-        // Ambil data log bulanan
+        // Jika email diberikan, export log harian detail untuk mahasiswa tersebut
+        if ($this->email) {
+            $logkegiatan = Logkegiatan::where('email', $this->email)
+                ->orderBy('tanggal', 'asc')
+                ->get();
+            
+            $mahasiswa = Mahasiswa::where('email', $this->email)->first();
+            
+            $data = $logkegiatan->map(function ($item, $key) use ($mahasiswa) {
+                return [
+                    'No' => $key + 1,
+                    'Nama Mahasiswa' => $mahasiswa ? $mahasiswa->nama : '-',
+                    'NIM' => $mahasiswa ? strval($mahasiswa->nim) : '-',
+                    'Perguruan Tinggi' => $mahasiswa && $mahasiswa->sp ? $mahasiswa->sp->nm_lemb : '-',
+                    'Tanggal' => $item->tanggal,
+                    'Deskripsi' => strip_tags($item->deskripsi),
+                    'KPI' => $item->kpi ? $item->kpi->nama_kpi : '-',
+                ];
+            });
+
+            return $data;
+        }
+
+        // Jika tidak ada email, export semua mahasiswa dengan jumlah hari
         $logkegiatan = Mahasiswa::get();
         
-        // Lakukan relasi yang diperlukan dan tambahkan judul kolom
         $data = $logkegiatan->map(function ($item, $key) {
             return [
                 'No' => $key + 1, 
@@ -40,14 +70,26 @@ class LogkegiatanExport implements FromCollection, WithHeadings
      */
     public function headings(): array
     {
-        // Tentukan judul kolom
+        // Jika export per mahasiswa, gunakan heading detail
+        if ($this->email) {
+            return [
+                'No',
+                'Nama Mahasiswa',
+                'NIM',
+                'Perguruan Tinggi',
+                'Tanggal',
+                'Deskripsi',
+                'KPI',
+            ];
+        }
+
+        // Heading untuk export semua mahasiswa
         return [
             'No',
             'Nama Mahasiswa',
             'NIM',
             'Perguruan Tinggi',
             'Jumlah Hari',
-            // Tambahkan judul kolom lain sesuai kebutuhan
         ];
     }
 }
