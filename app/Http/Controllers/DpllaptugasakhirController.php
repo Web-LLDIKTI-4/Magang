@@ -94,7 +94,7 @@ class DpllaptugasakhirController extends Controller
         ], 200);  
     }
     public function export(){
-        return Excel::download(new LaptugasakhirExport, 'capaian_kpi.xlsx');
+        return Excel::download(new LaptugasakhirExport, 'laporan_magang.xlsx');
     }
 
 }

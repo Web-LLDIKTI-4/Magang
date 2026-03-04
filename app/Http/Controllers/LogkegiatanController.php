@@ -24,7 +24,7 @@ class LogkegiatanController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = Logkegiatan::where("email",Auth::user()->email)->get();
+            $data = Logkegiatan::where("email",Auth::user()->email)->orderBy('tanggal', 'desc')->get();
 
             return Datatables::of($data)
                 ->addIndexColumn()
@@ -64,26 +64,18 @@ class LogkegiatanController extends Controller
             'satuan.required' => 'Satuan harus di isi.',
         ]);
         
-        $validator->after(function($validator) use ($request) {
-            $cekdata = Logkegiatan::where("tanggal",$request->tanggal) //where("deskripsi",$request->deskripsi)
-                        ->where("email",Auth::user()->email)
-                        ->count(); // Menghitung jumlah baris yang ditemukan
-            
-            if ($cekdata > 0) {
-                $validator->errors()->add('tanggal', 'Kegiatan tanggal '.$request->tanggal.' sudah ada!');
-            }
-        });
+        // $validator->after(function($validator) use ($request) {
+        //     $cekdata = Logkegiatan::where("tanggal",$request->tanggal)
+        //         ->where("email",Auth::user()->email)
+        //         ->count();
+        
+        //     if ($cekdata >= 2) {
+        //     $validator->errors()->add('tanggal', 'Maksimal 2 kegiatan per tanggal. Tanggal '.$request->tanggal.' sudah mencapai batas!');
+        //     }
+        // });
         
         if ($validator->fails()) {
             return response()->json(['success'=>false,'message'=>'Data gagal disimpan!','errors' => $validator->errors()], 200);
-        }
-
-        // Cek apakah sudah mencapai batas maksimal 2 log per hari
-        $todayMax2Log = Logkegiatan::where("email", Auth::user()->email)
-                ->whereDate("created_at", now()->toDateString())
-                ->count();
-        if ($todayMax2Log >= 2) {
-            return response()->json(['success'=>false,'message'=>'Anda sudah mencapai maksimal 2 log harian per hari!' ], 200);
         }
 
         // Jika validasi berhasil, lanjutkan dengan menyimpan data ke dalam database

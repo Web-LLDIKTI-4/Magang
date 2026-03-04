@@ -63,6 +63,6 @@ class LaptugasakhirController extends Controller
 
     public function export()
     {
-        return Excel::download(new LaptugasakhirExport, 'capaian_kpi.xlsx');
+        return Excel::download(new LaptugasakhirExport, 'laporan_magang.xlsx');
     }
 }

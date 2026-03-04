@@ -10,11 +10,11 @@
         ['title' => 'KPI'],
         ['title' => 'Tahapan'],
         ['title' => 'Target KPI'],
-        ['title' => 'Sudah Terlaksana'],
+        ['title' => 'Status Capaian'],
         ['title' => 'Tautan'],
         ['title' => 'Permasalahan'],
         ['title' => 'Solusi'],
-        ['title' => 'Kendala'],
+        ['title' => 'Rencana Selanjutnya'],
         ['title' => 'Aksi'],
     ]"
     :columns="[

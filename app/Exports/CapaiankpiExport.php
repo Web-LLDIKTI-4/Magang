@@ -26,16 +26,16 @@ class CapaiankpiExport implements FromCollection, WithHeadings
             
             return [
                 'No' => $key + 1, 
-                'PJ Desa' => $pjdesa, 
-                'Desa' => $desa, 
+                'Posisi Magang' => $desa, 
+                'Ketua Kelompok' => $pjdesa, 
                 'KPI' => $kpi, 
                 'Tahapan' => $tahapan, 
                 'Target KPI' => $target_kpi,
-                'Status' => $item->status_capaian,
+                'Status Capaian' => $item->status_capaian,
                 'Tautan' => $item->tautan,
                 'Permasalahan' => $item->permasalahan,
                 'Solusi' => $item->solusi,
-                'Kendala' => $item->kendala,
+                'Rencana Selanjutnya' => $item->kendala,
                 // Tambahkan kolom lain sesuai kebutuhan
             ];
         });
@@ -51,16 +51,16 @@ class CapaiankpiExport implements FromCollection, WithHeadings
         // Tentukan judul kolom
         return [
             'No',
-            'PJ Desa',
-            'Desa',
+            'Posisi Magang',
+            'Ketua Kelompok',
             'KPI',
             'Tahapan',
             'Target KPI',
-            'Status',
+            'Status Capaian',
             'Tautan',
             'Permasalahan',
             'Solusi',
-            'Kendala',
+            'Rencana Selanjutnya',
             // Tambahkan judul kolom lain sesuai kebutuhan
         ];
     }

@@ -167,6 +167,6 @@ class LogkehadiranController extends Controller
     
     public function export(){
         $email = Auth::user()->email;
-        return Excel::download(new LogkehadiranExport($email), 'logkehadiran.xlsx');
+        return Excel::download(new LogkehadiranExport($email), 'log_kehadiran.xlsx');
     }
 }

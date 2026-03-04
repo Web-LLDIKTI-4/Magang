@@ -46,8 +46,22 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Mahasiswa::class,'email','email');
     }
+
     public function dpl()
     {
         return $this->belongsTo(Dpl::class,'email','email');
+    }
+
+    public function hasRole($role)
+    {
+        if ($role == 'dpl') {
+            return $this->dpl()->exists();
+        }
+
+        if ($role == 'mahasiswa') {
+            return $this->mahasiswa()->exists();
+        }
+
+        return false;
     }
 }

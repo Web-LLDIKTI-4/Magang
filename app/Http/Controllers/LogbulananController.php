@@ -100,7 +100,7 @@ class LogbulananController extends Controller
         return view('member.logbulanan.listdata');
     }
     public function listdataserver(Request $request){
-        $data = Logbulanan::where('email', Auth::user()->email)->get();
+        $data = Logbulanan::where('email', Auth::user()->email)->orderBy('tahun', 'desc')->orderBy('bulan', 'desc')->get();
         
         return Datatables::of($data)
             ->addIndexColumn()
