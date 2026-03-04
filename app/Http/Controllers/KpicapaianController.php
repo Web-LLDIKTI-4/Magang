@@ -46,7 +46,7 @@ class KpicapaianController extends Controller
                     } elseif ($row->status_capaian == 'N') {
                         return '<span class="badge bg-danger">Tidak Tercapai</span>';
                     } else {
-                        return '<span class="badge bg-secondary">Belum Diisi</span>';
+                        return '<span class="badge bg-secondary">-</span>';
                     }
                 })
                 ->addColumn('tautan', function ($row) {

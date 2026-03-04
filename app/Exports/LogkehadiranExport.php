@@ -7,9 +7,14 @@ use App\Models\Dplmentoring;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Events\AfterSheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Illuminate\Support\Facades\Auth;
 
-class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
+class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping, WithStyles, ShouldAutoSize, WithEvents
 {
     private $index = 0;
     private $email;
@@ -78,6 +83,43 @@ class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping
             $item->mahasiswa->sp->nm_lemb ?? '-',
             $item->waktu_masuk,
             $item->waktu_pulang,
+        ];
+    }
+
+    public function styles(Worksheet $sheet)
+    {
+        return [
+            1 => [
+                'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+                'alignment' => ['horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER],
+                'fill' => [
+                    'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                    'startColor' => ['rgb' => '4472C4'],
+                ],
+            ],
+        ];
+    }
+
+    public function registerEvents(): array
+    {
+        return [
+            AfterSheet::class => function(AfterSheet $event) {
+                $event->sheet->getDelegate()->getRowDimension(1)->setRowHeight(20);
+                
+                // Add borders to all cells
+                $highestRow = $event->sheet->getDelegate()->getHighestRow();
+                $highestColumn = $event->sheet->getDelegate()->getHighestColumn();
+                $range = 'A1:' . $highestColumn . $highestRow;
+                
+                $event->sheet->getDelegate()->getStyle($range)->applyFromArray([
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                            'color' => ['rgb' => '000000'],
+                        ],
+                    ],
+                ]);
+            },
         ];
     }
 }

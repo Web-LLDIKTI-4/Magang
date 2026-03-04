@@ -9,7 +9,7 @@ use DataTables;
 use App\Models\Logkegiatan;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Str;
-use App\Exports\LogharianmhsExport;
+use App\Exports\LogkegiatanExport;
 
 class AdmlogkegiatanController extends Controller
 {    
@@ -63,6 +63,6 @@ class AdmlogkegiatanController extends Controller
         }
     }
     public function export(){
-        return Excel::download(new LogharianmhsExport, 'logharian_mahasiswa.xlsx');
+        return Excel::download(new LogkegiatanExport, 'logharian_mahasiswa.xlsx');
     }
 }

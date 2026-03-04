@@ -45,6 +45,15 @@ class LapcapaiankpiController extends Controller
                 ->addColumn('nama_kpitarget', function($row) {
                     return isset($row->target->nama_kpitarget) ? $row->target->nama_kpitarget : null;
                 })
+                ->addColumn('status_capaian', function($row) {
+                    if ($row->status_capaian == 'Y') {
+                        return '<span class="badge bg-success">Tercapai</span>';
+                    } elseif ($row->status_capaian == 'N') {
+                        return '<span class="badge bg-danger">Tidak Tercapai</span>';
+                    } else {
+                        return '<span class="badge bg-secondary">-</span>';
+                    }
+                })
                 ->addColumn('tautan', function($row) {
                     return $row->tautan ? '<a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>' : null;
                 })
@@ -59,7 +68,7 @@ class LapcapaiankpiController extends Controller
                     </div>';
                     return $actionBtn;
                 })
-                ->rawColumns(['action', 'tautan'])
+                ->rawColumns(['action', 'tautan', 'status_capaian'])
                 ->make(true);
         }
         
