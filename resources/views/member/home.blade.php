@@ -31,7 +31,7 @@
                     Tambah Laporan Izin
                 </x-button>
 
-                <x-button class="btn-sm" style="background-color: black; color: white;" modal="modalku" :modalSrc="url('logkegiatan/tambah')" title="Tambah Log Harian Magang" :disabled="$kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti'])">
+                <x-button id="btnTambahLog" class="btn-sm" style="background-color: black; color: white;" modal="modalku" :modalSrc="url('logkegiatan/tambah')" title="Tambah Log Harian Magang" :disabled="$kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti'])">
                     <i class="ri-add-line me-3"></i> 
                     Tambah Log Harian Magang
                 </x-button>
@@ -190,6 +190,7 @@
     var waktuError = document.getElementById('waktu_error');
     var btnDatang = document.getElementById('btnSubmit_form-datang');
     var btnPulang = document.getElementById('btnSubmit_form-pulang');
+    var btnTambahLog = document.getElementById('btnTambahLog');
     
     // Exit early jika elemen tidak ada (misalnya untuk admin atau sudah izin)
     if (!btnDatang || !btnPulang || !lokasiStatus) {
@@ -201,6 +202,7 @@
     var radiusChecked = false;           // Status apakah sudah dicek radius
     var originalDatangDisabled = btnDatang.disabled;  // Status awal tombol datang
     var originalPulangDisabled = btnPulang.disabled;  // Status awal tombol pulang
+    var originalTambahLogDisabled = btnTambahLog ? btnTambahLog.disabled : false;  // Status awal tombol tambah log
     
     // Koordinat kantor (harus sama dengan LogkehadiranController)
     var officeLocations = [
@@ -209,11 +211,11 @@
             latitude: -6.8992448,
             longitude: 107.6377182
         }, 
-        {
-            nama: 'Rumah Saya',
-            latitude: -6.7645701,
-            longitude: 108.2730677
-        }
+        // {
+        //     nama: 'Rumah Saya',
+        //     latitude: -6.7645701,
+        //     longitude: 108.2730677
+        // }
     ];
     
     var RADIUS_MAX = 100; // Radius maksimal dalam meter
@@ -361,6 +363,12 @@
             btnPulang.disabled = true;
             btnDatang.title = errorMessage.replace(/<[^>]*>/g, ''); // Strip HTML untuk tooltip
             btnPulang.title = errorMessage.replace(/<[^>]*>/g, '');
+            
+            // Disable tombol tambah log jika ada
+            if (btnTambahLog) {
+                btnTambahLog.disabled = true;
+                btnTambahLog.title = errorMessage.replace(/<[^>]*>/g, '');
+            }
         } else {
             // Enable tombol sesuai status awal (logic izin/sakit/cuti & waktu absen)
             if (!originalDatangDisabled) {
@@ -370,6 +378,12 @@
             if (!originalPulangDisabled) {
                 btnPulang.disabled = false;
                 btnPulang.title = '';
+            }
+            
+            // Enable tombol tambah log jika ada dan sesuai status awal
+            if (btnTambahLog && !originalTambahLogDisabled) {
+                btnTambahLog.disabled = false;
+                btnTambahLog.title = '';
             }
         }
     }
@@ -512,6 +526,10 @@
         btnPulang.disabled = true;
         btnPulang.title = 'Sedang mengambil lokasi...';
     }
+    if (btnTambahLog && !originalTambahLogDisabled) {
+        btnTambahLog.disabled = true;
+        btnTambahLog.title = 'Sedang mengambil lokasi...';
+    }
     updateLocationStatus('loading', '<i class="ri-loader-line"></i> Mengambil lokasi...', false);
     
     // Cek dukungan geolocation
@@ -566,6 +584,9 @@
             
             btnDatang.disabled = true;
             btnPulang.disabled = true;
+            if (btnTambahLog) {
+                btnTambahLog.disabled = true;
+            }
             updateLocationStatus('error', '<i class="ri-error-warning-line"></i> ' + errorMsg, true);
         },
         // Options
