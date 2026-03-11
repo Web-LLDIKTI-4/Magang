@@ -6,12 +6,12 @@
 /> 
 
 <div class="card">
-    <div class="card-header">
+    {{-- <div class="card-header">
         <x-button class="btn-sm btn-primary" modal="modalku" :modalSrc="url('logkegiatan/tambah')" title="Tambah Log Harian Magang">
             <i class="ri-add-line me-3"></i> 
             Tambah Log Harian Magang
         </x-button>
-    </div>
+    </div> --}}
     <x-loading />
 </div>
 <x-script url="logkegiatan/listdata"/>

@@ -28,6 +28,7 @@ class ImportMahasiswa implements ToModel, WithStartRow
         }
         // Jika data belum ada, Anda membuat instance Mahasiswa baru
         return new Mahasiswa([
+            
             'nim'         => $row[0],
             'tahun_masuk' => $row[1],
             'nama'      => $row[2],

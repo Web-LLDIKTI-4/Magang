@@ -32,11 +32,11 @@ class LogkegiatanController extends Controller
                     return $row->kpi->nama_kpi ?? '-';
                 })
                 ->addColumn('deskripsi', function($row){
-                    return $row->deskripsi.'<br><a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>';
+                    return formatText($row->deskripsi).'<br><br> <a href="'.$row->tautan.'" target="_blank">'.$row->tautan.'</a>';
                 })
                 ->addColumn('action', function($row){
                     $actionBtn = actionButtons(
-                        editButton(url('logkegiatan/edit/'.$row->id_log), 'Edit Log Kegiatan'),
+                        editButton(url('logkegiatan/edit/'.$row->id_log), 'Edit Log Kegiatan Tanggal '.date('d-m-Y', strtotime($row->tanggal))),
                         deleteButton($row->id_log, 'logkegiatan/destroy', 'dataTable', 'id_log')
                     );
                     return $actionBtn;
@@ -51,14 +51,26 @@ class LogkegiatanController extends Controller
     }
     public function insert(Request $request)
     {
+        // Validasi apakah hari ini sudah ada log
+        $todayLog = Logkegiatan::where('email', Auth::user()->email)
+            ->whereDate('tanggal', now()->toDateString())
+            ->exists();
+        
+        if ($todayLog) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda sudah mengisi log harian untuk hari ini!'
+            ], 200);
+        }
+
         $validator = Validator::make($request->all(), [
             'deskripsi' => 'required',
-            'tanggal' => 'required',
+            // 'tanggal' => 'required',
             'volume' => 'required|numeric', // Validasi numerik
             'satuan' => 'required',
         ], [
             'deskripsi.required' => 'Deskripsi harus di isi.',
-            'tanggal.required' => 'Tanggal harus di isi.',
+            // 'tanggal.required' => 'Tanggal harus di isi.',
             'volume.required' => 'Volume harus di isi.',
             'volume.numeric' => 'Volume harus berupa angka.',
             'satuan.required' => 'Satuan harus di isi.',
@@ -81,7 +93,7 @@ class LogkegiatanController extends Controller
         // Jika validasi berhasil, lanjutkan dengan menyimpan data ke dalam database
         $data =[
             'email'=>Auth::user()->email,
-            'tanggal'=>$request->tanggal,
+            'tanggal'=>date('Y-m-d'), // Gunakan tanggal saat ini
             'deskripsi'=>$request->deskripsi,
             'volume'=>$request->volume,
             'satuan'=>$request->satuan,
@@ -105,12 +117,12 @@ class LogkegiatanController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'deskripsi' => 'required',
-            'tanggal' => 'required',
+            // 'tanggal' => 'required',
             'volume' => 'required|numeric', // Validasi numerik
             'satuan' => 'required',
         ], [
             'deskripsi.required' => 'Deskripsi harus di isi.',
-            'tanggal.required' => 'Tanggal harus di isi.',
+            // 'tanggal.required' => 'Tanggal harus di isi.',
             'volume.required' => 'Volume harus di isi.',
             'volume.numeric' => 'Volume harus berupa angka.',
             'satuan.required' => 'Satuan harus di isi.',
@@ -118,7 +130,7 @@ class LogkegiatanController extends Controller
         
         $validator->after(function($validator) use ($request) {
             $cekdata = Logkegiatan::where("deskripsi",$request->deskripsi)
-                        ->where("tanggal",$request->tanggal)
+                        // ->where("tanggal",$request->tanggal)
                         ->where("email",Auth::user()->email)
                         ->where("id_log", "!=", $request->id_log)
                         ->exists(); // Menggunakan exists() untuk mengecek keberadaan data

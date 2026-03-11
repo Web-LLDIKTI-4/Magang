@@ -60,33 +60,49 @@ class LogkehadiranController extends Controller
         $data = Kehadiran::where("email",Auth::user()->email)->where("tanggal",date("Y-m-d"))->first();
         return view('member.kehadiran.tambah',compact('data'));
     }
+    
     public function insert(Request $request)
     {
         $mode = $request->mode;
         $validator = Validator::make($request->all(), [
-            //tidak ada
+            'latitude' => 'required|numeric',
+            'longitude' => 'required|numeric',
         ], [
-            //tidak ada
+            'latitude.required' => 'Koordinat lokasi tidak ditemukan',
+            'longitude.required' => 'Koordinat lokasi tidak ditemukan',
         ]);
+        
         $validator->after(function($validator) use ($request) {
+            // Validasi tanggal sudah terisi
             $cekdata = Kehadiran::where("email",Auth::user()->email)
                         ->where("tanggal",date("Y-m-d"))
                         ->where("status_kehadiran","!=","hadir")
                         ->exists();
             if ($cekdata) {
-                $validator->errors()->add('tanggal', 'Data pada tanggal tersebut terisi!');
+                $validator->errors()->add('error', 'Data pada tanggal tersebut terisi!');
+            }
+            
+            // Validasi koordinat dalam radius
+            if ($request->latitude && $request->longitude) {
+                $userLat = $request->latitude;
+                $userLng = $request->longitude;
+                
+                if (!$this->isWithinOfficeRadius($userLat, $userLng)) {
+                    $validator->errors()->add('error', 'Anda berada di luar radius kantor (maksimal 100 meter)');
+                }
             }
         });
 
         if ($validator->fails()) {
-            return response()->json(['success'=>false,'message'=>'Data gagal disimpan!','errors' => $validator->errors()], 200);
+            // Ambil pesan error pertama dan kembalikan sebagai session error
+            $errorMessage = $validator->errors()->first();
+            return redirect()->back()->with('error', $errorMessage);
         }
         $cekdata = Kehadiran::where("email", Auth::user()->email)
                             ->where("tanggal", date("Y-m-d"))
                             ->first();
                             
         if($cekdata) {
-            
             //update
             if($mode === "datang") {
                 $data = [
@@ -95,6 +111,7 @@ class LogkehadiranController extends Controller
                     'waktu_masuk' => date("Y-m-d H:i:s"),
                     'status_kehadiran'=> 'hadir',
                 ];
+                $message = 'Anda berhasil absen masuk pada pukul ' . date("H:i") . ' WIB.';
             } else {
                 $data = [
                     'tanggal' => date("Y-m-d"),
@@ -102,10 +119,10 @@ class LogkehadiranController extends Controller
                     'waktu_pulang' => date("Y-m-d H:i:s"),
                     'status_kehadiran'=> 'hadir',
                 ];
+                $message = 'Anda berhasil absen pulang pada pukul ' . date("H:i") . ' WIB.';
             }
             
             $cekdata->update($data);
-            $message = 'Data kehadiran berhasil diperbarui.';
         } else {
             //insert
             if($mode === "datang") {
@@ -115,6 +132,7 @@ class LogkehadiranController extends Controller
                     'waktu_masuk' => date("Y-m-d H:i:s"),
                     'status_kehadiran'=> 'hadir',
                 ];
+                $message = 'Anda berhasil absen masuk pada pukul ' . date("H:i") . ' WIB.';
             } else {
                 $data = [
                     'tanggal' => date("Y-m-d"),
@@ -122,13 +140,13 @@ class LogkehadiranController extends Controller
                     'waktu_pulang' => date("Y-m-d H:i:s"),
                     'status_kehadiran'=> 'hadir',
                 ];
+                $message = 'Anda berhasil absen pulang pada pukul ' . date("H:i") . ' WIB.';
             }
 
             Kehadiran::create($data);
-            $message = 'Data kehadiran berhasil ditambahkan.';
         }
 
-        return response()->json(['success'=>true,'message' => $message]);
+        return redirect()->back()->with('success', $message);
     }
     public function tambahizin(){
         $status_kehadiran=array("izin","sakit","cuti");
@@ -168,5 +186,76 @@ class LogkehadiranController extends Controller
     public function export(){
         $email = Auth::user()->email;
         return Excel::download(new LogkehadiranExport($email), 'log_kehadiran.xlsx');
+    }
+
+    /**
+     * Koordinat kantor (dapat ditambahkan lebih banyak lokasi)
+     * Format: ['latitude' => lat, 'longitude' => lng, 'nama' => 'Nama Kantor']
+     */
+    private function getOfficeLocations()
+    {
+        return [
+            [
+                'name' => 'LLDIKTI Wilayah IV',
+                'latitude' => -6.8992448,
+                'longitude' => 107.6377182,
+            ],
+            [
+                'name' => 'Rumah Saya',
+                'latitude' => -6.7645701,
+                'longitude' => 108.2730677,
+            ]
+        ];
+    }
+
+    /**
+     * Cek apakah koordinat user berada dalam radius kantor (100 meter)
+     */
+    private function isWithinOfficeRadius($userLat, $userLng, $radiusInMeters = 100)
+    {
+        $offices = $this->getOfficeLocations();
+        
+        foreach ($offices as $office) {
+            $distance = $this->calculateDistance(
+                $userLat, 
+                $userLng, 
+                $office['latitude'], 
+                $office['longitude']
+            );
+            
+            // Jika dalam radius salah satu kantor, return true
+            if ($distance <= $radiusInMeters) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+
+    /**
+     * Hitung jarak antara dua koordinat menggunakan formula Haversine
+     * Return dalam meter
+     */
+    private function calculateDistance($lat1, $lng1, $lat2, $lng2)
+    {
+        $earthRadius = 6371000; // Radius bumi dalam meter
+        
+        $latFrom = deg2rad($lat1);
+        $lngFrom = deg2rad($lng1);
+        $latTo = deg2rad($lat2);
+        $lngTo = deg2rad($lng2);
+        
+        $latDelta = $latTo - $latFrom;
+        $lngDelta = $lngTo - $lngFrom;
+        
+        $a = sin($latDelta / 2) * sin($latDelta / 2) +
+             cos($latFrom) * cos($latTo) *
+             sin($lngDelta / 2) * sin($lngDelta / 2);
+        
+        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+        
+        $distance = $earthRadius * $c;
+        
+        return $distance; // Return dalam meter
     }
 }

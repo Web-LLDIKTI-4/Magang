@@ -11,6 +11,7 @@ use App\Models\Logkegiatan;
 use App\Models\Mahasiswa;
 use App\Models\Saran;
 use App\Models\User;
+use App\Models\Kehadiran;
 use DB;
 use Illuminate\Support\Facades\Auth;
 
@@ -44,6 +45,11 @@ class HomeController extends Controller
                 ->groupBy('tanggal')
                 ->get()
                 ->count();
+
+            $kehadiran = Kehadiran::where('email', Auth::user()->email)
+                                    ->where('tanggal', date('Y-m-d'))
+                                    ->first();
+
             $data = [
                 'jumlahmahasiswa' => $jumlahmahasiswa,
                 'jumlahdpl' => $jumlahdpl,
@@ -51,8 +57,9 @@ class HomeController extends Controller
                 'jumlahlogkegiatan' => $jumlahlogkegiatan,
                 'jumlahpt' => $jumlahpt,
                 'jumlahcapaiankpi' => $jumlahcapaiankpi,
+                'kehadiran' => $kehadiran,
             ];
-
+            
             return view('member.home', $data);
         } elseif (Auth::user()->role == 'pt') {
             $jumlahmahasiswa = Mahasiswa::where('kodept', Auth::user()->email)->get()->count();
@@ -145,6 +152,7 @@ class HomeController extends Controller
                     ->count('id_mahasiswa');
 
             }
+
             $data = [
                 'jumlahmahasiswa' => $jumlahmahasiswa,
                 'jumlahdpl' => $jumlahdpl,

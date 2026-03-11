@@ -5,8 +5,9 @@ use Carbon\Carbon;
 class Mahasiswa extends Model
 {
     protected $table = 'mahasiswa';
-    protected $guarded = [];
     protected $primaryKey = 'id_mahasiswa';
+    public $incrementing = true; // Tambahkan ini
+    protected $guarded = [];
     //protected $with = ['user','sp','dplmentoring','logkegiatan','logbulanan','lokasi'];
 
     public function user()

@@ -164,3 +164,34 @@ if (! function_exists('responseWarning')) {
         ], $code);
     }
 }
+
+/*
+|--------------------------------------------------------------------------
+| Text Formatting Helpers
+|--------------------------------------------------------------------------
+| Helper functions untuk formatting text
+*/
+
+if (! function_exists('formatText')) {
+    /**
+     * Format text with nl2br and htmlspecialchars
+     *
+     * @param  string|null  $text  Text to format
+     * @param  bool  $escapeHtml  Whether to escape HTML (default: true)
+     * @return string
+     */
+    function formatText($text, $escapeHtml = true)
+    {
+        if (empty($text)) {
+            return '';
+        }
+
+        // Escape HTML jika diperlukan
+        if ($escapeHtml) {
+            $text = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        }
+
+        // Convert newlines to <br> tags
+        return nl2br($text);
+    }
+}

@@ -119,6 +119,15 @@ $(function(){
                     }
                     toastr.success(msg);
                     $('#modalku').modal('hide');
+                    
+                    // Refresh halaman untuk form tertentu
+                    if (action.includes('logkehadiran/insertizin') || 
+                        action.includes('logkegiatan/insert') || 
+                        action.includes('logkegiatan/update')) {
+                        setTimeout(function() {
+                            location.reload();
+                        }, 500);
+                    }
                 } else {
                     toastr.warning(msg || 'Terjadi kesalahan');
                     if (ret.hasOwnProperty('errors')) {

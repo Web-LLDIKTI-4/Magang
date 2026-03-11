@@ -1,11 +1,11 @@
 <form id="form-tambah" class="ajax-form" method="post" action="{{ url('logkegiatan/insert') }}">
     @csrf
     @method('PUT')
-    <div class="form-group form-floating form-floating-outline mb-6">
+    {{-- <div class="form-group form-floating form-floating-outline mb-6">
         <input type="date" name="tanggal" class="form-control form-control-sm">
         <label>Tanggal</label>
         <span id="tanggal_error" class="text-danger"></span>
-    </div>
+    </div> --}}
     <div class="alert alert-solid-info d-flex align-items-center">
         <span class="alert-icon rounded">
             <i class="ri-error-warning-line ri-22px"></i>
@@ -14,7 +14,7 @@
             tidak diisikan gambar/dokumentasi kegiatan, hanya narasi atas kegiatan yang telah dilakukan
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
-        <textarea name="deskripsi" class="form-control form-control-sm summernote"></textarea>
+        <textarea name="deskripsi" class="form-control form-control-sm deskripsi" rows="10" style="height: auto; min-height: 200px;"></textarea>
         <label>Deskripsi</label>
         <p id="wordCount">Jumlah kata: 0</p>
         <span id="deskripsi_error" class="text-danger"></span>
@@ -57,33 +57,10 @@
         
 <script>
     $(function(){
-
-    $('.summernote').summernote({
-        toolbar: [
-            ['style', ['bold', 'italic', 'underline', 'clear']],
-            ['font', ['strikethrough', 'superscript', 'subscript']],
-            ['para', ['ul', 'ol', 'paragraph']],
-            ['height', ['height']],
-            ['misc', ['undo', 'redo']],
-            // Anda tidak perlu menyertakan 'insert' di sini
-        ],
-        callbacks: {
-            onKeyup: function() {
-                var text = $(this).summernote('code');
-                var wordCount = text.replace(/(<([^>]+)>)/ig,"").trim().split(/\s+/).length;
-                $('#wordCount').text("Jumlah kata: " + wordCount);
-            },
-            onPaste: function (e) {
-                var bufferText = ((e.originalEvent || e).clipboardData || window.clipboardData).getData('text/html');
-                e.preventDefault();
-                var div = $('<div></div>');
-                div.html(bufferText);
-                div.find('*').removeAttr('style');
-                setTimeout(function () {
-                    document.execCommand('insertHtml', false, div.html());
-                }, 10);
-            }
-        }
+        $('.deskripsi').on('input', function() {
+            var text = $(this).val().trim();
+            var wordCount = text ? text.split(/\s+/).length : 0;
+            $('#wordCount').text("Jumlah kata: " + wordCount);
+        });
     });
-});
 </script>

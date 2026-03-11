@@ -16,7 +16,7 @@
         <label>Status Izin</label>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
-        <textarea name="keterangan" class="form-control"></textarea>
+        <textarea name="keterangan" class="form-control" rows="10" style="height: auto; min-height: 200px;"></textarea>
         <label>Keterangan</label>
     </div>
     <hr>

@@ -40,7 +40,7 @@
                             <small>{{$jumlahlaporandpl}} : {{$persenjumlahlaporandpl}} %</small>
                         @else
                             @php
-                                if($jumlahlaporandpl > 0){
+                                if($jumlahlaporandpl > 0 && $jumlahdpl > 0){
                                     $persenjumlahlaporandpl = round(($jumlahlaporandpl/($jumlahdpl*4))*100,1);
                                 }else{
                                     $persenjumlahlaporandpl = 0;
@@ -143,7 +143,7 @@
                             </div>
                             <div class="ms-3">
                                 @php
-                                    if($jumlahlogbulanan == 0){
+                                    if($jumlahlogbulanan == 0 || $jumlahmahasiswa == 0){
                                         $persenjumlahlogbulanan = 0;
                                     }else{
                                         $persenjumlahlogbulanan = round(($jumlahlogbulanan/($jumlahmahasiswa*1))*100,1);
@@ -163,7 +163,11 @@
                                 <div class="ms-3 d-flex flex-column">
                                     <h6 class="mb-1">Log Harian Mahasiswa</h6>
                                     @php
-                                        $persenjumlahlogkegiatan = round(($jumlahlogkegiatan/($jumlahmahasiswa*30))*100,1);
+                                        if($jumlahmahasiswa > 0){
+                                            $persenjumlahlogkegiatan = round(($jumlahlogkegiatan/($jumlahmahasiswa*30))*100,1);
+                                        }else{
+                                            $persenjumlahlogkegiatan = 0;
+                                        }
                                     @endphp
                                     <small>{{$jumlahlogkegiatan}} : {{$persenjumlahlogkegiatan}}%</small>
                                 </div>  
