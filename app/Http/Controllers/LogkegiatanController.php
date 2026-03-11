@@ -65,12 +65,14 @@ class LogkegiatanController extends Controller
 
         $validator = Validator::make($request->all(), [
             'deskripsi' => 'required',
-            // 'tanggal' => 'required',
+            'tanggal' => 'required|date|before_or_equal:today',
             'volume' => 'required|numeric', // Validasi numerik
             'satuan' => 'required',
         ], [
             'deskripsi.required' => 'Deskripsi harus di isi.',
-            // 'tanggal.required' => 'Tanggal harus di isi.',
+            'tanggal.required' => 'Tanggal harus di isi.',
+            'tanggal.date' => 'Tanggal harus berupa format tanggal yang valid.',
+            'tanggal.before_or_equal' => 'Tanggal tidak boleh lebih dari hari ini!',
             'volume.required' => 'Volume harus di isi.',
             'volume.numeric' => 'Volume harus berupa angka.',
             'satuan.required' => 'Satuan harus di isi.',
@@ -93,7 +95,7 @@ class LogkegiatanController extends Controller
         // Jika validasi berhasil, lanjutkan dengan menyimpan data ke dalam database
         $data =[
             'email'=>Auth::user()->email,
-            'tanggal'=>date('Y-m-d'), // Gunakan tanggal saat ini
+            'tanggal'=>$request->tanggal,
             'deskripsi'=>$request->deskripsi,
             'volume'=>$request->volume,
             'satuan'=>$request->satuan,
@@ -117,12 +119,14 @@ class LogkegiatanController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'deskripsi' => 'required',
-            // 'tanggal' => 'required',
+            'tanggal' => 'required|date|before_or_equal:today',
             'volume' => 'required|numeric', // Validasi numerik
             'satuan' => 'required',
         ], [
             'deskripsi.required' => 'Deskripsi harus di isi.',
-            // 'tanggal.required' => 'Tanggal harus di isi.',
+            'tanggal.required' => 'Tanggal harus di isi.',
+            'tanggal.date' => 'Tanggal harus berupa format tanggal yang valid.',
+            'tanggal.before_or_equal' => 'Tanggal tidak boleh lebih dari hari ini!',
             'volume.required' => 'Volume harus di isi.',
             'volume.numeric' => 'Volume harus berupa angka.',
             'satuan.required' => 'Satuan harus di isi.',

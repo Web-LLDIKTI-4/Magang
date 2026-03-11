@@ -2,11 +2,11 @@
     @csrf
     @method('PUT')
     <input type="hidden" name="id_log" value="{{ $data->id_log }}">
-    {{-- <div class="form-group form-floating form-floating-outline mb-6">
+    <div class="form-group form-floating form-floating-outline mb-6">
         <input type="date" name="tanggal" class="form-control form-control-sm" value="{{ $data->tanggal }}">
         <label>Tanggal</label>
         <span id="tanggal_error" class="text-danger"></span>
-    </div> --}}
+    </div>
     <div class="form-group form-floating form-floating-outline mb-6">
         <textarea name="deskripsi" class="form-control form-control-sm deskripsi" rows="10" style="height: auto; min-height: 200px;">{{ $data->deskripsi }}</textarea>
         <p id="wordCount">Jumlah kata: 0</p>
