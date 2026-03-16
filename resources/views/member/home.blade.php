@@ -94,6 +94,10 @@
             @if(!($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional'])))
             <!-- Map dan Info Lokasi -->
             <div class="mt-4">
+                <div id="sistem_magang_info" class="alert alert-info text-center mb-3" style="display:none;">
+                    <i class="ri-information-line me-2"></i>
+                    <span id="sistem_kerja_text"></span>
+                </div>
                 <div id="distance_info" class="alert alert-info text-center" style="display:none;">
                     <div class="d-flex flex-column">
                         <small><i class="ri-map-pin-line"></i> <strong id="nearest_office_name"></strong></small>
@@ -203,6 +207,8 @@
     var originalDatangDisabled = btnDatang.disabled;  // Status awal tombol datang
     var originalPulangDisabled = btnPulang.disabled;  // Status awal tombol pulang
     var originalTambahLogDisabled = btnTambahLog ? btnTambahLog.disabled : false;  // Status awal tombol tambah log
+
+    var isExemptFromLocationCheck = '{{ Auth::user()->sistem_magang !== 'BDK' }}'; // Mahasiswa wajib cek lokasi, selainnya tidak
     
     // Koordinat kantor (harus sama dengan LogkehadiranController)
     var officeLocations = [
@@ -313,6 +319,9 @@
      * @returns {boolean} true jika dalam radius atau belum dicek
      */
     function isLocationValid() {
+        if (isExemptFromLocationCheck) {
+            return true; // Belum dicek, anggap tidak valid
+        }
         if (!radiusChecked) {
             return false; // Belum dicek, anggap tidak valid
         }
@@ -393,9 +402,36 @@
      */
     function updateMapAndDistance(userLat, userLng) {
         var mapFrame = document.getElementById('map');
+        var sistemMagangInfo = document.getElementById('sistem_magang_info');
         var distanceInfo = document.getElementById('distance_info');
         
         if (!mapFrame) {
+            return;
+        }
+
+        // Jika user dikecualikan dari validasi LOKASI (HANYA user ID 12), langsung tampilkan peta tanpa validasi jarak
+        if (isExemptFromLocationCheck) {
+            radiusChecked = true;
+            isWithinRadius = true;
+            
+            if (distanceInfo) {
+                @if (Auth::user()->sistem_kerja == 'BDH')
+                    sistemMagangInfo.innerHTML = '<i class="ri-home-2-line me-2"></i> Anda bekerja dari rumah (BDH)';
+                @else (Auth::user()->sistem_kerja == 'BDS')
+                    sistemMagangInfo.innerHTML = '<i class="ri-global-line me-2"></i> Anda bekerja dari mana saja (BDS)';
+                @endif
+                sistemMagangInfo.style.display = 'block';
+                sistemMagangInfo.classList.remove('alert-danger', 'alert-success');
+                sistemMagangInfo.classList.add('alert-info');
+                distanceInfo.innerHTML = '<div class="d-flex flex-column"><small><i class="ri-information-line"></i> Anda dikecualikan dari validasi lokasi</small></div>';
+                distanceInfo.style.display = 'block';
+                distanceInfo.classList.remove('alert-danger', 'alert-success');
+                distanceInfo.classList.add('alert-info');
+            }
+            
+            var mapUrl = 'https://maps.google.com/maps?q=' + userLat + ',' + userLng + '&z=16&output=embed';
+            mapFrame.src = mapUrl;
+            mapFrame.style.display = 'block';
             return;
         }
         

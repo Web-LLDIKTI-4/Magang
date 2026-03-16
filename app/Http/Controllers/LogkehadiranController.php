@@ -83,9 +83,17 @@ class LogkehadiranController extends Controller
             if ($cekdata) {
                 $validator->errors()->add('error', 'Data pada tanggal tersebut terisi!');
             }
+
+            // Validasi jarak
+            $user = Auth::user();
+            $isExemptFromLocationCheck = false; // Mahasiswa wajib cek lokasi, selainnya tidak
+
+            if ($user->sistem_magang !== 'BDK') {
+                $isExemptFromLocationCheck = true; // User selain mahasiswa BDK dikecualikan dari validasi lokasi
+            }
             
             // Validasi koordinat dalam radius
-            if ($request->latitude && $request->longitude) {
+            if ($request->latitude && $request->longitude && !$isExemptFromLocationCheck) {
                 $userLat = $request->latitude;
                 $userLng = $request->longitude;
                 
