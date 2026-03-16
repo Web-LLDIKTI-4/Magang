@@ -151,11 +151,14 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email',
             'password' => 'required', // Validasi numerik
+            'sistem_magang' => 'required|in:BDH,BDK,BDS',
         ], [
             'name.required' => 'Nama harus di isi.',
             'email.required' => 'Email harus di isi.',
             'email.email' => 'Email harus tidak valid.',
             'password.required' => 'Password harus di isi.',
+            'sistem_magang.required' => 'Sistem Magang harus di isi.',
+            'sistem_magang.in' => 'Sistem Magang harus salah satu dari BDH, BDK, atau BDS.',
         ]);
 
         $validator->after(function ($validator) use ($request) {
@@ -179,6 +182,7 @@ class UserController extends Controller
             'email' => $request->email,
             'role' => $request->role,
             'password' => Hash::make($request->password),
+            'sistem_magang' => $request->sistem_magang,
         ];
         User::insert($data);
 
@@ -199,10 +203,13 @@ class UserController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'email' => 'required|email',
+            'sistem_magang' => 'required|in:BDH,BDK,BDS',
         ], [
             'name.required' => 'Nama harus di isi.',
             'email.required' => 'Email harus di isi.',
             'email.email' => 'Email harus tidak valid.',
+            'sistem_magang.required' => 'Sistem Magang harus di isi.',
+            'sistem_magang.in' => 'Sistem Magang harus salah satu dari BDH, BDK, atau BDS.',
         ]);
 
         $validator->after(function ($validator) use ($request) {
@@ -223,6 +230,7 @@ class UserController extends Controller
         $data = [
             'name' => $request->name,
             'role' => $request->role,
+            'sistem_magang' => $request->sistem_magang,
         ];
         if ($request->akses != 'null' && $request->role == 'mahasiswa') {
             if ($request->akses == 'hapuspjdesa') {

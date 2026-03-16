@@ -41,6 +41,8 @@ class LogkehadiranController extends Controller
                         return '<span class="badge bg-info">Izin</span>';
                     } elseif($row->status_kehadiran == 'cuti'){
                         return '<span class="badge bg-danger">Tidak Hadir</span>';
+                    } elseif($row->status_kehadiran == 'libur nasional'){
+                        return '<span class="badge bg-danger">Libur Nasional</span>';
                     } else {
                         return '<span class="badge bg-secondary">-</span>';
                     }
@@ -149,7 +151,7 @@ class LogkehadiranController extends Controller
         return redirect()->back()->with('success', $message);
     }
     public function tambahizin(){
-        $status_kehadiran=array("izin","sakit","cuti");
+        $status_kehadiran=array("izin","sakit","cuti", "libur nasional");
         $data = [
             'status_kehadiran'=>$status_kehadiran
         ];

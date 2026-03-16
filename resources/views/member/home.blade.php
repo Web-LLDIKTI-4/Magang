@@ -26,12 +26,12 @@
         <div class="card-body">
             {{-- <x-button class="btn btn-sm btn-info modalButton" href="#modalku" data-bs-toggle="modal" data-src="{{ url('logkehadiran/tambahizin') }}" title="Laporan Izin"><i class="ri-calendar-todo-line pe-1"></i> Laporan Izin</x-button> --}}
             <div class="d-flex flex-column flex-md-row gap-3">
-                <x-button class="btn-sm btn-info" modal="modalku" :modalSrc="url('logkehadiran/tambahizin')" title="Tambah Laporan Izin" :disabled="$kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti']) || $kehadiran && $kehadiran->waktu_masuk">
+                <x-button class="btn-sm btn-info" modal="modalku" :modalSrc="url('logkehadiran/tambahizin')" title="Tambah Laporan Izin" :disabled="$kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional']) || $kehadiran && $kehadiran->waktu_masuk">
                     <i class="ri-add-line me-3"></i> 
                     Tambah Laporan Izin
                 </x-button>
 
-                <x-button id="btnTambahLog" class="btn-sm" style="background-color: black; color: white;" modal="modalku" :modalSrc="url('logkegiatan/tambah')" title="Tambah Log Harian Magang" :disabled="$kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti'])">
+                <x-button id="btnTambahLog" class="btn-sm" style="background-color: black; color: white;" modal="modalku" :modalSrc="url('logkegiatan/tambah')" title="Tambah Log Harian Magang" :disabled="$kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional'])">
                     <i class="ri-add-line me-3"></i> 
                     Tambah Log Harian Magang
                 </x-button>
@@ -40,16 +40,6 @@
             <div class="divider">
                 <div class="divider-text"><h4><i class="ri-calendar-todo-line"></i> {{ date("Y-m-d") }}</h4></div>
             </div>
-            
-            @if($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti']))
-                <div class="alert alert-info d-flex align-items-center mb-3" role="alert">
-                    <i class="ri-information-line me-2"></i>
-                    <div>Anda sudah mengajukan <strong>{{ ucfirst($kehadiran->status_kehadiran) }}</strong> untuk hari ini.</div>
-                </div>
-            @else
-                <span id="lokasi_status" class="text-info d-flex justify-content-center mb-2"><i class="ri-loader-4-line spin-icon"></i> Mengambil lokasi...</span>
-                <span id="waktu_error" class="text-danger d-flex justify-content-center mb-2"></span>
-            @endif
 
             <div class="d-flex justify-content-center">
                 <div class="row">
@@ -62,7 +52,7 @@
                             <input type="hidden" name="longitude" id="longitude-datang">
                             @php
                                 // Logika: disabled jika izin/sakit/cuti atau waktu_masuk sudah ada
-                                $disableDatang = ($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti'])) || 
+                                $disableDatang = ($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional'])) || 
                                                  ($kehadiran && $kehadiran->waktu_masuk);
                             @endphp
                             <button type="submit" id="btnSubmit_form-datang" @if($disableDatang) disabled @endif class="btn btn-sm btn-primary">
@@ -79,7 +69,7 @@
                             <input type="hidden" name="longitude" id="longitude-pulang">
                             @php
                                 // Logika: disabled jika izin/sakit/cuti, atau belum absen masuk, atau sudah absen pulang
-                                $disablePulang = ($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti'])) || 
+                                $disablePulang = ($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional'])) || 
                                                  (!$kehadiran || !$kehadiran->waktu_masuk) || 
                                                  ($kehadiran && $kehadiran->waktu_pulang);
                             @endphp
@@ -90,8 +80,18 @@
                     </div>
                 </div>
             </div>
+
+            @if($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional']))
+                <div class="alert alert-info d-flex align-items-center mt-3" role="alert">
+                    <i class="ri-information-line me-2"></i>
+                    <div>Anda sudah mengajukan <strong>{{ ucfirst($kehadiran->status_kehadiran) }}</strong> untuk hari ini.</div>
+                </div>
+            @else
+                <span id="lokasi_status" class="text-info d-flex justify-content-center mt-2"><i class="ri-loader-4-line spin-icon"></i> Mengambil lokasi...</span>
+                <span id="waktu_error" class="text-danger d-flex justify-content-center mt-2"></span>
+            @endif
             
-            @if(!($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti'])))
+            @if(!($kehadiran && in_array($kehadiran->status_kehadiran, ['izin', 'sakit', 'cuti', 'libur nasional'])))
             <!-- Map dan Info Lokasi -->
             <div class="mt-4">
                 <div id="distance_info" class="alert alert-info text-center" style="display:none;">

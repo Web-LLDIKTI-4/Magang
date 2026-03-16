@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'sistem_magang',
     ];
     protected $with = ['mahasiswa','dpl'];
     /**

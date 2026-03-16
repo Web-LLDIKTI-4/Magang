@@ -53,6 +53,8 @@ class AdmlogkehadiranController extends Controller
                         return '<span class="badge bg-info">Izin</span>';
                     } elseif ($row->status_kehadiran == 'cuti') {
                         return '<span class="badge bg-danger">Tidak Hadir</span>';
+                    } elseif($row->status_kehadiran == 'libur nasional'){
+                        return '<span class="badge bg-danger">Libur Nasional</span>';
                     } else {
                         return '<span class="badge bg-secondary">-</span>';
                     }

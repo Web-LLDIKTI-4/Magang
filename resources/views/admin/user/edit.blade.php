@@ -12,11 +12,7 @@
             <label>Email</label>
         </div>
     </div>
-    <div class="row">   
-        <div class="form-group col form-floating form-floating-outline mb-6">
-            <input type="text" name="password" class="form-control form-control-sm">
-            <label>Password</label>
-        </div>
+    <div class="row">
         <div class="form-group col form-floating form-floating-outline mb-6">
             <select id="role" class="form-control form-control-sm" disabled>
                 @foreach($role as $val)
@@ -30,6 +26,20 @@
             <label>Role</label>
             <input type="hidden" name="role" value="{{$data->role}}"/>
         </div>
+        <div class="form-group col form-floating form-floating-outline mb-6">
+            <select id="sistem_magang" name="sistem_magang" class="form-control form-control-sm">
+                <option value="" selected>-- Pilih --</option>
+                <option value="BDH" @if($data->sistem_magang == 'BDH') selected @endif>Bekerja Dari Rumah</option>
+                <option value="BDK" @if($data->sistem_magang == 'BDK') selected @endif>Bekerja Dari Kantor</option>
+                <option value="BDS" @if($data->sistem_magang == 'BDS') selected @endif>Bekerja Dari Mana Saja</option>
+            </select>
+            <label>Sistem Magang</label>
+        </div>
+    </div>
+
+    <div class="form-group col form-floating form-floating-outline mb-6">
+        <input type="text" name="password" class="form-control form-control-sm">
+        <label>Password</label>
     </div>
 
     @if ($data->role == 'mahasiswa')
