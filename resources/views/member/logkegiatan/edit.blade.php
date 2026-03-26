@@ -8,7 +8,7 @@
         <span id="tanggal_error" class="text-danger"></span>
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
-        <textarea name="deskripsi" class="form-control form-control-sm deskripsi" rows="10" style="height: auto; min-height: 200px;">{{ $data->deskripsi }}</textarea>
+        <textarea name="deskripsi" class="form-control form-control-sm deskripsi" rows="10" style="height: auto; min-height: 200px;">{{ formatTextForm($data->deskripsi) }}</textarea>
         <p id="wordCount">Jumlah kata: 0</p>
         <label>Deskripsi</label>
         <span id="deskripsi_error" class="text-danger"></span>

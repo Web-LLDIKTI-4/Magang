@@ -12,7 +12,7 @@
         minimal 200 kata (angka dan tanda baca tidak di hitung kata).
     </div>
     <div class="form-group form-floating form-floating-outline mb-6">
-        <textarea class="form-control summernote" name="deskripsi">
+        <textarea class="form-control deskripsi" name="deskripsi" rows="10" style="height: auto; min-height: 200px;">
             @if($isi)
                 {{ $isi->deskripsi }}
             @endif
@@ -37,37 +37,20 @@
 </form>
         
 <script>
-$(function(){
-    $('.summernote').summernote({
-        toolbar: [
-            ['style', ['bold', 'italic', 'underline', 'clear']],
-            ['font', ['strikethrough', 'superscript', 'subscript']],
-            ['para', ['ul', 'ol', 'paragraph']],
-            ['height', ['height']],
-            ['misc', ['undo', 'redo']],
-            // Anda tidak perlu menyertakan 'insert' di sini
-        ],
-        minHeight: 300, // Atur ketinggian minimum editor teks di sini (dalam piksel)
-        // Opsi lainnya disini
-        callbacks: {
-            onKeyup: function() {
-                var text = $(this).summernote('code');
-                var plainText = text.replace(/(<([^>]+)>)/ig,"").trim(); // Menghapus tag HTML dari teks
-                var wordArray = plainText.match(/\b[a-zA-Z]+\b/g); // Mencocokkan kata-kata (hanya huruf)
-                var wordCount = wordArray ? wordArray.length : 0; // Menghitung panjang array kata atau 0 jika null
-                $('#wordCount').text("Jumlah kata: " + wordCount);
-            },
-            onPaste: function (e) {
-                var bufferText = ((e.originalEvent || e).clipboardData || window.clipboardData).getData('text/html');
-                e.preventDefault();
-                var div = $('<div></div>');
-                div.html(bufferText);
-                div.find('*').removeAttr('style');
-                setTimeout(function () {
-                    document.execCommand('insertHtml', false, div.html());
-                }, 10);
-            }
+    $(function(){
+        // Fungsi untuk menghitung word count
+        function updateWordCount() {
+            var text = $('.deskripsi').val().trim();
+            var wordCount = text ? text.split(/\s+/).length : 0;
+            $('#wordCount').text("Jumlah kata: " + wordCount);
         }
+
+        // Hitung word count saat halaman load
+        updateWordCount();
+
+        // Hitung word count saat input berubah
+        $('.deskripsi').on('input', function() {
+            updateWordCount();
+        });
     });
-});
 </script>

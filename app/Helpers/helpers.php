@@ -171,27 +171,28 @@ if (! function_exists('responseWarning')) {
 |--------------------------------------------------------------------------
 | Helper functions untuk formatting text
 */
-
 if (! function_exists('formatText')) {
-    /**
-     * Format text with nl2br and htmlspecialchars
-     *
-     * @param  string|null  $text  Text to format
-     * @param  bool  $escapeHtml  Whether to escape HTML (default: true)
-     * @return string
-     */
-    function formatText($text, $escapeHtml = true)
+    function formatText($text)
     {
-        if (empty($text)) {
-            return '';
-        }
+        if (empty($text)) return '';
 
-        // Escape HTML jika diperlukan
-        if ($escapeHtml) {
-            $text = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
-        }
+        // Hapus semua HTML + Word garbage
+        $text = strip_tags($text);
 
-        // Convert newlines to <br> tags
-        return nl2br($text);
+        // Decode entity
+        $text = html_entity_decode($text, ENT_QUOTES, 'UTF-8');
+
+        return nl2br(trim($text));
     }
+}
+if (! function_exists('formatTextForm')) {
+    function formatTextForm($text)
+{
+    if (empty($text)) return '';
+
+    $text = strip_tags($text);
+    $text = html_entity_decode($text, ENT_QUOTES, 'UTF-8');
+
+    return trim($text); // TANPA nl2br
+}
 }

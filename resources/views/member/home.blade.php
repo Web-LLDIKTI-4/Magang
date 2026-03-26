@@ -217,11 +217,11 @@
             latitude: -6.8992448,
             longitude: 107.6377182
         }, 
-        // {
-        //     nama: 'Rumah Saya',
-        //     latitude: -6.7645701,
-        //     longitude: 108.2730677
-        // }
+        {
+            nama: 'Rumah Saya',
+            latitude: -6.7645701,
+            longitude: 108.2730677
+        }
     ];
     
     var RADIUS_MAX = 100; // Radius maksimal dalam meter
