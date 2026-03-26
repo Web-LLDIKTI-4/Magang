@@ -210,11 +210,11 @@ class LogkehadiranController extends Controller
                 'latitude' => -6.8992448,
                 'longitude' => 107.6377182,
             ],
-            [
-                'name' => 'Rumah Saya',
-                'latitude' => -6.7645701,
-                'longitude' => 108.2730677,
-            ]
+            // [
+            //     'name' => 'Rumah Saya',
+            //     'latitude' => -6.7645701,
+            //     'longitude' => 108.2730677,
+            // ]
         ];
     }
 
