@@ -208,7 +208,9 @@
     var originalPulangDisabled = btnPulang.disabled;  // Status awal tombol pulang
     var originalTambahLogDisabled = btnTambahLog ? btnTambahLog.disabled : false;  // Status awal tombol tambah log
 
-    var isExemptFromLocationCheck = '{{ Auth::user()->sistem_magang !== 'BDK' }}'; // Mahasiswa wajib cek lokasi, selainnya tidak
+    var isFriday = (new Date()).getDay() === 5; // Jumat = 5
+    var isExemptFromBaseLocationCheck = @json(Auth::user()->sistem_magang !== 'BDK'); // Mahasiswa wajib cek lokasi, selainnya tidak
+    var isExemptFromLocationCheck = isExemptFromBaseLocationCheck || isFriday; // Jumat (WFA) dikecualikan dari validasi lokasi
     
     // Koordinat kantor (harus sama dengan LogkehadiranController)
     var officeLocations = [
@@ -409,21 +411,29 @@
             return;
         }
 
-        // Jika user dikecualikan dari validasi LOKASI (HANYA user ID 12), langsung tampilkan peta tanpa validasi jarak
+        // Jika user dikecualikan dari validasi lokasi (termasuk Jumat/WFA), langsung tampilkan peta tanpa validasi jarak
         if (isExemptFromLocationCheck) {
             radiusChecked = true;
             isWithinRadius = true;
             
             if (distanceInfo) {
-                @if (Auth::user()->sistem_kerja == 'BDH')
-                    sistemMagangInfo.innerHTML = '<i class="ri-home-2-line me-2"></i> Anda bekerja dari rumah (BDH)';
-                @else (Auth::user()->sistem_kerja == 'BDS')
-                    sistemMagangInfo.innerHTML = '<i class="ri-global-line me-2"></i> Anda bekerja dari mana saja (BDS)';
-                @endif
+                if (isFriday) {
+                    sistemMagangInfo.innerHTML = '';
+                } else {
+                    @if (Auth::user()->sistem_kerja == 'BDH')
+                        sistemMagangInfo.innerHTML = '<i class="ri-home-2-line me-2"></i> Anda bekerja dari rumah (BDH)';
+                    @elseif (Auth::user()->sistem_kerja == 'BDS')
+                        sistemMagangInfo.innerHTML = '<i class="ri-global-line me-2"></i> Anda bekerja dari mana saja (BDS)';
+                    @else
+                        sistemMagangInfo.innerHTML = '<i class="ri-information-line me-2"></i> Anda dikecualikan dari validasi lokasi';
+                    @endif
+                }
                 sistemMagangInfo.style.display = 'block';
                 sistemMagangInfo.classList.remove('alert-danger', 'alert-success');
                 sistemMagangInfo.classList.add('alert-info');
-                distanceInfo.innerHTML = '<div class="d-flex flex-column"><small><i class="ri-information-line"></i> Anda dikecualikan dari validasi lokasi</small></div>';
+                distanceInfo.innerHTML = '<div class="d-flex flex-column"><small><i class="ri-information-line"></i> ' +
+                    (isFriday ? 'Hari Jumat (WFA/WFH): validasi lokasi tidak wajib' : 'Anda dikecualikan dari validasi lokasi') +
+                    '</small></div>';
                 distanceInfo.style.display = 'block';
                 distanceInfo.classList.remove('alert-danger', 'alert-success');
                 distanceInfo.classList.add('alert-info');

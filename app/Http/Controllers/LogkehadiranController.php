@@ -91,6 +91,11 @@ class LogkehadiranController extends Controller
             if ($user->sistem_magang !== 'BDK') {
                 $isExemptFromLocationCheck = true; // User selain mahasiswa BDK dikecualikan dari validasi lokasi
             }
+
+            // Hari Jumat (WFA) dikecualikan dari validasi lokasi
+            if (now()->isFriday()) {
+                $isExemptFromLocationCheck = true;
+            }
             
             // Validasi koordinat dalam radius
             if ($request->latitude && $request->longitude && !$isExemptFromLocationCheck) {
