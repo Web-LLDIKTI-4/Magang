@@ -82,7 +82,7 @@ class LogkehadiranExport implements FromCollection, WithHeadings, WithMapping, W
             $item->tanggal,
             $item->mahasiswa->nama ?? '-',
             $item->mahasiswa->sp->nm_lemb ?? '-',
-            $item->status_kehadiran ?? '-',
+            ucfirst($item->status_kehadiran ?? '-'),
             $item->waktu_masuk,
             $item->waktu_pulang,
         ];
