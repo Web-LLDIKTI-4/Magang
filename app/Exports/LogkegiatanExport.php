@@ -65,9 +65,9 @@ class LogkegiatanExport implements FromCollection, WithHeadings, WithStyles, Sho
         $data = $logkegiatan->map(function ($item, $key) {
             return [
                 'No' => $key + 1, 
-                'Nama Mahasiswa' => $item->nama, 
-                'NIM' => $item->nim,
-                'Perguruan Tinggi' => $item->sp->nm_lemb, 
+                'Nama Mahasiswa' => $item->nama ?? '-', 
+                'NIM' => $item->nim ?? '-',
+                'Perguruan Tinggi' => $item->sp->nm_lemb ?? '-', 
                 'Jumlah Hari' => Logkegiatan::where('email', $item->email)
                 ->select(DB::raw('count(distinct tanggal) as count'))
                 ->value('count'),

@@ -37,12 +37,12 @@ class LogharianmhsExport implements FromCollection, WithHeadings, WithStyles, Sh
 
             return [
                 'No' => $key + 1, 
-                'Nama Mahasiswa' => $item->mahasiswa->nama, 
-                'NIM' => $item->mahasiswa->nim,
-                'Perguruan Tinggi' => $item->mahasiswa->sp->nm_lemb, 
-                'Tanggal' => $item->tanggal,
-                'Deskripsi' => $deskripsi,    
-                'KPI' => $item->kpi->nama_kpi,
+                'Nama Mahasiswa' => $item->mahasiswa->nama ?? '-', 
+                'NIM' => $item->mahasiswa->nim ?? '-',
+                'Perguruan Tinggi' => $item->mahasiswa->sp->nm_lemb ?? '-', 
+                'Tanggal' => $item->tanggal ? $item->tanggal->format('d-m-Y') : '-',
+                'Deskripsi' => $deskripsi ?? '-',    
+                'KPI' => $item->kpi->nama_kpi ?? '-',
                 // Tambahkan kolom lain sesuai kebutuhan
             ];
         });
